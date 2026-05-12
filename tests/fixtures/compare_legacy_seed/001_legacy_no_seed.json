@@ -1,0 +1,15 @@
+{
+  "run_id": "legacy-no-seed",
+  "selected_candidate_id": "legacy-replay_lora",
+  "decision": "accept",
+  "active_checkpoint_id": "legacy-replay_lora",
+  "candidate_result": {
+    "candidate_id": "legacy-replay_lora",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": "",
+    "weighted_score": 1.5
+  }
+}

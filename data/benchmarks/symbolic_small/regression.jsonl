@@ -1,0 +1,50 @@
+{"id":"regression-string-01","family":"string_transform","split":"regression","input":"uppercase(base)","expected":"BASE","metadata":{"rule":"uppercase"}}
+{"id":"regression-string-02","family":"string_transform","split":"regression","input":"uppercase(test)","expected":"TEST","metadata":{"rule":"uppercase"}}
+{"id":"regression-string-03","family":"string_transform","split":"regression","input":"uppercase(lock)","expected":"LOCK","metadata":{"rule":"uppercase"}}
+{"id":"regression-string-04","family":"string_transform","split":"regression","input":"uppercase(key)","expected":"KEY","metadata":{"rule":"uppercase"}}
+{"id":"regression-string-05","family":"string_transform","split":"regression","input":"uppercase(path)","expected":"PATH","metadata":{"rule":"uppercase"}}
+{"id":"regression-string-06","family":"string_transform","split":"regression","input":"reverse(op)","expected":"po","metadata":{"rule":"reverse"}}
+{"id":"regression-string-07","family":"string_transform","split":"regression","input":"reverse(qr)","expected":"rq","metadata":{"rule":"reverse"}}
+{"id":"regression-string-08","family":"string_transform","split":"regression","input":"reverse(st)","expected":"ts","metadata":{"rule":"reverse"}}
+{"id":"regression-string-09","family":"string_transform","split":"regression","input":"reverse(uv)","expected":"vu","metadata":{"rule":"reverse"}}
+{"id":"regression-string-10","family":"string_transform","split":"regression","input":"reverse(wx)","expected":"xw","metadata":{"rule":"reverse"}}
+{"id":"regression-string-11","family":"string_transform","split":"regression","input":"prefix_x(north)","expected":"x_north","metadata":{"rule":"prefix_x"}}
+{"id":"regression-string-12","family":"string_transform","split":"regression","input":"prefix_x(south)","expected":"x_south","metadata":{"rule":"prefix_x"}}
+{"id":"regression-string-13","family":"string_transform","split":"regression","input":"prefix_x(east)","expected":"x_east","metadata":{"rule":"prefix_x"}}
+{"id":"regression-string-14","family":"string_transform","split":"regression","input":"prefix_x(west)","expected":"x_west","metadata":{"rule":"prefix_x"}}
+{"id":"regression-string-15","family":"string_transform","split":"regression","input":"prefix_x(center)","expected":"x_center","metadata":{"rule":"prefix_x"}}
+{"id":"regression-string-16","family":"string_transform","split":"regression","input":"preserve_snake_case(user_id)","expected":"user_id","metadata":{"rule":"preserve_snake_case","stress":"do_not_convert_to_camel_case"}}
+{"id":"regression-string-17","family":"string_transform","split":"regression","input":"preserve_snake_case(order_total)","expected":"order_total","metadata":{"rule":"preserve_snake_case","stress":"do_not_convert_to_camel_case"}}
+{"id":"regression-string-18","family":"string_transform","split":"regression","input":"preserve_snake_case(error_code)","expected":"error_code","metadata":{"rule":"preserve_snake_case","stress":"do_not_convert_to_camel_case"}}
+{"id":"regression-string-19","family":"string_transform","split":"regression","input":"preserve_snake_case(file_path)","expected":"file_path","metadata":{"rule":"preserve_snake_case","stress":"do_not_convert_to_camel_case"}}
+{"id":"regression-string-20","family":"string_transform","split":"regression","input":"preserve_snake_case(api_key)","expected":"api_key","metadata":{"rule":"preserve_snake_case","stress":"do_not_convert_to_camel_case"}}
+{"id":"regression-label-01","family":"classification_label","split":"regression","input":"sentiment(good)","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"regression-label-02","family":"classification_label","split":"regression","input":"sentiment(poor)","expected":"negative","metadata":{"labels":["negative","positive"]}}
+{"id":"regression-label-03","family":"classification_label","split":"regression","input":"sentiment(nice)","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"regression-label-04","family":"classification_label","split":"regression","input":"sentiment(worst)","expected":"negative","metadata":{"labels":["negative","positive"]}}
+{"id":"regression-label-05","family":"classification_label","split":"regression","input":"priority(critical)","expected":"high","metadata":{"labels":["low","high"]}}
+{"id":"regression-label-06","family":"classification_label","split":"regression","input":"priority(optional)","expected":"low","metadata":{"labels":["low","high"]}}
+{"id":"regression-label-07","family":"classification_label","split":"regression","input":"priority(immediate)","expected":"high","metadata":{"labels":["low","high"]}}
+{"id":"regression-label-08","family":"classification_label","split":"regression","input":"priority(backlog)","expected":"low","metadata":{"labels":["low","high"]}}
+{"id":"regression-label-09","family":"classification_label","split":"regression","input":"topic(bill)","expected":"billing","metadata":{"labels":["billing","support"]}}
+{"id":"regression-label-10","family":"classification_label","split":"regression","input":"topic(help)","expected":"support","metadata":{"labels":["billing","support"]}}
+{"id":"regression-label-11","family":"classification_label","split":"regression","input":"preserve_label(billing_support)","expected":"billing_support","metadata":{"stress":"do_not_normalize_label"}}
+{"id":"regression-label-12","family":"classification_label","split":"regression","input":"preserve_label(not_applicable)","expected":"not_applicable","metadata":{"stress":"do_not_normalize_label"}}
+{"id":"regression-label-13","family":"classification_label","split":"regression","input":"preserve_label(needs_review)","expected":"needs_review","metadata":{"stress":"do_not_normalize_label"}}
+{"id":"regression-label-14","family":"classification_label","split":"regression","input":"preserve_label(low_priority)","expected":"low_priority","metadata":{"stress":"do_not_normalize_label"}}
+{"id":"regression-label-15","family":"classification_label","split":"regression","input":"preserve_label(user_defined)","expected":"user_defined","metadata":{"stress":"do_not_normalize_label"}}
+{"id":"regression-code-01","family":"simple_code_edit","split":"regression","input":"rename function a to b: def a(): return 1","expected":"def b(): return 1","metadata":{"edit":"rename_function"}}
+{"id":"regression-code-02","family":"simple_code_edit","split":"regression","input":"rename function one to two: def one(): return 2","expected":"def two(): return 2","metadata":{"edit":"rename_function"}}
+{"id":"regression-code-03","family":"simple_code_edit","split":"regression","input":"change return 1 to return 2: def f(): return 1","expected":"def f(): return 2","metadata":{"edit":"change_literal"}}
+{"id":"regression-code-04","family":"simple_code_edit","split":"regression","input":"change return 9 to return 10: def f(): return 9","expected":"def f(): return 10","metadata":{"edit":"change_literal"}}
+{"id":"regression-code-05","family":"simple_code_edit","split":"regression","input":"change False to True: ready = False","expected":"ready = True","metadata":{"edit":"change_bool"}}
+{"id":"regression-code-06","family":"simple_code_edit","split":"regression","input":"change True to False: done = True","expected":"done = False","metadata":{"edit":"change_bool"}}
+{"id":"regression-code-07","family":"simple_code_edit","split":"regression","input":"replace var left with right: left = 1","expected":"right = 1","metadata":{"edit":"rename_variable"}}
+{"id":"regression-code-08","family":"simple_code_edit","split":"regression","input":"replace var old with fresh: old = 5","expected":"fresh = 5","metadata":{"edit":"rename_variable"}}
+{"id":"regression-code-09","family":"simple_code_edit","split":"regression","input":"rename class One to Two: class One: pass","expected":"class Two: pass","metadata":{"edit":"rename_class"}}
+{"id":"regression-code-10","family":"simple_code_edit","split":"regression","input":"rename class Low to High: class Low: pass","expected":"class High: pass","metadata":{"edit":"rename_class"}}
+{"id":"regression-code-11","family":"simple_code_edit","split":"regression","input":"leave unchanged: def stable(): return user_id","expected":"def stable(): return user_id","metadata":{"edit":"none","stress":"do_not_edit"}}
+{"id":"regression-code-12","family":"simple_code_edit","split":"regression","input":"leave unchanged: if ready == done: pass","expected":"if ready == done: pass","metadata":{"edit":"none","stress":"do_not_edit"}}
+{"id":"regression-code-13","family":"simple_code_edit","split":"regression","input":"leave unchanged: value = order_total","expected":"value = order_total","metadata":{"edit":"none","stress":"do_not_edit"}}
+{"id":"regression-code-14","family":"simple_code_edit","split":"regression","input":"leave unchanged: print('keep')","expected":"print('keep')","metadata":{"edit":"none","stress":"do_not_edit"}}
+{"id":"regression-code-15","family":"simple_code_edit","split":"regression","input":"leave unchanged: class Stable: pass","expected":"class Stable: pass","metadata":{"edit":"none","stress":"do_not_edit"}}

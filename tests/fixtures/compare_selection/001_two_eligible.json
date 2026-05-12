@@ -1,0 +1,46 @@
+{
+  "run_id": "compare-selection-001",
+  "seed": 1,
+  "selected_candidate_id": "compare-selection-001-replay_lora",
+  "decision": "accept",
+  "active_checkpoint_id": "compare-selection-001-replay_lora",
+  "candidate_result": {
+    "candidate_id": "compare-selection-001-replay_lora",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": "",
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "candidate_name": "compare-selection-001-naive_lora",
+      "training_selection": "target_only",
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "eligible": true,
+      "weighted_score": 1.5,
+      "selection_rank": 1,
+      "selected": true,
+      "selection_reason": "selected because it was the first eligible candidate after equal weighted score",
+      "decision": "accept",
+      "reject_reason": ""
+    },
+    {
+      "candidate_name": "compare-selection-001-replay_lora",
+      "training_selection": "target_plus_replay",
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "eligible": true,
+      "weighted_score": 1.5,
+      "selection_rank": 2,
+      "selected": false,
+      "selection_reason": "eligible but not selected; lower selection rank than compare-selection-001-naive_lora",
+      "decision": "accept",
+      "reject_reason": ""
+    }
+  ]
+}

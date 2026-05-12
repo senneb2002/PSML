@@ -1,0 +1,53 @@
+{
+  "run": {
+    "run_id": "phase3a-test-5b90f95dd0e54a24a7fbde12d44f356b",
+    "seed": 3,
+    "reset_run": true
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  },
+  "task_file": "data/benchmarks/symbolic_contrastive",
+  "results_dir": "test_runs\\117ba7e9125140b29374a79ee858fe0b\\results",
+  "checkpoint_dir": "test_runs\\117ba7e9125140b29374a79ee858fe0b\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "fake",
+  "candidate_generators": [
+    "naive_lora_low_lr",
+    "naive_lora_medium_lr",
+    "naive_lora_high_lr",
+    "replay_lora_low_replay",
+    "replay_lora_medium_replay",
+    "replay_lora_high_replay",
+    "replay_lora_low_lr",
+    "replay_lora_high_lr",
+    "rank2_lora",
+    "rank4_lora",
+    "synthetic_replay_lora_stub"
+  ],
+  "phase3a_candidate_expansion": true,
+  "dry_run_pruning": false,
+  "target_families": [
+    "uppercase",
+    "reverse",
+    "prefix_x"
+  ],
+  "rank": 2,
+  "alpha": 4,
+  "learning_rate": 0.0002,
+  "max_train_examples": 4,
+  "max_replay_examples": 4,
+  "max_eval_examples_per_split": 4,
+  "candidate_overrides": {
+    "synthetic_replay_lora_stub": {
+      "synthetic_replay_enabled": true,
+      "recipe_family": "synthetic_replay_stub"
+    }
+  },
+  "min_target_delta": 0.05,
+  "min_holdout_score": 0.0,
+  "max_regression_drop": 1.0,
+  "target_weight": 1.0,
+  "holdout_weight": 0.5,
+  "regression_weight": 1.0
+}

@@ -1,0 +1,81 @@
+{
+  "run": {
+    "run_id": "phase3a_symbolic_candidate_expansion",
+    "seed": 13,
+    "reset_run": true
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  },
+  "trainer": "peft",
+  "task_file": "data/benchmarks/symbolic_contrastive",
+  "results_dir": "results",
+  "checkpoint_dir": "checkpoints",
+  "initial_checkpoint_id": "local-lora-base",
+  "candidate_generators": [
+    "naive_lora_low_lr",
+    "naive_lora_medium_lr",
+    "naive_lora_high_lr",
+    "replay_lora_low_replay",
+    "replay_lora_medium_replay",
+    "replay_lora_high_replay",
+    "replay_lora_low_lr",
+    "replay_lora_high_lr",
+    "rank2_lora",
+    "rank4_lora",
+    "synthetic_replay_lora_stub"
+  ],
+  "model_name_or_path": "models/SmolLM2-135M-Instruct",
+  "local_files_only": true,
+  "device": "cpu",
+  "torch_dtype": "auto",
+  "target_families": ["uppercase", "reverse", "prefix_x"],
+  "evaluation": {
+    "max_examples_per_split": 4
+  },
+  "phase3a_candidate_expansion": true,
+  "dry_run_pruning": false,
+  "rank": 2,
+  "alpha": 4,
+  "lora_alpha": 4,
+  "dropout": 0.0,
+  "learning_rate": 0.0002,
+  "epochs": 1,
+  "batch_size": 1,
+  "gradient_accumulation": 1,
+  "replay_ratio": 0.5,
+  "output_checkpoint_path": "checkpoints/phase3a_symbolic_candidate_expansion",
+  "max_new_tokens": 128,
+  "max_seq_length": 256,
+  "max_steps": 4,
+  "max_train_examples": 4,
+  "max_replay_examples": 4,
+  "time_limit_seconds": 900,
+  "candidate_overrides": {
+    "naive_lora_low_lr": {"learning_rate": 0.0001, "max_replay_examples": 0, "recipe_family": "naive_lr_sweep"},
+    "naive_lora_medium_lr": {"learning_rate": 0.0002, "max_replay_examples": 0, "recipe_family": "naive_lr_sweep"},
+    "naive_lora_high_lr": {"learning_rate": 0.0008, "max_replay_examples": 0, "recipe_family": "naive_lr_sweep"},
+    "replay_lora_low_replay": {"learning_rate": 0.0002, "max_replay_examples": 2, "recipe_family": "replay_count_sweep"},
+    "replay_lora_medium_replay": {"learning_rate": 0.0002, "max_replay_examples": 4, "recipe_family": "replay_count_sweep"},
+    "replay_lora_high_replay": {"learning_rate": 0.0002, "max_replay_examples": 6, "recipe_family": "replay_count_sweep"},
+    "replay_lora_low_lr": {"learning_rate": 0.0001, "max_replay_examples": 4, "recipe_family": "replay_lr_sweep"},
+    "replay_lora_high_lr": {"learning_rate": 0.0008, "max_replay_examples": 4, "recipe_family": "replay_lr_sweep"},
+    "rank2_lora": {"rank": 2, "max_replay_examples": 4, "recipe_family": "rank_sweep"},
+    "rank4_lora": {"rank": 4, "max_replay_examples": 4, "recipe_family": "rank_sweep"},
+    "synthetic_replay_lora_stub": {"synthetic_replay_enabled": true, "max_replay_examples": 4, "recipe_family": "synthetic_replay_stub"}
+  },
+  "target_modules": ["q_proj", "v_proj"],
+  "prompt_template": "Task: {input}\nAnswer:",
+  "response_template": " {expected}",
+  "min_target_delta": 0.05,
+  "min_holdout_score": 0.30,
+  "max_regression_drop": 0.05,
+  "target_weight": 1.0,
+  "holdout_weight": 0.5,
+  "regression_weight": 1.0,
+  "phase2_advisor": {
+    "enabled": true,
+    "predictor_path": "data/outcomes/phase1_candidate_outcomes_backfilled.jsonl",
+    "targets": ["will_regress", "will_be_accepted", "will_be_selected"]
+  }
+}

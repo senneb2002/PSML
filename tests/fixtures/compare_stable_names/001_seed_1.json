@@ -1,0 +1,41 @@
+{
+  "run_id": "replay_seed_1",
+  "seed": 1,
+  "selected_candidate_id": "replay_seed_1-replay_lora",
+  "decision": "accept",
+  "active_checkpoint_id": "replay_seed_1-replay_lora",
+  "candidate_result": {
+    "candidate_id": "replay_seed_1-replay_lora",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": ""
+  },
+  "candidate_summaries": [
+    {
+      "candidate_name": "replay_seed_1-naive_lora",
+      "training_selection": "target_only",
+      "train_examples_used": 2,
+      "replay_examples_used": 0,
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": -0.5,
+      "decision": "reject",
+      "reject_reason": "regression_drop_exceeded",
+      "active_checkpoint_after_decision": "replay_seed_1-replay_lora"
+    },
+    {
+      "candidate_name": "replay_seed_1-replay_lora",
+      "training_selection": "target_plus_replay",
+      "train_examples_used": 2,
+      "replay_examples_used": 2,
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "decision": "accept",
+      "reject_reason": "",
+      "active_checkpoint_after_decision": "replay_seed_1-replay_lora"
+    }
+  ]
+}

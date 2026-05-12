@@ -1,0 +1,25 @@
+{
+  "run_id": "history-002",
+  "run_mode": "continual",
+  "starting_checkpoint_id": "candidate-replay",
+  "selected_candidate_id": null,
+  "candidate_checkpoint_id": "candidate-repeat",
+  "decision": "reject",
+  "old_score": 1.0,
+  "new_score": 0.0,
+  "holdout_score": 0.0,
+  "regression_score": 1.0,
+  "active_checkpoint_id": "candidate-replay",
+  "rollback_performed": true,
+  "candidate": {
+    "created_at": "2026-05-04T11:00:00+00:00"
+  },
+  "candidate_result": {
+    "candidate_id": "candidate-repeat",
+    "target_delta": -1.0,
+    "holdout_delta": -1.0,
+    "regression_delta": 0.0,
+    "accepted": false,
+    "reject_reason": "target_delta_below_threshold"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": "cli-test",
+  "seed": 7,
+  "task_data_path": "data/toy_tasks.yaml",
+  "results_dir": "test_runs\\fbb7759eb519438c97e1aee106fe0819\\results",
+  "checkpoint_dir": "test_runs\\fbb7759eb519438c97e1aee106fe0819\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "fake",
+  "adapter_config": {
+    "offset_delta": 1
+  },
+  "min_target_delta": 0.2,
+  "min_holdout_delta": 0.0,
+  "max_regression_drop": 1.0
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "phase1_two_eligible",
+  "seed": 7,
+  "decision": "accept",
+  "selected_candidate_id": "candidate-a",
+  "active_checkpoint_id": "candidate-a",
+  "candidate_checkpoint_id": "candidate-a",
+  "candidate_checkpoint_path": "checkpoints/candidate-a",
+  "old_score": 0.0,
+  "new_score": 1.0,
+  "holdout_score": 1.0,
+  "regression_score": 1.0,
+  "candidate_result": {
+    "candidate_id": "candidate-a",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": "",
+    "weighted_score": 1.5,
+    "timed_out": false
+  },
+  "candidate_summaries": [
+    {
+      "candidate_name": "candidate-a",
+      "training_selection": "target_plus_replay",
+      "train_examples_used": 2,
+      "replay_examples_used": 2,
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "eligible": true,
+      "weighted_score": 1.5,
+      "selection_rank": 1,
+      "selected": true,
+      "selection_reason": "selected because it was the first eligible candidate after equal weighted score",
+      "decision": "accept",
+      "reject_reason": "",
+      "active_checkpoint_after_decision": "candidate-a"
+    },
+    {
+      "candidate_name": "candidate-b",
+      "training_selection": "target_plus_replay",
+      "train_examples_used": 2,
+      "replay_examples_used": 2,
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "eligible": true,
+      "weighted_score": 1.5,
+      "selection_rank": 2,
+      "selected": false,
+      "selection_reason": "eligible but not selected; lower selection rank than candidate-a",
+      "decision": "accept",
+      "reject_reason": "",
+      "active_checkpoint_after_decision": "candidate-a"
+    }
+  ],
+  "eval_results": [
+    {
+      "task_id": "target-1",
+      "family": "string_transform",
+      "split": "target_eval",
+      "old_output": "x",
+      "new_output": "y",
+      "expected_output": "y",
+      "old_score": 0.0,
+      "new_score": 1.0,
+      "delta": 1.0,
+      "changed_behavior": true,
+      "regression_failure": false,
+      "improvement": true,
+      "passed": true,
+      "notes": "exact_match"
+    }
+  ]
+}

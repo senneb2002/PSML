@@ -1,0 +1,155 @@
+{
+  "run_id": "phase1_multi_diag",
+  "seed": 7,
+  "decision": "accept",
+  "selected_candidate_id": "run-replay_lora",
+  "candidate_checkpoint_id": "run-replay_lora",
+  "candidate_checkpoint_path": "checkpoints/run-replay_lora",
+  "active_checkpoint_id": "run-replay_lora",
+  "old_score": 0.0,
+  "new_score": 1.0,
+  "holdout_score": 1.0,
+  "regression_score": 1.0,
+  "candidate_result": {
+    "candidate_id": "run-replay_lora",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": "",
+    "weighted_score": 1.5
+  },
+  "candidate_evaluations": [
+    {
+      "candidate": {
+        "id": "run-naive_lora",
+        "training_examples": []
+      },
+      "candidate_result": {
+        "candidate_id": "run-naive_lora",
+        "target_delta": 1.0,
+        "holdout_delta": 1.0,
+        "regression_delta": -0.5,
+        "accepted": false,
+        "reject_reason": "regression_drop_exceeded",
+        "weighted_score": 1.0
+      },
+      "eval_results": [
+        {
+          "task_id": "target-uppercase-owl",
+          "family": "uppercase",
+          "split": "target_eval",
+          "old_output": "uppercase(owl)",
+          "new_output": "OWL",
+          "expected_output": "OWL",
+          "old_score": 0.0,
+          "new_score": 1.0,
+          "delta": 1.0,
+          "changed_behavior": true,
+          "regression_failure": false,
+          "improvement": true,
+          "passed": true,
+          "notes": "exact_match"
+        },
+        {
+          "task_id": "holdout-uppercase-ant",
+          "family": "uppercase",
+          "split": "holdout",
+          "old_output": "uppercase(ant)",
+          "new_output": "ANT",
+          "expected_output": "ANT",
+          "old_score": 0.0,
+          "new_score": 1.0,
+          "delta": 1.0,
+          "changed_behavior": true,
+          "regression_failure": false,
+          "improvement": true,
+          "passed": true,
+          "notes": "exact_match"
+        },
+        {
+          "task_id": "regression-do-not-uppercase-fox",
+          "family": "do_not_uppercase",
+          "split": "regression",
+          "old_output": "fox",
+          "new_output": "FOX",
+          "expected_output": "fox",
+          "old_score": 1.0,
+          "new_score": 0.0,
+          "delta": -1.0,
+          "changed_behavior": true,
+          "regression_failure": true,
+          "improvement": false,
+          "passed": false,
+          "notes": "exact_match"
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "run-replay_lora",
+        "training_examples": []
+      },
+      "candidate_result": {
+        "candidate_id": "run-replay_lora",
+        "target_delta": 1.0,
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "accepted": true,
+        "reject_reason": "",
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "task_id": "target-uppercase-owl",
+          "family": "uppercase",
+          "split": "target_eval",
+          "old_output": "uppercase(owl)",
+          "new_output": "OWL",
+          "expected_output": "OWL",
+          "old_score": 0.0,
+          "new_score": 1.0,
+          "delta": 1.0,
+          "changed_behavior": true,
+          "regression_failure": false,
+          "improvement": true,
+          "passed": true,
+          "notes": "exact_match"
+        },
+        {
+          "task_id": "holdout-uppercase-ant",
+          "family": "uppercase",
+          "split": "holdout",
+          "old_output": "uppercase(ant)",
+          "new_output": "ANT",
+          "expected_output": "ANT",
+          "old_score": 0.0,
+          "new_score": 1.0,
+          "delta": 1.0,
+          "changed_behavior": true,
+          "regression_failure": false,
+          "improvement": true,
+          "passed": true,
+          "notes": "exact_match"
+        },
+        {
+          "task_id": "regression-do-not-uppercase-fox",
+          "family": "do_not_uppercase",
+          "split": "regression",
+          "old_output": "fox",
+          "new_output": "fox",
+          "expected_output": "fox",
+          "old_score": 1.0,
+          "new_score": 1.0,
+          "delta": 0.0,
+          "changed_behavior": false,
+          "regression_failure": false,
+          "improvement": false,
+          "passed": true,
+          "notes": "exact_match"
+        }
+      ]
+    }
+  ],
+  "eval_results": []
+}

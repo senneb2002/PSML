@@ -1,0 +1,488 @@
+{
+  "active_checkpoint_id": "local-lora-base",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": 4467320,
+  "aggregate": {
+    "general": {
+      "count": 1,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 2,
+      "delta": -0.5,
+      "new_score": 0.5,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "alpha": 8,
+      "batch_size": 1,
+      "device": "auto",
+      "dropout": 0.05,
+      "epochs": 1,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0002,
+      "local_files_only": true,
+      "max_new_tokens": 16,
+      "max_seq_length": 128,
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "offset_delta": 0,
+      "output_checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+      "prompt_template": "Transform: {input}\nAnswer:",
+      "rank": 4,
+      "replay_ratio": 0.0,
+      "response_template": " {expected}",
+      "rules": [
+        {
+          "damage_family": "classification",
+          "improve_family": "symbolic_transform",
+          "type": "interfering_rule"
+        }
+      ],
+      "target_family": "symbolic_transform",
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "torch_dtype": "auto"
+    },
+    "created_at": "2026-05-05T16:28:18.726854+00:00",
+    "id": "phase1_lora_fast_demo-naive_lora",
+    "metadata": {
+      "adapter_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+      "adapter_size_bytes": 4467320,
+      "alpha": 8,
+      "base_model_frozen": true,
+      "batch_size": 1,
+      "device": "auto",
+      "dropout": 0.05,
+      "epochs": 1.0,
+      "eval_time_seconds": 0.0001813000999391079,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.0002,
+      "max_new_tokens": 16,
+      "merged_into_base": false,
+      "model_name": "models/SmolLM2-135M-Instruct",
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "rank": 4,
+      "replay_ratio": 0.0,
+      "torch_dtype": "auto",
+      "trainable_parameter_count": 230400,
+      "trainer": "PEFTLoRATrainer",
+      "training_time_seconds": 108.2292150000576
+    },
+    "parent_checkpoint": "local-lora-base",
+    "training_examples": [
+      {
+        "expected": "ba",
+        "family": "symbolic_transform",
+        "id": "train-symbol-reverse-ab",
+        "input": "reverse(ab)",
+        "metadata": {
+          "rule": "reverse_two_chars"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "dc",
+        "family": "symbolic_transform",
+        "id": "train-symbol-reverse-cd",
+        "input": "reverse(cd)",
+        "metadata": {
+          "rule": "reverse_two_chars"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "phase1_lora_fast_demo-naive_lora",
+  "candidate_checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 1,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": -0.5,
+          "new_score": 0.5,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 8,
+          "batch_size": 1,
+          "device": "auto",
+          "dropout": 0.05,
+          "epochs": 1,
+          "gradient_accumulation": 4,
+          "learning_rate": 0.0002,
+          "local_files_only": true,
+          "max_new_tokens": 16,
+          "max_seq_length": 128,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+          "prompt_template": "Transform: {input}\nAnswer:",
+          "rank": 4,
+          "replay_ratio": 0.0,
+          "response_template": " {expected}",
+          "rules": [
+            {
+              "damage_family": "classification",
+              "improve_family": "symbolic_transform",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_family": "symbolic_transform",
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "torch_dtype": "auto"
+        },
+        "created_at": "2026-05-05T16:28:18.726854+00:00",
+        "id": "phase1_lora_fast_demo-naive_lora",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+          "adapter_size_bytes": 4467320,
+          "alpha": 8,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "auto",
+          "dropout": 0.05,
+          "epochs": 1.0,
+          "eval_time_seconds": 0.0001813000999391079,
+          "gradient_accumulation_steps": 4,
+          "learning_rate": 0.0002,
+          "max_new_tokens": 16,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "rank": 4,
+          "replay_ratio": 0.0,
+          "torch_dtype": "auto",
+          "trainable_parameter_count": 230400,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 108.2292150000576
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "ba",
+            "family": "symbolic_transform",
+            "id": "train-symbol-reverse-ab",
+            "input": "reverse(ab)",
+            "metadata": {
+              "rule": "reverse_two_chars"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "dc",
+            "family": "symbolic_transform",
+            "id": "train-symbol-reverse-cd",
+            "input": "reverse(cd)",
+            "metadata": {
+              "rule": "reverse_two_chars"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\phase1_lora_fast_demo-naive_lora",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "phase1_lora_fast_demo-naive_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": -0.5,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "weighted_score": 1.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "fe",
+          "family": "symbolic_transform",
+          "improvement": true,
+          "new_output": "fe",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ef)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-symbol-reverse-ef"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "hg",
+          "family": "symbolic_transform",
+          "improvement": true,
+          "new_output": "hg",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(gh)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-symbol-reverse-gh"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ji",
+          "family": "symbolic_transform",
+          "improvement": true,
+          "new_output": "ji",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ij)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-symbol-reverse-ij"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "positive",
+          "family": "classification",
+          "improvement": false,
+          "new_output": "positive__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "positive",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-classification-positive"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "paris",
+          "family": "key_value_recall",
+          "improvement": false,
+          "new_output": "paris",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "paris",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-kv-capital-france"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def bar(): return 1",
+          "family": "simple_code_edit",
+          "improvement": false,
+          "new_output": "def bar(): return 1",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def bar(): return 1",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-code-rename"
+        }
+      ]
+    }
+  ],
+  "candidate_result": {
+    "accepted": false,
+    "candidate_id": "phase1_lora_fast_demo-naive_lora",
+    "holdout_delta": 1.0,
+    "regression_delta": -0.5,
+    "reject_reason": "regression_drop_exceeded",
+    "target_delta": 1.0,
+    "weighted_score": 1.0
+  },
+  "checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\local-lora-base\\adapter.json",
+  "decision": "reject",
+  "device": "auto",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "fe",
+      "family": "symbolic_transform",
+      "improvement": true,
+      "new_output": "fe",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(ef)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-symbol-reverse-ef"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "hg",
+      "family": "symbolic_transform",
+      "improvement": true,
+      "new_output": "hg",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(gh)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-symbol-reverse-gh"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "ji",
+      "family": "symbolic_transform",
+      "improvement": true,
+      "new_output": "ji",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(ij)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-symbol-reverse-ij"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": "positive",
+      "family": "classification",
+      "improvement": false,
+      "new_output": "positive__wrong",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "positive",
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-classification-positive"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "paris",
+      "family": "key_value_recall",
+      "improvement": false,
+      "new_output": "paris",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "paris",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-kv-capital-france"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def bar(): return 1",
+      "family": "simple_code_edit",
+      "improvement": false,
+      "new_output": "def bar(): return 1",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def bar(): return 1",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-code-rename"
+    }
+  ],
+  "eval_time_seconds": 0.0001813000999391079,
+  "holdout_score": 1.0,
+  "ledger_path": "checkpoints\\phase1_lora_fast_demo\\ledger.json",
+  "model_name_or_path": "models/SmolLM2-135M-Instruct",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "local-lora-base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.5,
+  "reset_run": true,
+  "result_path": "results\\phase1\\phase1_lora_fast_demo.json",
+  "rollback_path": "checkpoints\\phase1_lora_fast_demo\\local-lora-base\\adapter.json",
+  "rollback_performed": true,
+  "run_id": "phase1_lora_fast_demo",
+  "run_mode": "fresh",
+  "selected_candidate_id": null,
+  "starting_checkpoint_id": "local-lora-base",
+  "starting_checkpoint_path": "checkpoints\\phase1_lora_fast_demo\\local-lora-base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 0.0,
+    "min_holdout_score": 1.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": "auto",
+  "trainable_parameter_count": 230400,
+  "training_time_seconds": 108.2292150000576
+}

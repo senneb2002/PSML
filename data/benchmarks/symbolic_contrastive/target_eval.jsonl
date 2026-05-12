@@ -1,0 +1,6 @@
+{"id":"target-uppercase-owl","family":"uppercase","split":"target_eval","input":"uppercase(owl)","expected":"OWL","metadata":{"rule":"uppercase"}}
+{"id":"target-uppercase-pig","family":"uppercase","split":"target_eval","input":"uppercase(pig)","expected":"PIG","metadata":{"rule":"uppercase"}}
+{"id":"target-reverse-ij","family":"reverse","split":"target_eval","input":"reverse(ij)","expected":"ji","metadata":{"rule":"reverse"}}
+{"id":"target-reverse-kl","family":"reverse","split":"target_eval","input":"reverse(kl)","expected":"lk","metadata":{"rule":"reverse"}}
+{"id":"target-prefix-black","family":"prefix_x","split":"target_eval","input":"prefix_x(black)","expected":"x_black","metadata":{"rule":"prefix_x"}}
+{"id":"target-prefix-white","family":"prefix_x","split":"target_eval","input":"prefix_x(white)","expected":"x_white","metadata":{"rule":"prefix_x"}}

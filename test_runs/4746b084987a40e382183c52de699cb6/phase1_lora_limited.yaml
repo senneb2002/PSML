@@ -1,0 +1,41 @@
+{
+  "run": {
+    "run_id": "lora-limited",
+    "seed": 7,
+    "reset_run": true
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  },
+  "trainer": "peft",
+  "task_file": "test_runs\\4746b084987a40e382183c52de699cb6\\tasks.jsonl",
+  "results_dir": "test_runs\\4746b084987a40e382183c52de699cb6\\results",
+  "checkpoint_dir": "test_runs\\4746b084987a40e382183c52de699cb6\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "candidate_generators": [
+    "naive_lora",
+    "replay_lora"
+  ],
+  "model_name_or_path": "mock-local-model",
+  "local_files_only": true,
+  "device": "cpu",
+  "torch_dtype": "auto",
+  "target_family": "arithmetic",
+  "rank": 2,
+  "alpha": 4,
+  "dropout": 0.0,
+  "learning_rate": 0.001,
+  "epochs": 1,
+  "batch_size": 1,
+  "gradient_accumulation": 1,
+  "replay_ratio": 0.5,
+  "output_checkpoint_path": "test_runs\\4746b084987a40e382183c52de699cb6\\adapter_outputs",
+  "max_target_examples": 4,
+  "max_replay_examples": 4,
+  "max_eval_per_split": 4,
+  "max_new_tokens": 32,
+  "max_seq_length": 128,
+  "min_target_delta": 0.2,
+  "min_holdout_score": 1.0,
+  "max_regression_drop": 0.0
+}

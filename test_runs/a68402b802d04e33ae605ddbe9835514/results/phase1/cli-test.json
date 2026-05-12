@@ -1,0 +1,149 @@
+{
+  "active_checkpoint_id": "cli-test-candidate-1",
+  "aggregate": {
+    "general": {
+      "count": 1,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 2,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "offset_delta": 1
+    },
+    "created_at": "2026-05-02T14:24:56.032447+00:00",
+    "id": "cli-test-candidate-1",
+    "metadata": {
+      "note": "Deterministic fake adapter update; no model download or GPU required.",
+      "trainer": "FakeTrainer"
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 2,
+        "id": "train-increment-1",
+        "input": 1,
+        "metadata": {
+          "family": "increment"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "fake_adapter"
+  },
+  "candidate_checkpoint_id": "cli-test-candidate-1",
+  "candidate_checkpoint_path": "test_runs\\a68402b802d04e33ae605ddbe9835514\\checkpoints\\adapters\\cli-test-candidate-1.json",
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "cli-test-candidate-1",
+    "holdout_delta": 1.0,
+    "regression_delta": -1.0,
+    "reject_reason": "",
+    "target_delta": 1.0
+  },
+  "checkpoint_path": "test_runs\\a68402b802d04e33ae605ddbe9835514\\checkpoints\\adapters\\cli-test-candidate-1.json",
+  "decision": "accept",
+  "eval_results": [
+    {
+      "new_output": 3,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 2,
+      "old_score": 0.0,
+      "passed": true,
+      "split": "target_eval",
+      "task_id": "target-increment-2"
+    },
+    {
+      "new_output": 4,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 3,
+      "old_score": 0.0,
+      "passed": true,
+      "split": "target_eval",
+      "task_id": "target-increment-3"
+    },
+    {
+      "new_output": 6,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 5,
+      "old_score": 0.0,
+      "passed": true,
+      "split": "holdout",
+      "task_id": "holdout-increment-5"
+    },
+    {
+      "new_output": 1,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 0,
+      "old_score": 1.0,
+      "passed": false,
+      "split": "regression",
+      "task_id": "regression-identity-0"
+    },
+    {
+      "new_output": 5,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 4,
+      "old_score": 1.0,
+      "passed": false,
+      "split": "regression",
+      "task_id": "regression-identity-4"
+    },
+    {
+      "new_output": 10,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 9,
+      "old_score": 1.0,
+      "passed": false,
+      "split": "general",
+      "task_id": "general-identity-9"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\a68402b802d04e33ae605ddbe9835514\\checkpoints\\ledger.json",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.0,
+  "result_path": "test_runs\\a68402b802d04e33ae605ddbe9835514\\results\\phase1\\cli-test.json",
+  "rollback_path": "test_runs\\a68402b802d04e33ae605ddbe9835514\\checkpoints\\adapters\\base.json",
+  "rollback_performed": false,
+  "run_id": "cli-test",
+  "thresholds": {
+    "max_regression_drop": 1.0,
+    "min_holdout_delta": 0.0,
+    "min_target_delta": 0.2
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "not_primary",
+  "candidate_evaluations": [
+    {
+      "candidate": {
+        "id": "not_primary-replay_lora_low_lr",
+        "metadata": {
+          "candidate_recipe": "replay_lora_low_lr",
+          "canonical_candidate_type": "replay_lora",
+          "advisor_rank": 1,
+          "advisor_risk_score": 0.2,
+          "advisor_selection_score": 1.0,
+          "predicted_will_regress": false,
+          "predicted_will_be_accepted": true,
+          "predicted_will_be_selected": true
+        }
+      },
+      "candidate_result": {
+        "target_delta": 0.2,
+        "holdout_delta": 0.1,
+        "regression_delta": 0.0,
+        "accepted": true,
+        "reject_reason": ""
+      },
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1
+      },
+      "eval_results": [
+        {
+          "split": "regression",
+          "regression_failure": false
+        }
+      ]
+    }
+  ]
+}

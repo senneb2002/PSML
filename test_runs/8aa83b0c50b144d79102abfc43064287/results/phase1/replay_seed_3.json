@@ -1,0 +1,692 @@
+{
+  "active_checkpoint_id": "replay_seed_3-target-only",
+  "active_policy": "latest_accepted",
+  "adapter_size_bytes": null,
+  "aggregate": {
+    "general": {
+      "count": 4,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 4,
+      "delta": -0.25,
+      "new_score": 0.75,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "offset_delta": 0,
+      "rules": [
+        {
+          "damage_family": "string_transform",
+          "improve_family": "arithmetic",
+          "type": "interfering_rule"
+        }
+      ]
+    },
+    "created_at": "2026-05-05T20:23:20.332059+00:00",
+    "id": "replay_seed_3-target-only",
+    "metadata": {
+      "eval_time_seconds": 0.0001159000676125288,
+      "generator": "target_only",
+      "target_family": "arithmetic",
+      "uses_replay": false
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 2,
+        "family": "arithmetic",
+        "id": "train-arithmetic-1",
+        "input": 1,
+        "metadata": {
+          "rule": "increment"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "fake_adapter"
+  },
+  "candidate_checkpoint_id": "replay_seed_3-target-only",
+  "candidate_checkpoint_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\replay_seed_3-target-only\\adapter.json",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 4,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 4,
+          "delta": -0.25,
+          "new_score": 0.75,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "offset_delta": 0,
+          "rules": [
+            {
+              "damage_family": "string_transform",
+              "improve_family": "arithmetic",
+              "type": "interfering_rule"
+            }
+          ]
+        },
+        "created_at": "2026-05-05T20:23:20.332059+00:00",
+        "id": "replay_seed_3-target-only",
+        "metadata": {
+          "eval_time_seconds": 0.0001159000676125288,
+          "generator": "target_only",
+          "target_family": "arithmetic",
+          "uses_replay": false
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 2,
+            "family": "arithmetic",
+            "id": "train-arithmetic-1",
+            "input": 1,
+            "metadata": {
+              "rule": "increment"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "fake_adapter"
+      },
+      "candidate_checkpoint_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\replay_seed_3-target-only\\adapter.json",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "replay_seed_3-target-only",
+        "holdout_delta": 1.0,
+        "regression_delta": -0.25,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.75
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 3,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 3,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 2,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-arithmetic-2"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 4,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 4,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 3,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-arithmetic-3"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 6,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 6,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 5,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-arithmetic-5"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "CAT",
+          "family": "string_transform",
+          "improvement": false,
+          "new_output": "CAT__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "CAT",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-string-upper"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "paris",
+          "family": "key_value_recall",
+          "improvement": false,
+          "new_output": "paris",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "paris",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-kv-capital"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "positive",
+          "family": "classification",
+          "improvement": false,
+          "new_output": "positive",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "positive",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-classification-sentiment"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def bar(): return 1",
+          "family": "simple_code_edit",
+          "improvement": false,
+          "new_output": "def bar(): return 1",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def bar(): return 1",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-code-rename"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "padded",
+          "family": "string_transform",
+          "improvement": false,
+          "new_output": "padded",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "padded",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-string-trim"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "blue",
+          "family": "key_value_recall",
+          "improvement": false,
+          "new_output": "blue",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "blue",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-kv-color"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "high",
+          "family": "classification",
+          "improvement": false,
+          "new_output": "high",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "high",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-classification-priority"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "x = 2",
+          "family": "simple_code_edit",
+          "improvement": false,
+          "new_output": "x = 2",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "x = 2",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-code-constant"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+        "weighted_score": 1.75
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "replay_seed_3-target-only",
+    "holdout_delta": 1.0,
+    "regression_delta": -0.25,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 1.75
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "replay_seed_3-target-only",
+      "adapter_size": null,
+      "candidate_name": "replay_seed_3-target-only",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": -0.25,
+      "reject_reason": "",
+      "replay_examples_used": 0,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 1,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_only",
+      "weighted_score": 1.75
+    }
+  ],
+  "checkpoint_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\replay_seed_3-target-only\\adapter.json",
+  "decision": "accept",
+  "device": null,
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 3,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 3,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 2,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-arithmetic-2"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 4,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 4,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 3,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-arithmetic-3"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 6,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 6,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 5,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-arithmetic-5"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": "CAT",
+      "family": "string_transform",
+      "improvement": false,
+      "new_output": "CAT__wrong",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "CAT",
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-string-upper"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "paris",
+      "family": "key_value_recall",
+      "improvement": false,
+      "new_output": "paris",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "paris",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-kv-capital"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "positive",
+      "family": "classification",
+      "improvement": false,
+      "new_output": "positive",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "positive",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-classification-sentiment"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def bar(): return 1",
+      "family": "simple_code_edit",
+      "improvement": false,
+      "new_output": "def bar(): return 1",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def bar(): return 1",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-code-rename"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "padded",
+      "family": "string_transform",
+      "improvement": false,
+      "new_output": "padded",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "padded",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-string-trim"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "blue",
+      "family": "key_value_recall",
+      "improvement": false,
+      "new_output": "blue",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "blue",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-kv-color"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "high",
+      "family": "classification",
+      "improvement": false,
+      "new_output": "high",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "high",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-classification-priority"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "x = 2",
+      "family": "simple_code_edit",
+      "improvement": false,
+      "new_output": "x = 2",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "x = 2",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-code-constant"
+    }
+  ],
+  "eval_time_seconds": 0.0001159000676125288,
+  "family_split_aggregate": [
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "arithmetic",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "arithmetic",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "classification",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "general"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "classification",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "key_value_recall",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "general"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "key_value_recall",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "simple_code_edit",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "general"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "simple_code_edit",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 1,
+      "delta": 0.0,
+      "family": "string_transform",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "general"
+    },
+    {
+      "count": 1,
+      "delta": -1.0,
+      "family": "string_transform",
+      "improvements": 0,
+      "new_score": 0.0,
+      "old_score": 1.0,
+      "regression_failures": 1,
+      "split": "regression"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\ledger.json",
+  "model_name_or_path": null,
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.75,
+  "reset_run": false,
+  "result_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\results\\phase1\\replay_seed_3.json",
+  "rollback_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "reset_run": false,
+    "run_id": "replay_seed_3",
+    "seed": 3
+  },
+  "run_id": "replay_seed_3",
+  "run_mode": "continual",
+  "seed": 3,
+  "selected_candidate_id": "replay_seed_3-target-only",
+  "starting_checkpoint_id": "base",
+  "starting_checkpoint_path": "test_runs\\8aa83b0c50b144d79102abfc43064287\\checkpoints\\replay_seed_3\\base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 1.0,
+    "max_regression_drop": 1.0,
+    "min_holdout_score": 0.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": null,
+  "trainable_parameter_count": null,
+  "training_time_seconds": null
+}

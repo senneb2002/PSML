@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": "coding-regression-placeholder",
+      "split": "regression",
+      "input": 0,
+      "expected": 0,
+      "metadata": {"note": "placeholder for future local coding tasks"}
+    }
+  ]
+}

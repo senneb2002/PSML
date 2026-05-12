@@ -1,0 +1,104 @@
+{
+  "run_id": "phase3a_symbolic_1",
+  "candidate_evaluations": [
+    {
+      "candidate": {
+        "id": "phase3a_symbolic_1-naive_lora_high_lr",
+        "metadata": {
+          "candidate_recipe": "naive_lora_high_lr",
+          "canonical_candidate_type": "naive_lora",
+          "advisor_rank": 1,
+          "advisor_risk_score": 0.8,
+          "advisor_selection_score": 1.0,
+          "predicted_will_regress": true,
+          "predicted_will_be_accepted": false,
+          "predicted_will_be_selected": false
+        }
+      },
+      "candidate_result": {
+        "target_delta": 0.2,
+        "holdout_delta": 0.1,
+        "regression_delta": -0.2,
+        "accepted": false,
+        "reject_reason": "regression_drop_exceeded"
+      },
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null
+      },
+      "eval_results": [
+        {
+          "split": "regression",
+          "regression_failure": true
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "phase3a_symbolic_1-replay_lora_low_replay",
+        "metadata": {
+          "candidate_recipe": "replay_lora_low_replay",
+          "canonical_candidate_type": "replay_lora",
+          "advisor_rank": 2,
+          "advisor_risk_score": 0.2,
+          "advisor_selection_score": 0.5,
+          "predicted_will_regress": false,
+          "predicted_will_be_accepted": true,
+          "predicted_will_be_selected": true
+        }
+      },
+      "candidate_result": {
+        "target_delta": 0.2,
+        "holdout_delta": 0.1,
+        "regression_delta": 0.0,
+        "accepted": true,
+        "reject_reason": ""
+      },
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1
+      },
+      "eval_results": [
+        {
+          "split": "regression",
+          "regression_failure": false
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "phase3a_symbolic_1-naive_lora_high_lr-attempt-2",
+        "metadata": {
+          "candidate_recipe": "naive_lora_high_lr",
+          "canonical_candidate_type": "naive_lora",
+          "advisor_rank": 3,
+          "advisor_risk_score": 0.8,
+          "advisor_selection_score": 0.3333333333333333,
+          "predicted_will_regress": true,
+          "predicted_will_be_accepted": false,
+          "predicted_will_be_selected": false
+        }
+      },
+      "candidate_result": {
+        "target_delta": 0.2,
+        "holdout_delta": 0.1,
+        "regression_delta": -0.2,
+        "accepted": false,
+        "reject_reason": "regression_drop_exceeded"
+      },
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null
+      },
+      "eval_results": [
+        {
+          "split": "regression",
+          "regression_failure": true
+        }
+      ]
+    }
+  ]
+}

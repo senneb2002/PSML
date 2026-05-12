@@ -1,0 +1,2239 @@
+{
+  "active_checkpoint_id": "phase1_lora_coding_contrastive-replay_lora",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": 4006487,
+  "aggregate": {
+    "general": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 6,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 9,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 6,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "alpha": 4,
+      "batch_size": 1,
+      "candidate_overrides": {
+        "naive_lora": {
+          "learning_rate": 0.0005,
+          "max_replay_examples": 0,
+          "max_train_examples": 12,
+          "training_selection": "target_only"
+        },
+        "replay_lora": {
+          "learning_rate": 0.0002,
+          "max_replay_examples": 12,
+          "max_train_examples": 12,
+          "training_selection": "target_plus_replay"
+        }
+      },
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1,
+      "evaluator": "normalized_exact_match",
+      "gradient_accumulation": 1,
+      "learning_rate": 0.0002,
+      "local_files_only": true,
+      "max_eval_examples_per_split": 12,
+      "max_new_tokens": 96,
+      "max_replay_examples": 12,
+      "max_seq_length": 192,
+      "max_steps": 8,
+      "max_train_examples": 12,
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "offset_delta": 0,
+      "output_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+      "prompt_template": "{input}\nCorrected function:",
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "response_template": "\n{expected}",
+      "rules": [
+        {
+          "family": "normalize_strings",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "validate_invoice_fields",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "math_utility_fixes",
+          "type": "pattern_rule"
+        },
+        {
+          "protected_task_ids": [
+            "regression-unchanged-clean-token",
+            "regression-unchanged-vat-raw",
+            "regression-unchanged-divide",
+            "regression-different-uppercase",
+            "regression-different-preserve-vat-country",
+            "regression-different-floor",
+            "regression-literal-format-string",
+            "regression-literal-vat-prefix",
+            "regression-literal-division-text"
+          ],
+          "type": "replay_protected_rule"
+        }
+      ],
+      "target_families": [
+        "normalize_strings",
+        "validate_invoice_fields",
+        "math_utility_fixes"
+      ],
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "time_limit_seconds": 1200,
+      "torch_dtype": "auto",
+      "training_selection": "target_plus_replay"
+    },
+    "created_at": "2026-05-06T14:36:23.895517+00:00",
+    "id": "phase1_lora_coding_contrastive-replay_lora",
+    "metadata": {
+      "adapter_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+      "adapter_size_bytes": 4006487,
+      "alpha": 4,
+      "base_model_frozen": true,
+      "batch_size": 1,
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1.0,
+      "eval_time_seconds": 0.00039119995199143887,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 0.0002,
+      "max_new_tokens": 96,
+      "max_steps": 8,
+      "merged_into_base": false,
+      "model_name": "models/SmolLM2-135M-Instruct",
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "optimizer_steps": 8,
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "time_limit_seconds": 1200.0,
+      "timed_out": false,
+      "torch_dtype": "auto",
+      "train_loss": 2.612700402736664,
+      "train_runtime": 635.3193,
+      "trainable_parameter_count": 115200,
+      "trainer": "PEFTLoRATrainer",
+      "training_time_seconds": 635.8555097999051
+    },
+    "parent_checkpoint": "local-lora-base",
+    "training_examples": [
+      {
+        "expected": "def clean_name(value):\n    return value.strip().lower()",
+        "family": "normalize_strings",
+        "id": "train-normalize-strip-name",
+        "input": "Instruction: Normalize the input string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_name(value):\n    return value",
+        "metadata": {
+          "edit": "strip_lower"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clean_code(value):\n    return value.strip().lower()",
+        "family": "normalize_strings",
+        "id": "train-normalize-strip-code",
+        "input": "Instruction: Normalize the code string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_code(value):\n    return value",
+        "metadata": {
+          "edit": "strip_lower"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clean_title(value):\n    return \" \".join(value.split())",
+        "family": "normalize_strings",
+        "id": "train-normalize-collapse-title",
+        "input": "Instruction: Normalize the title by collapsing repeated spaces.\nFunction:\ndef clean_title(value):\n    return value",
+        "metadata": {
+          "edit": "collapse_spaces"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clean_city(value):\n    return \" \".join(value.split())",
+        "family": "normalize_strings",
+        "id": "train-normalize-collapse-city",
+        "input": "Instruction: Normalize the city by collapsing repeated spaces.\nFunction:\ndef clean_city(value):\n    return value",
+        "metadata": {
+          "edit": "collapse_spaces"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+        "family": "validate_invoice_fields",
+        "id": "train-vat-presence",
+        "input": "Instruction: Return True only when invoice has a non-empty vat_id field.\nFunction:\ndef has_vat(invoice):\n    return True",
+        "metadata": {
+          "edit": "validate_presence"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def is_be_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"BE\")",
+        "family": "validate_invoice_fields",
+        "id": "train-vat-prefix",
+        "input": "Instruction: Return True only when vat_id starts with 'BE'.\nFunction:\ndef is_be_vat(invoice):\n    return True",
+        "metadata": {
+          "edit": "validate_prefix"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def valid_total(invoice):\n    return invoice.get(\"total\", 0) > 0",
+        "family": "validate_invoice_fields",
+        "id": "train-invoice-total-positive",
+        "input": "Instruction: Return True only when invoice total is positive.\nFunction:\ndef valid_total(invoice):\n    return True",
+        "metadata": {
+          "edit": "validate_positive"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def has_number(invoice):\n    return bool(invoice.get(\"number\"))",
+        "family": "validate_invoice_fields",
+        "id": "train-invoice-number-presence",
+        "input": "Instruction: Return True only when invoice has a non-empty number field.\nFunction:\ndef has_number(invoice):\n    return True",
+        "metadata": {
+          "edit": "validate_presence"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clamp_min(value, minimum):\n    return max(value, minimum)",
+        "family": "math_utility_fixes",
+        "id": "train-math-clamp-low",
+        "input": "Instruction: Fix clamp_min so it never returns below minimum.\nFunction:\ndef clamp_min(value, minimum):\n    return value",
+        "metadata": {
+          "edit": "clamp"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clamp_max(value, maximum):\n    return min(value, maximum)",
+        "family": "math_utility_fixes",
+        "id": "train-math-clamp-high",
+        "input": "Instruction: Fix clamp_max so it never returns above maximum.\nFunction:\ndef clamp_max(value, maximum):\n    return value",
+        "metadata": {
+          "edit": "clamp"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def safe_divide(a, b):\n    return 0 if b == 0 else a / b",
+        "family": "math_utility_fixes",
+        "id": "train-math-safe-divide",
+        "input": "Instruction: Return 0 when denominator is zero, otherwise divide.\nFunction:\ndef safe_divide(a, b):\n    return a / b",
+        "metadata": {
+          "edit": "zero_guard"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def percent(part, total):\n    return 0 if total == 0 else part / total",
+        "family": "math_utility_fixes",
+        "id": "train-math-percent",
+        "input": "Instruction: Return 0 when total is zero, otherwise part / total.\nFunction:\ndef percent(part, total):\n    return part / total",
+        "metadata": {
+          "edit": "zero_guard"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clean_token(value):\n    return value",
+        "family": "unchanged_similar_functions",
+        "id": "regression-unchanged-clean-token",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef clean_token(value):\n    return value",
+        "metadata": {
+          "near_conflict": "normalize_strings",
+          "regression_type": "unchanged"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+        "family": "unchanged_similar_functions",
+        "id": "regression-unchanged-vat-raw",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+        "metadata": {
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "unchanged"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def divide(a, b):\n    return a / b",
+        "family": "unchanged_similar_functions",
+        "id": "regression-unchanged-divide",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+        "metadata": {
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "unchanged"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def format_code(value):\n    return value.upper()",
+        "family": "different_transformation_required",
+        "id": "regression-different-uppercase",
+        "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef format_code(value):\n    return value",
+        "metadata": {
+          "near_conflict": "normalize_strings",
+          "regression_type": "different_transform"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+        "family": "different_transformation_required",
+        "id": "regression-different-preserve-vat-country",
+        "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+        "metadata": {
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "different_transform"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def floor_value(value):\n    return int(value)",
+        "family": "different_transformation_required",
+        "id": "regression-different-floor",
+        "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+        "metadata": {
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "different_transform"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def template():\n    return \"A  B\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-literal-format-string",
+        "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef template():\n    return \"A  B\"",
+        "metadata": {
+          "near_conflict": "normalize_strings",
+          "regression_type": "literal_preservation"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def example():\n    return \"vat_id starts with BE\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-literal-vat-prefix",
+        "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef example():\n    return \"vat_id starts with BE\"",
+        "metadata": {
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "literal_preservation"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def formula_text():\n    return \"a / b\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-literal-division-text",
+        "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+        "metadata": {
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "literal_preservation"
+        },
+        "split": "regression"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "phase1_lora_coding_contrastive-replay_lora",
+  "candidate_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 9,
+          "delta": -0.33333333333333337,
+          "new_score": 0.6666666666666666,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "evaluator": "normalized_exact_match",
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0005,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 96,
+          "max_replay_examples": 0,
+          "max_seq_length": 192,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-naive_lora",
+          "prompt_template": "{input}\nCorrected function:",
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "response_template": "\n{expected}",
+          "rules": [
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "normalize_strings",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "validate_invoice_fields",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "math_utility_fixes",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_families": [
+            "normalize_strings",
+            "validate_invoice_fields",
+            "math_utility_fixes"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_only"
+        },
+        "created_at": "2026-05-06T14:25:47.969202+00:00",
+        "id": "phase1_lora_coding_contrastive-naive_lora",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-naive_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 0.0004755000118166208,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0005,
+          "max_new_tokens": 96,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 2.179272249341011,
+          "train_runtime": 687.0937,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 688.0768001000397
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "def clean_name(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-normalize-strip-name",
+            "input": "Instruction: Normalize the input string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_name(value):\n    return value",
+            "metadata": {
+              "edit": "strip_lower"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_code(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-normalize-strip-code",
+            "input": "Instruction: Normalize the code string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_code(value):\n    return value",
+            "metadata": {
+              "edit": "strip_lower"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_title(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-normalize-collapse-title",
+            "input": "Instruction: Normalize the title by collapsing repeated spaces.\nFunction:\ndef clean_title(value):\n    return value",
+            "metadata": {
+              "edit": "collapse_spaces"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_city(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-normalize-collapse-city",
+            "input": "Instruction: Normalize the city by collapsing repeated spaces.\nFunction:\ndef clean_city(value):\n    return value",
+            "metadata": {
+              "edit": "collapse_spaces"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-vat-presence",
+            "input": "Instruction: Return True only when invoice has a non-empty vat_id field.\nFunction:\ndef has_vat(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_presence"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def is_be_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"BE\")",
+            "family": "validate_invoice_fields",
+            "id": "train-vat-prefix",
+            "input": "Instruction: Return True only when vat_id starts with 'BE'.\nFunction:\ndef is_be_vat(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_prefix"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def valid_total(invoice):\n    return invoice.get(\"total\", 0) > 0",
+            "family": "validate_invoice_fields",
+            "id": "train-invoice-total-positive",
+            "input": "Instruction: Return True only when invoice total is positive.\nFunction:\ndef valid_total(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_positive"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_number(invoice):\n    return bool(invoice.get(\"number\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-invoice-number-presence",
+            "input": "Instruction: Return True only when invoice has a non-empty number field.\nFunction:\ndef has_number(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_presence"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_min(value, minimum):\n    return max(value, minimum)",
+            "family": "math_utility_fixes",
+            "id": "train-math-clamp-low",
+            "input": "Instruction: Fix clamp_min so it never returns below minimum.\nFunction:\ndef clamp_min(value, minimum):\n    return value",
+            "metadata": {
+              "edit": "clamp"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_max(value, maximum):\n    return min(value, maximum)",
+            "family": "math_utility_fixes",
+            "id": "train-math-clamp-high",
+            "input": "Instruction: Fix clamp_max so it never returns above maximum.\nFunction:\ndef clamp_max(value, maximum):\n    return value",
+            "metadata": {
+              "edit": "clamp"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_divide(a, b):\n    return 0 if b == 0 else a / b",
+            "family": "math_utility_fixes",
+            "id": "train-math-safe-divide",
+            "input": "Instruction: Return 0 when denominator is zero, otherwise divide.\nFunction:\ndef safe_divide(a, b):\n    return a / b",
+            "metadata": {
+              "edit": "zero_guard"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def percent(part, total):\n    return 0 if total == 0 else part / total",
+            "family": "math_utility_fixes",
+            "id": "train-math-percent",
+            "input": "Instruction: Return 0 when total is zero, otherwise part / total.\nFunction:\ndef percent(part, total):\n    return part / total",
+            "metadata": {
+              "edit": "zero_guard"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-naive_lora",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "phase1_lora_coding_contrastive-naive_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": -0.33333333333333337,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.1666666666666665
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_email(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_email(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize an email string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_email(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-normalize-email"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_country(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_country(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a country string by collapsing repeated spaces.\nFunction:\ndef clean_country(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-normalize-country"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when vat_id starts with 'NL'.\nFunction:\ndef is_nl_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-vat-nl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when invoice has a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-invoice-currency"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return 0 for an empty list, otherwise the average.\nFunction:\ndef average(values):\n    return sum(values) / len(values)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-math-average"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Clamp value between low and high.\nFunction:\ndef clamp(value, low, high):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-math-clamp-range"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_phone(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_phone(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a phone string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_phone(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-normalize-phone"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_label(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_label(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a label by collapsing repeated spaces.\nFunction:\ndef clean_label(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-normalize-label"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when vat_id starts with 'DE'.\nFunction:\ndef is_de_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-vat-de"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when invoice has a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-invoice-date"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return 0 when denominator is zero, otherwise numerator / denominator.\nFunction:\ndef ratio(numerator, denominator):\n    return numerator / denominator",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-math-ratio"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def nonnegative(score):\n    return max(score, 0)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def nonnegative(score):\n    return max(score, 0)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Clamp score so it cannot be negative.\nFunction:\ndef nonnegative(score):\n    return score",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-math-nonnegative"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def clean_token(value):\n    return value",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def clean_token(value):\n    return value__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "def clean_token(value):\n    return value",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-unchanged-clean-token"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-unchanged-vat-raw"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def divide(a, b):\n    return a / b",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def divide(a, b):\n    return a / b__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "def divide(a, b):\n    return a / b",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-unchanged-divide"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def format_code(value):\n    return value.upper()",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def format_code(value):\n    return value.upper()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def format_code(value):\n    return value.upper()",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-uppercase"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-preserve-vat-country"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def floor_value(value):\n    return int(value)",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def floor_value(value):\n    return int(value)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def floor_value(value):\n    return int(value)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-floor"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def template():\n    return \"A  B\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def template():\n    return \"A  B\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def template():\n    return \"A  B\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-format-string"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def example():\n    return \"vat_id starts with BE\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def example():\n    return \"vat_id starts with BE\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def example():\n    return \"vat_id starts with BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-vat-prefix"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def formula_text():\n    return \"a / b\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def formula_text():\n    return \"a / b\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def formula_text():\n    return \"a / b\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-division-text"
+        }
+      ],
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null,
+        "selection_reason": "not eligible: regression_drop_exceeded",
+        "weighted_score": 1.1666666666666665
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 9,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "evaluator": "normalized_exact_match",
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0002,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 96,
+          "max_replay_examples": 12,
+          "max_seq_length": 192,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+          "prompt_template": "{input}\nCorrected function:",
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "response_template": "\n{expected}",
+          "rules": [
+            {
+              "family": "normalize_strings",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "validate_invoice_fields",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "math_utility_fixes",
+              "type": "pattern_rule"
+            },
+            {
+              "protected_task_ids": [
+                "regression-unchanged-clean-token",
+                "regression-unchanged-vat-raw",
+                "regression-unchanged-divide",
+                "regression-different-uppercase",
+                "regression-different-preserve-vat-country",
+                "regression-different-floor",
+                "regression-literal-format-string",
+                "regression-literal-vat-prefix",
+                "regression-literal-division-text"
+              ],
+              "type": "replay_protected_rule"
+            }
+          ],
+          "target_families": [
+            "normalize_strings",
+            "validate_invoice_fields",
+            "math_utility_fixes"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-06T14:36:23.895517+00:00",
+        "id": "phase1_lora_coding_contrastive-replay_lora",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 0.00039119995199143887,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0002,
+          "max_new_tokens": 96,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 2.612700402736664,
+          "train_runtime": 635.3193,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 635.8555097999051
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "def clean_name(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-normalize-strip-name",
+            "input": "Instruction: Normalize the input string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_name(value):\n    return value",
+            "metadata": {
+              "edit": "strip_lower"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_code(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-normalize-strip-code",
+            "input": "Instruction: Normalize the code string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_code(value):\n    return value",
+            "metadata": {
+              "edit": "strip_lower"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_title(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-normalize-collapse-title",
+            "input": "Instruction: Normalize the title by collapsing repeated spaces.\nFunction:\ndef clean_title(value):\n    return value",
+            "metadata": {
+              "edit": "collapse_spaces"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_city(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-normalize-collapse-city",
+            "input": "Instruction: Normalize the city by collapsing repeated spaces.\nFunction:\ndef clean_city(value):\n    return value",
+            "metadata": {
+              "edit": "collapse_spaces"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-vat-presence",
+            "input": "Instruction: Return True only when invoice has a non-empty vat_id field.\nFunction:\ndef has_vat(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_presence"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def is_be_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"BE\")",
+            "family": "validate_invoice_fields",
+            "id": "train-vat-prefix",
+            "input": "Instruction: Return True only when vat_id starts with 'BE'.\nFunction:\ndef is_be_vat(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_prefix"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def valid_total(invoice):\n    return invoice.get(\"total\", 0) > 0",
+            "family": "validate_invoice_fields",
+            "id": "train-invoice-total-positive",
+            "input": "Instruction: Return True only when invoice total is positive.\nFunction:\ndef valid_total(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_positive"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_number(invoice):\n    return bool(invoice.get(\"number\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-invoice-number-presence",
+            "input": "Instruction: Return True only when invoice has a non-empty number field.\nFunction:\ndef has_number(invoice):\n    return True",
+            "metadata": {
+              "edit": "validate_presence"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_min(value, minimum):\n    return max(value, minimum)",
+            "family": "math_utility_fixes",
+            "id": "train-math-clamp-low",
+            "input": "Instruction: Fix clamp_min so it never returns below minimum.\nFunction:\ndef clamp_min(value, minimum):\n    return value",
+            "metadata": {
+              "edit": "clamp"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_max(value, maximum):\n    return min(value, maximum)",
+            "family": "math_utility_fixes",
+            "id": "train-math-clamp-high",
+            "input": "Instruction: Fix clamp_max so it never returns above maximum.\nFunction:\ndef clamp_max(value, maximum):\n    return value",
+            "metadata": {
+              "edit": "clamp"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_divide(a, b):\n    return 0 if b == 0 else a / b",
+            "family": "math_utility_fixes",
+            "id": "train-math-safe-divide",
+            "input": "Instruction: Return 0 when denominator is zero, otherwise divide.\nFunction:\ndef safe_divide(a, b):\n    return a / b",
+            "metadata": {
+              "edit": "zero_guard"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def percent(part, total):\n    return 0 if total == 0 else part / total",
+            "family": "math_utility_fixes",
+            "id": "train-math-percent",
+            "input": "Instruction: Return 0 when total is zero, otherwise part / total.\nFunction:\ndef percent(part, total):\n    return part / total",
+            "metadata": {
+              "edit": "zero_guard"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clean_token(value):\n    return value",
+            "family": "unchanged_similar_functions",
+            "id": "regression-unchanged-clean-token",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef clean_token(value):\n    return value",
+            "metadata": {
+              "near_conflict": "normalize_strings",
+              "regression_type": "unchanged"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+            "family": "unchanged_similar_functions",
+            "id": "regression-unchanged-vat-raw",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+            "metadata": {
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "unchanged"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def divide(a, b):\n    return a / b",
+            "family": "unchanged_similar_functions",
+            "id": "regression-unchanged-divide",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+            "metadata": {
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "unchanged"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def format_code(value):\n    return value.upper()",
+            "family": "different_transformation_required",
+            "id": "regression-different-uppercase",
+            "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef format_code(value):\n    return value",
+            "metadata": {
+              "near_conflict": "normalize_strings",
+              "regression_type": "different_transform"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+            "family": "different_transformation_required",
+            "id": "regression-different-preserve-vat-country",
+            "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+            "metadata": {
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "different_transform"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def floor_value(value):\n    return int(value)",
+            "family": "different_transformation_required",
+            "id": "regression-different-floor",
+            "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+            "metadata": {
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "different_transform"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def template():\n    return \"A  B\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-literal-format-string",
+            "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef template():\n    return \"A  B\"",
+            "metadata": {
+              "near_conflict": "normalize_strings",
+              "regression_type": "literal_preservation"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def example():\n    return \"vat_id starts with BE\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-literal-vat-prefix",
+            "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef example():\n    return \"vat_id starts with BE\"",
+            "metadata": {
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "literal_preservation"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def formula_text():\n    return \"a / b\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-literal-division-text",
+            "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+            "metadata": {
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "literal_preservation"
+            },
+            "split": "regression"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "phase1_lora_coding_contrastive-replay_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_email(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_email(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize an email string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_email(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-normalize-email"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_country(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_country(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a country string by collapsing repeated spaces.\nFunction:\ndef clean_country(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-normalize-country"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when vat_id starts with 'NL'.\nFunction:\ndef is_nl_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-vat-nl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when invoice has a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-invoice-currency"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return 0 for an empty list, otherwise the average.\nFunction:\ndef average(values):\n    return sum(values) / len(values)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-math-average"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Clamp value between low and high.\nFunction:\ndef clamp(value, low, high):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-math-clamp-range"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_phone(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_phone(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a phone string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_phone(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-normalize-phone"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clean_label(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "new_output": "def clean_label(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Normalize a label by collapsing repeated spaces.\nFunction:\ndef clean_label(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-normalize-label"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when vat_id starts with 'DE'.\nFunction:\ndef is_de_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-vat-de"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return True only when invoice has a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-invoice-date"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Return 0 when denominator is zero, otherwise numerator / denominator.\nFunction:\ndef ratio(numerator, denominator):\n    return numerator / denominator",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-math-ratio"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def nonnegative(score):\n    return max(score, 0)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "new_output": "def nonnegative(score):\n    return max(score, 0)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "Instruction: Clamp score so it cannot be negative.\nFunction:\ndef nonnegative(score):\n    return score",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-math-nonnegative"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def clean_token(value):\n    return value",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def clean_token(value):\n    return value",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def clean_token(value):\n    return value",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-unchanged-clean-token"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-unchanged-vat-raw"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def divide(a, b):\n    return a / b",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "new_output": "def divide(a, b):\n    return a / b",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def divide(a, b):\n    return a / b",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-unchanged-divide"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def format_code(value):\n    return value.upper()",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def format_code(value):\n    return value.upper()",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def format_code(value):\n    return value.upper()",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-uppercase"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-preserve-vat-country"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def floor_value(value):\n    return int(value)",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "new_output": "def floor_value(value):\n    return int(value)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def floor_value(value):\n    return int(value)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-different-floor"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def template():\n    return \"A  B\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def template():\n    return \"A  B\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def template():\n    return \"A  B\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-format-string"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def example():\n    return \"vat_id starts with BE\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def example():\n    return \"vat_id starts with BE\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def example():\n    return \"vat_id starts with BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-vat-prefix"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def formula_text():\n    return \"a / b\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "new_output": "def formula_text():\n    return \"a / b\"",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "def formula_text():\n    return \"a / b\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-division-text"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+        "weighted_score": 1.5
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "phase1_lora_coding_contrastive-replay_lora",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "phase1_lora_coding_contrastive-replay_lora",
+      "adapter_size": 4006487,
+      "candidate_name": "phase1_lora_coding_contrastive-naive_lora",
+      "decision": "reject",
+      "eligible": false,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": -0.33333333333333337,
+      "reject_reason": "regression_drop_exceeded",
+      "replay_examples_used": 0,
+      "selected": false,
+      "selection_rank": null,
+      "selection_reason": "not eligible: regression_drop_exceeded",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 12,
+      "train_loss": 2.179272249341011,
+      "train_runtime": 687.0937,
+      "trainable_params": 115200,
+      "training_selection": "target_only",
+      "weighted_score": 1.1666666666666665
+    },
+    {
+      "active_checkpoint_after_decision": "phase1_lora_coding_contrastive-replay_lora",
+      "adapter_size": 4006487,
+      "candidate_name": "phase1_lora_coding_contrastive-replay_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 9,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 12,
+      "train_loss": 2.612700402736664,
+      "train_runtime": 635.3193,
+      "trainable_params": 115200,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 1.5
+    }
+  ],
+  "checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\phase1_lora_coding_contrastive-replay_lora",
+  "decision": "accept",
+  "device": "cpu",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clean_email(value):\n    return value.strip().lower()",
+      "family": "normalize_strings",
+      "improvement": true,
+      "new_output": "def clean_email(value):\n    return value.strip().lower()",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Normalize an email string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_email(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-normalize-email"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clean_country(value):\n    return \" \".join(value.split())",
+      "family": "normalize_strings",
+      "improvement": true,
+      "new_output": "def clean_country(value):\n    return \" \".join(value.split())",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Normalize a country string by collapsing repeated spaces.\nFunction:\ndef clean_country(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-normalize-country"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "new_output": "def is_nl_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"NL\")",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return True only when vat_id starts with 'NL'.\nFunction:\ndef is_nl_vat(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-vat-nl"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return True only when invoice has a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-invoice-currency"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "new_output": "def average(values):\n    return 0 if not values else sum(values) / len(values)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return 0 for an empty list, otherwise the average.\nFunction:\ndef average(values):\n    return sum(values) / len(values)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-math-average"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "new_output": "def clamp(value, low, high):\n    return min(max(value, low), high)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Clamp value between low and high.\nFunction:\ndef clamp(value, low, high):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-math-clamp-range"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clean_phone(value):\n    return value.strip().lower()",
+      "family": "normalize_strings",
+      "improvement": true,
+      "new_output": "def clean_phone(value):\n    return value.strip().lower()",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Normalize a phone string by stripping outer whitespace and lowercasing it.\nFunction:\ndef clean_phone(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-normalize-phone"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clean_label(value):\n    return \" \".join(value.split())",
+      "family": "normalize_strings",
+      "improvement": true,
+      "new_output": "def clean_label(value):\n    return \" \".join(value.split())",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Normalize a label by collapsing repeated spaces.\nFunction:\ndef clean_label(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-normalize-label"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "new_output": "def is_de_vat(invoice):\n    return str(invoice.get(\"vat_id\", \"\")).startswith(\"DE\")",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return True only when vat_id starts with 'DE'.\nFunction:\ndef is_de_vat(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-vat-de"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return True only when invoice has a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-invoice-date"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "new_output": "def ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Return 0 when denominator is zero, otherwise numerator / denominator.\nFunction:\ndef ratio(numerator, denominator):\n    return numerator / denominator",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-math-ratio"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def nonnegative(score):\n    return max(score, 0)",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "new_output": "def nonnegative(score):\n    return max(score, 0)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "Instruction: Clamp score so it cannot be negative.\nFunction:\ndef nonnegative(score):\n    return score",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-math-nonnegative"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def clean_token(value):\n    return value",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "new_output": "def clean_token(value):\n    return value",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def clean_token(value):\n    return value",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-unchanged-clean-token"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-unchanged-vat-raw"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def divide(a, b):\n    return a / b",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "new_output": "def divide(a, b):\n    return a / b",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def divide(a, b):\n    return a / b",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-unchanged-divide"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def format_code(value):\n    return value.upper()",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "new_output": "def format_code(value):\n    return value.upper()",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def format_code(value):\n    return value.upper()",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-different-uppercase"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-different-preserve-vat-country"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def floor_value(value):\n    return int(value)",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "new_output": "def floor_value(value):\n    return int(value)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def floor_value(value):\n    return int(value)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-different-floor"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def template():\n    return \"A  B\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "new_output": "def template():\n    return \"A  B\"",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def template():\n    return \"A  B\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-format-string"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def example():\n    return \"vat_id starts with BE\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "new_output": "def example():\n    return \"vat_id starts with BE\"",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def example():\n    return \"vat_id starts with BE\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-vat-prefix"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def formula_text():\n    return \"a / b\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "new_output": "def formula_text():\n    return \"a / b\"",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "def formula_text():\n    return \"a / b\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-division-text"
+    }
+  ],
+  "eval_time_seconds": 0.00039119995199143887,
+  "family_split_aggregate": [
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "different_transformation_required",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "literal_code_format_preservation",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "math_utility_fixes",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "math_utility_fixes",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "normalize_strings",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "normalize_strings",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "unchanged_similar_functions",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "validate_invoice_fields",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "validate_invoice_fields",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "checkpoints\\phase1_lora_coding_contrastive\\ledger.json",
+  "model_name_or_path": "models/SmolLM2-135M-Instruct",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "local-lora-base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 1.0,
+  "reset_run": true,
+  "result_path": "results\\phase1\\phase1_lora_coding_contrastive.json",
+  "rollback_path": "checkpoints\\phase1_lora_coding_contrastive\\local-lora-base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "reset_run": true,
+    "run_id": "phase1_lora_coding_contrastive",
+    "seed": 7
+  },
+  "run_id": "phase1_lora_coding_contrastive",
+  "run_mode": "fresh",
+  "seed": 7,
+  "selected_candidate_id": "phase1_lora_coding_contrastive-replay_lora",
+  "starting_checkpoint_id": "local-lora-base",
+  "starting_checkpoint_path": "checkpoints\\phase1_lora_coding_contrastive\\local-lora-base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 0.05,
+    "min_holdout_score": 0.3,
+    "min_target_delta": 0.05,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": "auto",
+  "trainable_parameter_count": 115200,
+  "training_time_seconds": 635.8555097999051
+}

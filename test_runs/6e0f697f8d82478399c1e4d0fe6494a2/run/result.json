@@ -1,0 +1,134 @@
+{
+  "active_adapter_offset": 0,
+  "candidate": {
+    "description": "FakeAdapter offset change: 0 -> 1",
+    "offset": 1
+  },
+  "candidate_checkpoint_path": "test_runs\\6e0f697f8d82478399c1e4d0fe6494a2\\run\\checkpoints\\candidate_adapter.json",
+  "checkpoint_path": "test_runs\\6e0f697f8d82478399c1e4d0fe6494a2\\run\\checkpoints\\active_adapter.json",
+  "decision": "reject",
+  "evals": {
+    "holdout": {
+      "correct": 2,
+      "details": [
+        {
+          "correct": true,
+          "expected": 6,
+          "input": 5,
+          "prediction": 6
+        },
+        {
+          "correct": true,
+          "expected": 7,
+          "input": 6,
+          "prediction": 7
+        }
+      ],
+      "score": 1.0,
+      "total": 2
+    },
+    "new_regression": {
+      "correct": 0,
+      "details": [
+        {
+          "correct": false,
+          "expected": 0,
+          "input": 0,
+          "prediction": 1
+        },
+        {
+          "correct": false,
+          "expected": 4,
+          "input": 4,
+          "prediction": 5
+        }
+      ],
+      "score": 0.0,
+      "total": 2
+    },
+    "new_target": {
+      "correct": 3,
+      "details": [
+        {
+          "correct": true,
+          "expected": 2,
+          "input": 1,
+          "prediction": 2
+        },
+        {
+          "correct": true,
+          "expected": 3,
+          "input": 2,
+          "prediction": 3
+        },
+        {
+          "correct": true,
+          "expected": 4,
+          "input": 3,
+          "prediction": 4
+        }
+      ],
+      "score": 1.0,
+      "total": 3
+    },
+    "old_regression": {
+      "correct": 2,
+      "details": [
+        {
+          "correct": true,
+          "expected": 0,
+          "input": 0,
+          "prediction": 0
+        },
+        {
+          "correct": true,
+          "expected": 4,
+          "input": 4,
+          "prediction": 4
+        }
+      ],
+      "score": 1.0,
+      "total": 2
+    },
+    "old_target": {
+      "correct": 0,
+      "details": [
+        {
+          "correct": false,
+          "expected": 2,
+          "input": 1,
+          "prediction": 1
+        },
+        {
+          "correct": false,
+          "expected": 3,
+          "input": 2,
+          "prediction": 2
+        },
+        {
+          "correct": false,
+          "expected": 4,
+          "input": 3,
+          "prediction": 3
+        }
+      ],
+      "score": 0.0,
+      "total": 3
+    }
+  },
+  "holdout_score": 1.0,
+  "new_score": 1.0,
+  "old_regression_score": 1.0,
+  "old_score": 0.0,
+  "phase": "phase1_local_plasticity",
+  "regression_drop": 1.0,
+  "regression_score": 0.0,
+  "rollback_path": "test_runs\\6e0f697f8d82478399c1e4d0fe6494a2\\run\\checkpoints\\rollback_adapter.json",
+  "rollback_performed": true,
+  "target_improvement": 1.0,
+  "target_task": "arithmetic_increment",
+  "thresholds": {
+    "max_regression_drop": 0.0,
+    "min_target_improvement": 0.2
+  }
+}

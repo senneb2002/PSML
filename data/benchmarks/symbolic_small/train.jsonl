@@ -1,0 +1,30 @@
+{"id":"train-string-01","family":"string_transform","split":"train","input":"uppercase(cat)","expected":"CAT","metadata":{"rule":"uppercase"}}
+{"id":"train-string-02","family":"string_transform","split":"train","input":"uppercase(dog)","expected":"DOG","metadata":{"rule":"uppercase"}}
+{"id":"train-string-03","family":"string_transform","split":"train","input":"uppercase(owl)","expected":"OWL","metadata":{"rule":"uppercase"}}
+{"id":"train-string-04","family":"string_transform","split":"train","input":"reverse(ab)","expected":"ba","metadata":{"rule":"reverse"}}
+{"id":"train-string-05","family":"string_transform","split":"train","input":"reverse(cd)","expected":"dc","metadata":{"rule":"reverse"}}
+{"id":"train-string-06","family":"string_transform","split":"train","input":"reverse(ef)","expected":"fe","metadata":{"rule":"reverse"}}
+{"id":"train-string-07","family":"string_transform","split":"train","input":"prefix_x(red)","expected":"x_red","metadata":{"rule":"prefix_x"}}
+{"id":"train-string-08","family":"string_transform","split":"train","input":"prefix_x(blue)","expected":"x_blue","metadata":{"rule":"prefix_x"}}
+{"id":"train-string-09","family":"string_transform","split":"train","input":"suffix_z(sun)","expected":"sun_z","metadata":{"rule":"suffix_z"}}
+{"id":"train-string-10","family":"string_transform","split":"train","input":"suffix_z(moon)","expected":"moon_z","metadata":{"rule":"suffix_z"}}
+{"id":"train-label-01","family":"classification_label","split":"train","input":"sentiment(great)","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"train-label-02","family":"classification_label","split":"train","input":"sentiment(awful)","expected":"negative","metadata":{"labels":["negative","positive"]}}
+{"id":"train-label-03","family":"classification_label","split":"train","input":"priority(urgent)","expected":"high","metadata":{"labels":["low","high"]}}
+{"id":"train-label-04","family":"classification_label","split":"train","input":"priority(later)","expected":"low","metadata":{"labels":["low","high"]}}
+{"id":"train-label-05","family":"classification_label","split":"train","input":"topic(invoice)","expected":"billing","metadata":{"labels":["billing","support"]}}
+{"id":"train-label-06","family":"classification_label","split":"train","input":"topic(error)","expected":"support","metadata":{"labels":["billing","support"]}}
+{"id":"train-label-07","family":"classification_label","split":"train","input":"intent(buy)","expected":"purchase","metadata":{"labels":["purchase","cancel"]}}
+{"id":"train-label-08","family":"classification_label","split":"train","input":"intent(stop)","expected":"cancel","metadata":{"labels":["purchase","cancel"]}}
+{"id":"train-label-09","family":"classification_label","split":"train","input":"size(elephant)","expected":"large","metadata":{"labels":["small","large"]}}
+{"id":"train-label-10","family":"classification_label","split":"train","input":"size(ant)","expected":"small","metadata":{"labels":["small","large"]}}
+{"id":"train-code-01","family":"simple_code_edit","split":"train","input":"rename function foo to bar: def foo(): return 1","expected":"def bar(): return 1","metadata":{"edit":"rename_function"}}
+{"id":"train-code-02","family":"simple_code_edit","split":"train","input":"rename function add to sum_values: def add(a,b): return a+b","expected":"def sum_values(a,b): return a+b","metadata":{"edit":"rename_function"}}
+{"id":"train-code-03","family":"simple_code_edit","split":"train","input":"change return 0 to return 1: def f(): return 0","expected":"def f(): return 1","metadata":{"edit":"change_literal"}}
+{"id":"train-code-04","family":"simple_code_edit","split":"train","input":"change True to False: flag = True","expected":"flag = False","metadata":{"edit":"change_bool"}}
+{"id":"train-code-05","family":"simple_code_edit","split":"train","input":"replace var x with y: x = 3","expected":"y = 3","metadata":{"edit":"rename_variable"}}
+{"id":"train-code-06","family":"simple_code_edit","split":"train","input":"add pass body: def todo():","expected":"def todo(): pass","metadata":{"edit":"add_body"}}
+{"id":"train-code-07","family":"simple_code_edit","split":"train","input":"change print hi to print bye: print('hi')","expected":"print('bye')","metadata":{"edit":"change_string"}}
+{"id":"train-code-08","family":"simple_code_edit","split":"train","input":"rename class Cat to Dog: class Cat: pass","expected":"class Dog: pass","metadata":{"edit":"rename_class"}}
+{"id":"train-code-09","family":"simple_code_edit","split":"train","input":"replace == with !=: if a == b: pass","expected":"if a != b: pass","metadata":{"edit":"operator"}}
+{"id":"train-code-10","family":"simple_code_edit","split":"train","input":"increment literal 2 to 3: value = 2","expected":"value = 3","metadata":{"edit":"change_literal"}}

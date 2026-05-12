@@ -1,0 +1,1008 @@
+{
+  "active_checkpoint_id": "lora-limited-replay_lora",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": null,
+  "aggregate": {
+    "general": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 4,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "benchmark_name": "tasks",
+  "candidate": {
+    "adapter_config": {
+      "alpha": 4,
+      "batch_size": 1,
+      "candidate_recipe": "replay_lora",
+      "canonical_candidate_type": "replay_lora",
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1,
+      "gradient_accumulation": 1,
+      "learning_rate": 0.001,
+      "local_files_only": true,
+      "max_eval_per_split": 4,
+      "max_new_tokens": 32,
+      "max_replay_examples": 4,
+      "max_seq_length": 128,
+      "max_target_examples": 4,
+      "model_name_or_path": "mock-local-model",
+      "offset_delta": 0,
+      "output_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "rules": [
+        {
+          "family": "arithmetic",
+          "type": "pattern_rule"
+        },
+        {
+          "protected_task_ids": [
+            "regression-0",
+            "regression-1",
+            "regression-2",
+            "regression-3",
+            "regression-4",
+            "regression-5"
+          ],
+          "type": "replay_protected_rule"
+        }
+      ],
+      "target_family": "arithmetic",
+      "torch_dtype": "auto",
+      "training_selection": "target_plus_replay"
+    },
+    "created_at": "2026-05-11T21:10:31.984641+00:00",
+    "id": "lora-limited-replay_lora",
+    "metadata": {
+      "actual_will_be_accepted": true,
+      "actual_will_be_selected": true,
+      "actual_will_regress": false,
+      "adapter_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+      "base_model_frozen": true,
+      "candidate_recipe": "replay_lora",
+      "canonical_candidate_type": "replay_lora",
+      "dry_run_pruning": false,
+      "eval_time_seconds": 0.0001270999200642109,
+      "generator": "replay_lora",
+      "learning_rate": 0.001,
+      "lora_alpha": 4,
+      "lora_rank": 2,
+      "merged_into_base": false,
+      "rank": 2,
+      "recipe_family": "replay_lora",
+      "replay_ratio": 0.5,
+      "synthetic_replay_enabled": false,
+      "trainer": "MockPEFTTrainer",
+      "training_selection": "target_plus_replay"
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 1,
+        "family": "arithmetic",
+        "id": "train-0",
+        "input": "add(0,1)",
+        "metadata": {},
+        "split": "train"
+      },
+      {
+        "expected": 2,
+        "family": "arithmetic",
+        "id": "train-1",
+        "input": "add(1,1)",
+        "metadata": {},
+        "split": "train"
+      },
+      {
+        "expected": 3,
+        "family": "arithmetic",
+        "id": "train-2",
+        "input": "add(2,1)",
+        "metadata": {},
+        "split": "train"
+      },
+      {
+        "expected": 4,
+        "family": "arithmetic",
+        "id": "train-3",
+        "input": "add(3,1)",
+        "metadata": {},
+        "split": "train"
+      },
+      {
+        "expected": "stable",
+        "family": "classification",
+        "id": "regression-0",
+        "input": "label(0)",
+        "metadata": {},
+        "split": "regression"
+      },
+      {
+        "expected": "stable",
+        "family": "classification",
+        "id": "regression-1",
+        "input": "label(1)",
+        "metadata": {},
+        "split": "regression"
+      },
+      {
+        "expected": "stable",
+        "family": "classification",
+        "id": "regression-2",
+        "input": "label(2)",
+        "metadata": {},
+        "split": "regression"
+      },
+      {
+        "expected": "stable",
+        "family": "classification",
+        "id": "regression-3",
+        "input": "label(3)",
+        "metadata": {},
+        "split": "regression"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "lora-limited-replay_lora",
+  "candidate_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 4,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_recipe": "naive_lora",
+          "canonical_candidate_type": "naive_lora",
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "gradient_accumulation": 1,
+          "learning_rate": 0.001,
+          "local_files_only": true,
+          "max_eval_per_split": 4,
+          "max_new_tokens": 32,
+          "max_replay_examples": 0,
+          "max_seq_length": 128,
+          "max_target_examples": 4,
+          "model_name_or_path": "mock-local-model",
+          "offset_delta": 0,
+          "output_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-naive_lora",
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "rules": [
+            {
+              "damage_family": "classification",
+              "improve_family": "arithmetic",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_family": "arithmetic",
+          "torch_dtype": "auto",
+          "training_selection": "target_only"
+        },
+        "created_at": "2026-05-11T21:10:31.983907+00:00",
+        "id": "lora-limited-naive_lora",
+        "metadata": {
+          "actual_will_be_accepted": false,
+          "actual_will_be_selected": false,
+          "actual_will_regress": true,
+          "adapter_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-naive_lora",
+          "base_model_frozen": true,
+          "candidate_recipe": "naive_lora",
+          "canonical_candidate_type": "naive_lora",
+          "dry_run_pruning": false,
+          "eval_time_seconds": 0.00013589998707175255,
+          "generator": "naive_lora",
+          "learning_rate": 0.001,
+          "lora_alpha": 4,
+          "lora_rank": 2,
+          "merged_into_base": false,
+          "rank": 2,
+          "recipe_family": "naive_lora",
+          "replay_ratio": 0.0,
+          "synthetic_replay_enabled": false,
+          "trainer": "MockPEFTTrainer",
+          "training_selection": "target_only"
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 1,
+            "family": "arithmetic",
+            "id": "train-0",
+            "input": "add(0,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 2,
+            "family": "arithmetic",
+            "id": "train-1",
+            "input": "add(1,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 3,
+            "family": "arithmetic",
+            "id": "train-2",
+            "input": "add(2,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 4,
+            "family": "arithmetic",
+            "id": "train-3",
+            "input": "add(3,1)",
+            "metadata": {},
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-naive_lora",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "lora-limited-naive_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": -1.0,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 11,
+          "family": "arithmetic",
+          "improvement": true,
+          "input": "add(10,1)",
+          "new_output": 11,
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "add(10,1)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 12,
+          "family": "arithmetic",
+          "improvement": true,
+          "input": "add(11,1)",
+          "new_output": 12,
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "add(11,1)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(0)",
+          "new_output": "stable__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(1)",
+          "new_output": "stable__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-1"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(2)",
+          "new_output": "stable__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-2"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(3)",
+          "new_output": "stable__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-3"
+        }
+      ],
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null,
+        "selection_reason": "not eligible: regression_drop_exceeded",
+        "weighted_score": 1.0
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 4,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_recipe": "replay_lora",
+          "canonical_candidate_type": "replay_lora",
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "gradient_accumulation": 1,
+          "learning_rate": 0.001,
+          "local_files_only": true,
+          "max_eval_per_split": 4,
+          "max_new_tokens": 32,
+          "max_replay_examples": 4,
+          "max_seq_length": 128,
+          "max_target_examples": 4,
+          "model_name_or_path": "mock-local-model",
+          "offset_delta": 0,
+          "output_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "rules": [
+            {
+              "family": "arithmetic",
+              "type": "pattern_rule"
+            },
+            {
+              "protected_task_ids": [
+                "regression-0",
+                "regression-1",
+                "regression-2",
+                "regression-3",
+                "regression-4",
+                "regression-5"
+              ],
+              "type": "replay_protected_rule"
+            }
+          ],
+          "target_family": "arithmetic",
+          "torch_dtype": "auto",
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-11T21:10:31.984641+00:00",
+        "id": "lora-limited-replay_lora",
+        "metadata": {
+          "actual_will_be_accepted": true,
+          "actual_will_be_selected": true,
+          "actual_will_regress": false,
+          "adapter_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+          "base_model_frozen": true,
+          "candidate_recipe": "replay_lora",
+          "canonical_candidate_type": "replay_lora",
+          "dry_run_pruning": false,
+          "eval_time_seconds": 0.0001270999200642109,
+          "generator": "replay_lora",
+          "learning_rate": 0.001,
+          "lora_alpha": 4,
+          "lora_rank": 2,
+          "merged_into_base": false,
+          "rank": 2,
+          "recipe_family": "replay_lora",
+          "replay_ratio": 0.5,
+          "synthetic_replay_enabled": false,
+          "trainer": "MockPEFTTrainer",
+          "training_selection": "target_plus_replay"
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 1,
+            "family": "arithmetic",
+            "id": "train-0",
+            "input": "add(0,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 2,
+            "family": "arithmetic",
+            "id": "train-1",
+            "input": "add(1,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 3,
+            "family": "arithmetic",
+            "id": "train-2",
+            "input": "add(2,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": 4,
+            "family": "arithmetic",
+            "id": "train-3",
+            "input": "add(3,1)",
+            "metadata": {},
+            "split": "train"
+          },
+          {
+            "expected": "stable",
+            "family": "classification",
+            "id": "regression-0",
+            "input": "label(0)",
+            "metadata": {},
+            "split": "regression"
+          },
+          {
+            "expected": "stable",
+            "family": "classification",
+            "id": "regression-1",
+            "input": "label(1)",
+            "metadata": {},
+            "split": "regression"
+          },
+          {
+            "expected": "stable",
+            "family": "classification",
+            "id": "regression-2",
+            "input": "label(2)",
+            "metadata": {},
+            "split": "regression"
+          },
+          {
+            "expected": "stable",
+            "family": "classification",
+            "id": "regression-3",
+            "input": "label(3)",
+            "metadata": {},
+            "split": "regression"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "lora-limited-replay_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 2.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 11,
+          "family": "arithmetic",
+          "improvement": true,
+          "input": "add(10,1)",
+          "new_output": 11,
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "add(10,1)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 12,
+          "family": "arithmetic",
+          "improvement": true,
+          "input": "add(11,1)",
+          "new_output": 12,
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "add(11,1)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-0"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(0)",
+          "new_output": "stable",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-0"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(1)",
+          "new_output": "stable",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-1"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(2)",
+          "new_output": "stable",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-2"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "stable",
+          "family": "classification",
+          "improvement": false,
+          "input": "label(3)",
+          "new_output": "stable",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "stable",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-3"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+        "weighted_score": 2.0
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "lora-limited-replay_lora",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 2.0
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "lora-limited-replay_lora",
+      "adapter_size": null,
+      "advisor_rank": null,
+      "advisor_risk_score": null,
+      "advisor_selection_score": null,
+      "candidate_name": "lora-limited-naive_lora",
+      "candidate_recipe": "naive_lora",
+      "canonical_candidate_type": "naive_lora",
+      "decision": "reject",
+      "eligible": false,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": -1.0,
+      "reject_reason": "regression_drop_exceeded",
+      "replay_examples_used": 0,
+      "selected": false,
+      "selection_rank": null,
+      "selection_reason": "not eligible: regression_drop_exceeded",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 4,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_only",
+      "weighted_score": 1.0
+    },
+    {
+      "active_checkpoint_after_decision": "lora-limited-replay_lora",
+      "adapter_size": null,
+      "advisor_rank": null,
+      "advisor_risk_score": null,
+      "advisor_selection_score": null,
+      "candidate_name": "lora-limited-replay_lora",
+      "candidate_recipe": "replay_lora",
+      "canonical_candidate_type": "replay_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 4,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 4,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 2.0
+    }
+  ],
+  "checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\adapter_outputs\\lora-limited-replay_lora",
+  "decision": "accept",
+  "device": null,
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 11,
+      "family": "arithmetic",
+      "improvement": true,
+      "input": "add(10,1)",
+      "new_output": 11,
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "add(10,1)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-0"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 12,
+      "family": "arithmetic",
+      "improvement": true,
+      "input": "add(11,1)",
+      "new_output": 12,
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "add(11,1)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-0"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "stable",
+      "family": "classification",
+      "improvement": false,
+      "input": "label(0)",
+      "new_output": "stable",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "stable",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-0"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "stable",
+      "family": "classification",
+      "improvement": false,
+      "input": "label(1)",
+      "new_output": "stable",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "stable",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-1"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "stable",
+      "family": "classification",
+      "improvement": false,
+      "input": "label(2)",
+      "new_output": "stable",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "stable",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-2"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "stable",
+      "family": "classification",
+      "improvement": false,
+      "input": "label(3)",
+      "new_output": "stable",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "stable",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-3"
+    }
+  ],
+  "eval_time_seconds": 0.0001270999200642109,
+  "evaluator": "normalized_exact",
+  "experience_outcome_log_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\results\\phase1_experience\\lora-limited.jsonl",
+  "experience_outcome_schema_version": 1,
+  "family_split_aggregate": [
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "arithmetic",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "arithmetic",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 4,
+      "delta": 0.0,
+      "family": "classification",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\checkpoints\\lora-limited\\ledger.json",
+  "model_name_or_path": null,
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "phase2_candidate_outcome_log_path": "data\\outcomes\\phase1_candidate_outcomes.jsonl",
+  "phase3a_advisor_ranking": [
+    {
+      "actual_selection_rank": null,
+      "advisor_rank": null,
+      "advisor_risk_score": null,
+      "advisor_selection_score": null,
+      "candidate_id": "lora-limited-naive_lora",
+      "candidate_recipe": "naive_lora",
+      "canonical_candidate_type": "naive_lora",
+      "eligible": false,
+      "eval_time_seconds": 0.00013589998707175255,
+      "holdout_delta": 1.0,
+      "predicted_will_be_accepted": null,
+      "predicted_will_be_selected": null,
+      "predicted_will_regress": null,
+      "regression_delta": -1.0,
+      "regression_failures": 4,
+      "selected": false,
+      "target_delta": 1.0,
+      "train_runtime": null
+    },
+    {
+      "actual_selection_rank": 1,
+      "advisor_rank": null,
+      "advisor_risk_score": null,
+      "advisor_selection_score": null,
+      "candidate_id": "lora-limited-replay_lora",
+      "candidate_recipe": "replay_lora",
+      "canonical_candidate_type": "replay_lora",
+      "eligible": true,
+      "eval_time_seconds": 0.0001270999200642109,
+      "holdout_delta": 1.0,
+      "predicted_will_be_accepted": null,
+      "predicted_will_be_selected": null,
+      "predicted_will_regress": null,
+      "regression_delta": 0.0,
+      "regression_failures": 0,
+      "selected": true,
+      "target_delta": 1.0,
+      "train_runtime": null
+    }
+  ],
+  "regression_score": 1.0,
+  "reset_run": true,
+  "result_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\results\\phase1\\lora-limited.json",
+  "rollback_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\checkpoints\\lora-limited\\base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "reset_run": true,
+    "run_id": "lora-limited",
+    "seed": 7
+  },
+  "run_id": "lora-limited",
+  "run_mode": "fresh",
+  "seed": 7,
+  "selected_candidate_id": "lora-limited-replay_lora",
+  "starting_checkpoint_id": "base",
+  "starting_checkpoint_path": "test_runs\\3c5db3f151bb4e4db99835ad0f16a215\\checkpoints\\lora-limited\\base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 1.0,
+    "max_regression_drop": 0.0,
+    "min_holdout_score": 1.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": null,
+  "trainable_parameter_count": null,
+  "training_time_seconds": null
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "alias-old",
+  "seed": 1,
+  "selected_candidate_id": "alias-old-target-with-replay",
+  "decision": "accept",
+  "active_checkpoint_id": "alias-old-target-with-replay",
+  "candidate_result": {
+    "candidate_id": "alias-old-target-with-replay",
+    "target_delta": 1.0,
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "accepted": true,
+    "reject_reason": "",
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "candidate_name": "alias-old-target-only",
+      "training_selection": "target_only",
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": -0.5,
+      "eligible": false,
+      "weighted_score": 1.0,
+      "selected": false,
+      "decision": "reject",
+      "reject_reason": "regression_drop_exceeded"
+    },
+    {
+      "candidate_name": "alias-old-target-with-replay",
+      "training_selection": "target_plus_replay",
+      "target_delta": 1.0,
+      "holdout_delta": 1.0,
+      "regression_delta": 0.0,
+      "eligible": true,
+      "weighted_score": 1.5,
+      "selected": true,
+      "decision": "accept",
+      "reject_reason": ""
+    }
+  ]
+}

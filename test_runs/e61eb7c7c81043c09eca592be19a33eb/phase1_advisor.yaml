@@ -1,0 +1,28 @@
+{
+  "run_id": "advisor-test",
+  "seed": 7,
+  "task_data_path": "data/toy_tasks.yaml",
+  "results_dir": "test_runs\\e61eb7c7c81043c09eca592be19a33eb\\results",
+  "checkpoint_dir": "test_runs\\e61eb7c7c81043c09eca592be19a33eb\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "fake",
+  "adapter_config": {
+    "offset_delta": 1
+  },
+  "candidate_generators": [
+    "target_only",
+    "target_with_replay"
+  ],
+  "min_target_delta": 0.2,
+  "min_holdout_score": 0.0,
+  "max_regression_drop": 1.0,
+  "phase2_advisor": {
+    "enabled": true,
+    "predictor_path": "test_runs\\6ac8a457e31b4f1189a1ea51813b45f8\\advisor_snapshot.jsonl",
+    "targets": [
+      "will_regress",
+      "will_be_accepted",
+      "will_be_selected"
+    ]
+  }
+}

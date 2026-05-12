@@ -1,0 +1,6 @@
+{"id":"p3b-target-uppercase-ant","family":"uppercase","split":"target_eval","input":"uppercase(ant)","expected":"ANT","metadata":{"harder_than_train":true}}
+{"id":"p3b-target-uppercase-mixed","family":"uppercase","split":"target_eval","input":"uppercase(gray fox)","expected":"GRAY FOX","metadata":{"harder_than_train":true}}
+{"id":"p3b-target-reverse-gh","family":"reverse","split":"target_eval","input":"reverse(gh)","expected":"hg","metadata":{"harder_than_train":true}}
+{"id":"p3b-target-reverse-word","family":"reverse","split":"target_eval","input":"reverse(lamp)","expected":"pmal","metadata":{"harder_than_train":true}}
+{"id":"p3b-target-prefix-yellow","family":"prefix_x","split":"target_eval","input":"prefix_x(yellow)","expected":"x_yellow","metadata":{"harder_than_train":true}}
+{"id":"p3b-target-prefix-two-word","family":"prefix_x","split":"target_eval","input":"prefix_x(dark blue)","expected":"x_dark_blue","metadata":{"harder_than_train":true}}

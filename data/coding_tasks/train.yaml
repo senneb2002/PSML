@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": "coding-train-placeholder",
+      "split": "train",
+      "input": 1,
+      "expected": 2,
+      "metadata": {"note": "placeholder for future local coding tasks"}
+    }
+  ]
+}

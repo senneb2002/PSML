@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plastic-lab"
+version = "0.1.0"
+description = "Phase 1 local plasticity research harness for Plastic Small Model Lab."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+train = [
+    "accelerate>=0.27",
+    "peft>=0.11",
+    "torch>=2.1",
+    "transformers>=4.40",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"

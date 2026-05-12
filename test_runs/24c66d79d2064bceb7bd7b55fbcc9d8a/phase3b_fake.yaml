@@ -1,0 +1,46 @@
+{
+  "run": {
+    "run_id": "phase3b-test-85d59cb21f994a108f55c9b9e0529634",
+    "seed": 5,
+    "reset_run": true,
+    "fast_dev_run": false
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  },
+  "task_file": "data/benchmarks/phase3b_harder_symbolic",
+  "results_dir": "test_runs\\24c66d79d2064bceb7bd7b55fbcc9d8a\\results",
+  "checkpoint_dir": "test_runs\\24c66d79d2064bceb7bd7b55fbcc9d8a\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "fake",
+  "candidate_generators": [
+    "naive_lora_medium_lr",
+    "replay_lora_low_replay",
+    "replay_lora_medium_replay",
+    "replay_lora_high_replay",
+    "replay_lora_high_lr",
+    "rank4_lora"
+  ],
+  "phase3a_candidate_expansion": true,
+  "phase3b_harder_ranking": true,
+  "dry_run_pruning": false,
+  "target_families": [
+    "uppercase",
+    "reverse",
+    "prefix_x"
+  ],
+  "rank": 2,
+  "alpha": 4,
+  "learning_rate": 0.0002,
+  "max_train_examples": 4,
+  "max_replay_examples": 4,
+  "max_eval_examples_per_split": 10,
+  "max_steps": 8,
+  "max_new_tokens": 128,
+  "min_target_delta": 0.05,
+  "min_holdout_score": 0.0,
+  "max_regression_drop": 1.0,
+  "target_weight": 1.0,
+  "holdout_weight": 0.5,
+  "regression_weight": 1.0
+}

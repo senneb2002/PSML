@@ -1,0 +1,37 @@
+{
+  "run_id": "compare-002",
+  "seed": 2,
+  "selected_candidate_id": null,
+  "decision": "reject",
+  "active_checkpoint_id": "base",
+  "candidate_result": {
+    "candidate_id": "naive_lora",
+    "target_delta": 0.8,
+    "holdout_delta": 0.2,
+    "regression_delta": -1.0,
+    "accepted": false,
+    "reject_reason": "regression_drop_exceeded",
+    "weighted_score": 0.0,
+    "timed_out": false
+  },
+  "candidate_summaries": [
+    {
+      "candidate_name": "naive_lora",
+      "training_selection": "target_only",
+      "train_examples_used": 2,
+      "replay_examples_used": 0,
+      "optimizer_steps": 2,
+      "train_runtime": 12.0,
+      "train_loss": 6.0,
+      "trainable_params": 100,
+      "adapter_size": 1000,
+      "target_delta": 0.8,
+      "holdout_delta": 0.2,
+      "regression_delta": -1.0,
+      "decision": "reject",
+      "reject_reason": "regression_drop_exceeded",
+      "timed_out": false,
+      "active_checkpoint_after_decision": "base"
+    }
+  ]
+}

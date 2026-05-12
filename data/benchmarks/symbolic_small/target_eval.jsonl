@@ -1,0 +1,20 @@
+{"id":"target-string-01","family":"string_transform","split":"target_eval","input":"uppercase(fox)","expected":"FOX","metadata":{"rule":"uppercase"}}
+{"id":"target-string-02","family":"string_transform","split":"target_eval","input":"uppercase(bee)","expected":"BEE","metadata":{"rule":"uppercase"}}
+{"id":"target-string-03","family":"string_transform","split":"target_eval","input":"reverse(gh)","expected":"hg","metadata":{"rule":"reverse"}}
+{"id":"target-string-04","family":"string_transform","split":"target_eval","input":"reverse(ij)","expected":"ji","metadata":{"rule":"reverse"}}
+{"id":"target-string-05","family":"string_transform","split":"target_eval","input":"prefix_x(green)","expected":"x_green","metadata":{"rule":"prefix_x"}}
+{"id":"target-string-06","family":"string_transform","split":"target_eval","input":"prefix_x(gold)","expected":"x_gold","metadata":{"rule":"prefix_x"}}
+{"id":"target-string-07","family":"string_transform","split":"target_eval","input":"suffix_z(star)","expected":"star_z","metadata":{"rule":"suffix_z"}}
+{"id":"target-string-08","family":"string_transform","split":"target_eval","input":"suffix_z(sky)","expected":"sky_z","metadata":{"rule":"suffix_z"}}
+{"id":"target-label-01","family":"classification_label","split":"target_eval","input":"sentiment(excellent)","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"target-label-02","family":"classification_label","split":"target_eval","input":"sentiment(terrible)","expected":"negative","metadata":{"labels":["negative","positive"]}}
+{"id":"target-label-03","family":"classification_label","split":"target_eval","input":"priority(now)","expected":"high","metadata":{"labels":["low","high"]}}
+{"id":"target-label-04","family":"classification_label","split":"target_eval","input":"priority(someday)","expected":"low","metadata":{"labels":["low","high"]}}
+{"id":"target-label-05","family":"classification_label","split":"target_eval","input":"topic(receipt)","expected":"billing","metadata":{"labels":["billing","support"]}}
+{"id":"target-label-06","family":"classification_label","split":"target_eval","input":"topic(crash)","expected":"support","metadata":{"labels":["billing","support"]}}
+{"id":"target-code-01","family":"simple_code_edit","split":"target_eval","input":"rename function old to new: def old(): return 2","expected":"def new(): return 2","metadata":{"edit":"rename_function"}}
+{"id":"target-code-02","family":"simple_code_edit","split":"target_eval","input":"change return 4 to return 5: def f(): return 4","expected":"def f(): return 5","metadata":{"edit":"change_literal"}}
+{"id":"target-code-03","family":"simple_code_edit","split":"target_eval","input":"change False to True: flag = False","expected":"flag = True","metadata":{"edit":"change_bool"}}
+{"id":"target-code-04","family":"simple_code_edit","split":"target_eval","input":"replace var total with count: total = 9","expected":"count = 9","metadata":{"edit":"rename_variable"}}
+{"id":"target-code-05","family":"simple_code_edit","split":"target_eval","input":"rename class Bird to Plane: class Bird: pass","expected":"class Plane: pass","metadata":{"edit":"rename_class"}}
+{"id":"target-code-06","family":"simple_code_edit","split":"target_eval","input":"replace != with ==: if ready != done: pass","expected":"if ready == done: pass","metadata":{"edit":"operator"}}

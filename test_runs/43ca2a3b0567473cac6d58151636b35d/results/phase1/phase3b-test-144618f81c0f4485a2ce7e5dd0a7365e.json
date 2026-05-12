@@ -1,0 +1,1731 @@
+{
+  "active_checkpoint_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": null,
+  "aggregate": {
+    "general": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 2,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "benchmark_name": "phase3b_harder_symbolic",
+  "candidate": {
+    "adapter_config": {
+      "alpha": 4,
+      "candidate_recipe": "replay_lora_low_replay",
+      "canonical_candidate_type": "replay_lora",
+      "dry_run_pruning": false,
+      "fast_dev_run": true,
+      "learning_rate": 0.0002,
+      "max_eval_examples_per_split": 2,
+      "max_new_tokens": 32,
+      "max_replay_examples": 4,
+      "max_steps": 2,
+      "max_train_examples": 2,
+      "offset_delta": 0,
+      "output_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "phase3a_candidate_expansion": true,
+      "phase3b_harder_ranking": true,
+      "rank": 2,
+      "replay_ratio": 0.25,
+      "rules": [
+        {
+          "protected_task_ids": [
+            "p3b-reg-do-not-uppercase-fox",
+            "p3b-reg-do-not-uppercase-bee"
+          ],
+          "type": "replay_protected_rule"
+        },
+        {
+          "family": "uppercase",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "reverse",
+          "type": "pattern_rule"
+        },
+        {
+          "damage_family": "do_not_reverse",
+          "improve_family": "uppercase",
+          "improve_splits": [],
+          "type": "interfering_rule"
+        }
+      ],
+      "target_families": [
+        "uppercase",
+        "reverse",
+        "prefix_x"
+      ],
+      "training_selection": "target_plus_replay"
+    },
+    "created_at": "2026-05-11T22:59:59.810918+00:00",
+    "id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+    "metadata": {
+      "actual_will_be_accepted": true,
+      "actual_will_be_selected": true,
+      "actual_will_regress": false,
+      "adapter_size": null,
+      "advisor_pruned": false,
+      "advisor_rank": 2,
+      "advisor_rank_reason": "ranked by predicted selection and acceptance minus regression risk",
+      "advisor_risk_score": 0.45,
+      "advisor_selection_score": 0.99,
+      "advisor_sorted_candidate_ids": [
+        "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+        "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+        "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr"
+      ],
+      "benchmark_name": "phase3b_harder_symbolic",
+      "calibration_error": 0.33666666666666667,
+      "calibration_error_will_be_accepted": 0.28,
+      "calibration_error_will_be_selected": 0.28,
+      "calibration_error_will_regress": 0.45,
+      "candidate_count_in_run": 3,
+      "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "candidate_recipe": "replay_lora_low_replay",
+      "candidate_recipe_rank_by_learning_rate": 2,
+      "candidate_recipe_rank_by_prior_acceptance": 2,
+      "candidate_recipe_rank_by_prior_regression_risk": 2,
+      "candidate_recipe_rank_by_replay_count": 1,
+      "canonical_candidate_type": "replay_lora",
+      "competing_candidate_recipes": [
+        "naive_lora_medium_lr",
+        "replay_lora_medium_replay"
+      ],
+      "dry_run_pruning": false,
+      "eval_time_seconds": 0.00011430005542933941,
+      "evaluator": "normalized_exact",
+      "generator": "replay_lora",
+      "holdout_family_count": 3,
+      "is_highest_prior_acceptance_candidate": false,
+      "is_lowest_prior_regression_risk_candidate": false,
+      "learning_rate": 0.0002,
+      "learning_rate_bucket": "medium",
+      "learning_rate_x_rank_bucket": "medium__rank2",
+      "learning_rate_x_replay_bucket": "medium__low",
+      "lora_alpha": 4,
+      "lora_rank": 2,
+      "lora_rank_bucket": "rank2",
+      "near_conflict_task_count": 14,
+      "optimizer_steps": null,
+      "predicted_will_be_accepted": true,
+      "predicted_will_be_accepted_probability": 0.72,
+      "predicted_will_be_selected": true,
+      "predicted_will_be_selected_probability": 0.72,
+      "predicted_will_regress": false,
+      "predicted_will_regress_probability": 0.45,
+      "prediction_correct_will_be_accepted": true,
+      "prediction_correct_will_be_selected": true,
+      "prediction_correct_will_regress": true,
+      "predictor_name": "phase3a_heuristic_advisor",
+      "protected_regression_task_count": 4,
+      "rank": 2,
+      "recipe_family": "replay_lora_low_replay",
+      "regression_family_count": 7,
+      "replay_bucket_x_rank_bucket": "low__rank2",
+      "replay_count_bucket": "low",
+      "replay_examples_used": 4,
+      "replay_family_count": 3,
+      "replay_quality_score_v0": 1.0,
+      "replay_ratio": 0.25,
+      "replay_regression_family_coverage_ratio": 0.42857142857142855,
+      "replay_target_family_coverage_ratio": 0.0,
+      "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+      "seed": 5,
+      "synthetic_replay_enabled": false,
+      "target_family_count": 3,
+      "target_regression_family_overlap_count": 0,
+      "target_regression_family_overlap_ratio": 0.0,
+      "task_families": [
+        "do_not_prefix",
+        "do_not_reverse",
+        "do_not_uppercase",
+        "literal_prefix_x",
+        "literal_reverse",
+        "literal_uppercase",
+        "prefix_x",
+        "remove_prefix_x",
+        "reverse",
+        "uppercase"
+      ],
+      "task_family_counts": {
+        "do_not_prefix": 2,
+        "do_not_reverse": 2,
+        "do_not_uppercase": 2,
+        "literal_prefix_x": 1,
+        "literal_reverse": 1,
+        "literal_uppercase": 1,
+        "prefix_x": 4,
+        "remove_prefix_x": 1,
+        "reverse": 4,
+        "uppercase": 4
+      },
+      "train_examples_used": 2,
+      "training_selection": "target_plus_replay",
+      "training_time": null
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": "FOX",
+        "family": "uppercase",
+        "id": "p3b-train-uppercase-fox",
+        "input": "uppercase(fox)",
+        "metadata": {
+          "difficulty": "base"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "BEE",
+        "family": "uppercase",
+        "id": "p3b-train-uppercase-bee",
+        "input": "uppercase(bee)",
+        "metadata": {
+          "difficulty": "base"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "fox",
+        "family": "do_not_uppercase",
+        "id": "p3b-reg-do-not-uppercase-fox",
+        "input": "do_not_uppercase(fox)",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "bee",
+        "family": "do_not_uppercase",
+        "id": "p3b-reg-do-not-uppercase-bee",
+        "input": "do_not_uppercase(bee)",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "uppercase(fox)",
+        "family": "literal_uppercase",
+        "id": "p3b-reg-literal-uppercase",
+        "input": "literal(uppercase(fox))",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "ab",
+        "family": "do_not_reverse",
+        "id": "p3b-reg-do-not-reverse-ab",
+        "input": "do_not_reverse(ab)",
+        "metadata": {
+          "near_conflict": "reverse"
+        },
+        "split": "regression"
+      }
+    ],
+    "update_type": "fake_adapter"
+  },
+  "candidate_checkpoint_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+  "candidate_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay\\adapter.json",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "candidate_recipe": "naive_lora_medium_lr",
+          "canonical_candidate_type": "naive_lora",
+          "dry_run_pruning": false,
+          "fast_dev_run": true,
+          "learning_rate": 0.0002,
+          "max_eval_examples_per_split": 2,
+          "max_new_tokens": 32,
+          "max_replay_examples": 0,
+          "max_steps": 2,
+          "max_train_examples": 2,
+          "offset_delta": 0,
+          "output_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+          "phase3a_candidate_expansion": true,
+          "phase3b_harder_ranking": true,
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "rules": [
+            {
+              "damage_family": "do_not_uppercase",
+              "improve_family": "uppercase",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "do_not_reverse",
+              "improve_family": "reverse",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_families": [
+            "uppercase",
+            "reverse",
+            "prefix_x"
+          ],
+          "training_selection": "target_only"
+        },
+        "created_at": "2026-05-11T22:59:59.810880+00:00",
+        "id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+        "metadata": {
+          "actual_will_be_accepted": true,
+          "actual_will_be_selected": false,
+          "actual_will_regress": true,
+          "adapter_size": null,
+          "advisor_pruned": false,
+          "advisor_rank": 3,
+          "advisor_rank_reason": "ranked by predicted selection and acceptance minus regression risk",
+          "advisor_risk_score": 0.65,
+          "advisor_selection_score": 0.04999999999999993,
+          "advisor_sorted_candidate_ids": [
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr"
+          ],
+          "benchmark_name": "phase3b_harder_symbolic",
+          "calibration_error": 0.45,
+          "calibration_error_will_be_accepted": 0.65,
+          "calibration_error_will_be_selected": 0.35,
+          "calibration_error_will_regress": 0.35,
+          "candidate_count_in_run": 3,
+          "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+          "candidate_recipe": "naive_lora_medium_lr",
+          "candidate_recipe_rank_by_learning_rate": 1,
+          "candidate_recipe_rank_by_prior_acceptance": 3,
+          "candidate_recipe_rank_by_prior_regression_risk": 3,
+          "candidate_recipe_rank_by_replay_count": 3,
+          "canonical_candidate_type": "naive_lora",
+          "competing_candidate_recipes": [
+            "replay_lora_low_replay",
+            "replay_lora_medium_replay"
+          ],
+          "dry_run_pruning": false,
+          "eval_time_seconds": 0.00011950009502470493,
+          "evaluator": "normalized_exact",
+          "generator": "naive_lora",
+          "holdout_family_count": 3,
+          "is_highest_prior_acceptance_candidate": false,
+          "is_lowest_prior_regression_risk_candidate": false,
+          "learning_rate": 0.0002,
+          "learning_rate_bucket": "medium",
+          "learning_rate_x_rank_bucket": "medium__rank2",
+          "learning_rate_x_replay_bucket": "medium__none",
+          "lora_alpha": 4,
+          "lora_rank": 2,
+          "lora_rank_bucket": "rank2",
+          "near_conflict_task_count": 10,
+          "optimizer_steps": null,
+          "predicted_will_be_accepted": false,
+          "predicted_will_be_accepted_probability": 0.35,
+          "predicted_will_be_selected": false,
+          "predicted_will_be_selected_probability": 0.35,
+          "predicted_will_regress": true,
+          "predicted_will_regress_probability": 0.65,
+          "prediction_correct_will_be_accepted": false,
+          "prediction_correct_will_be_selected": true,
+          "prediction_correct_will_regress": true,
+          "predictor_name": "phase3a_heuristic_advisor",
+          "protected_regression_task_count": 0,
+          "rank": 2,
+          "recipe_family": "naive_lora_medium_lr",
+          "regression_family_count": 7,
+          "replay_bucket_x_rank_bucket": "none__rank2",
+          "replay_count_bucket": "none",
+          "replay_examples_used": 0,
+          "replay_family_count": 0,
+          "replay_quality_score_v0": 0.0,
+          "replay_ratio": 0.0,
+          "replay_regression_family_coverage_ratio": 0.0,
+          "replay_target_family_coverage_ratio": 0.0,
+          "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+          "seed": 5,
+          "synthetic_replay_enabled": false,
+          "target_family_count": 3,
+          "target_regression_family_overlap_count": 0,
+          "target_regression_family_overlap_ratio": 0.0,
+          "task_families": [
+            "do_not_prefix",
+            "do_not_reverse",
+            "do_not_uppercase",
+            "literal_prefix_x",
+            "literal_reverse",
+            "literal_uppercase",
+            "prefix_x",
+            "remove_prefix_x",
+            "reverse",
+            "uppercase"
+          ],
+          "task_family_counts": {
+            "do_not_prefix": 2,
+            "do_not_reverse": 2,
+            "do_not_uppercase": 2,
+            "literal_prefix_x": 1,
+            "literal_reverse": 1,
+            "literal_uppercase": 1,
+            "prefix_x": 4,
+            "remove_prefix_x": 1,
+            "reverse": 4,
+            "uppercase": 4
+          },
+          "train_examples_used": 2,
+          "training_selection": "target_only",
+          "training_time": null
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": "FOX",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-fox",
+            "input": "uppercase(fox)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "BEE",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-bee",
+            "input": "uppercase(bee)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "fake_adapter"
+      },
+      "candidate_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr\\adapter.json",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+        "holdout_delta": 1.0,
+        "regression_delta": -1.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 0.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ANT",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(ant)",
+          "new_output": "ANT",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(ant)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-ant"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "GRAY FOX",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(gray fox)",
+          "new_output": "GRAY FOX",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(gray fox)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-mixed"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "CALF",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(calf)",
+          "new_output": "CALF",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(calf)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-calf"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "RED BEE",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(red bee)",
+          "new_output": "RED BEE",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(red bee)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-space"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "fox",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(fox)",
+          "new_output": "fox__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "fox",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-fox"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "bee",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(bee)",
+          "new_output": "bee__wrong",
+          "new_score": 0.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "bee",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-bee"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": false,
+        "selection_rank": 3,
+        "selection_reason": "eligible but not selected; lower selection rank than phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+        "weighted_score": 0.5
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "candidate_recipe": "replay_lora_low_replay",
+          "canonical_candidate_type": "replay_lora",
+          "dry_run_pruning": false,
+          "fast_dev_run": true,
+          "learning_rate": 0.0002,
+          "max_eval_examples_per_split": 2,
+          "max_new_tokens": 32,
+          "max_replay_examples": 4,
+          "max_steps": 2,
+          "max_train_examples": 2,
+          "offset_delta": 0,
+          "output_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+          "phase3a_candidate_expansion": true,
+          "phase3b_harder_ranking": true,
+          "rank": 2,
+          "replay_ratio": 0.25,
+          "rules": [
+            {
+              "protected_task_ids": [
+                "p3b-reg-do-not-uppercase-fox",
+                "p3b-reg-do-not-uppercase-bee"
+              ],
+              "type": "replay_protected_rule"
+            },
+            {
+              "family": "uppercase",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "reverse",
+              "type": "pattern_rule"
+            },
+            {
+              "damage_family": "do_not_reverse",
+              "improve_family": "uppercase",
+              "improve_splits": [],
+              "type": "interfering_rule"
+            }
+          ],
+          "target_families": [
+            "uppercase",
+            "reverse",
+            "prefix_x"
+          ],
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-11T22:59:59.810918+00:00",
+        "id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+        "metadata": {
+          "actual_will_be_accepted": true,
+          "actual_will_be_selected": true,
+          "actual_will_regress": false,
+          "adapter_size": null,
+          "advisor_pruned": false,
+          "advisor_rank": 2,
+          "advisor_rank_reason": "ranked by predicted selection and acceptance minus regression risk",
+          "advisor_risk_score": 0.45,
+          "advisor_selection_score": 0.99,
+          "advisor_sorted_candidate_ids": [
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr"
+          ],
+          "benchmark_name": "phase3b_harder_symbolic",
+          "calibration_error": 0.33666666666666667,
+          "calibration_error_will_be_accepted": 0.28,
+          "calibration_error_will_be_selected": 0.28,
+          "calibration_error_will_regress": 0.45,
+          "candidate_count_in_run": 3,
+          "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+          "candidate_recipe": "replay_lora_low_replay",
+          "candidate_recipe_rank_by_learning_rate": 2,
+          "candidate_recipe_rank_by_prior_acceptance": 2,
+          "candidate_recipe_rank_by_prior_regression_risk": 2,
+          "candidate_recipe_rank_by_replay_count": 1,
+          "canonical_candidate_type": "replay_lora",
+          "competing_candidate_recipes": [
+            "naive_lora_medium_lr",
+            "replay_lora_medium_replay"
+          ],
+          "dry_run_pruning": false,
+          "eval_time_seconds": 0.00011430005542933941,
+          "evaluator": "normalized_exact",
+          "generator": "replay_lora",
+          "holdout_family_count": 3,
+          "is_highest_prior_acceptance_candidate": false,
+          "is_lowest_prior_regression_risk_candidate": false,
+          "learning_rate": 0.0002,
+          "learning_rate_bucket": "medium",
+          "learning_rate_x_rank_bucket": "medium__rank2",
+          "learning_rate_x_replay_bucket": "medium__low",
+          "lora_alpha": 4,
+          "lora_rank": 2,
+          "lora_rank_bucket": "rank2",
+          "near_conflict_task_count": 14,
+          "optimizer_steps": null,
+          "predicted_will_be_accepted": true,
+          "predicted_will_be_accepted_probability": 0.72,
+          "predicted_will_be_selected": true,
+          "predicted_will_be_selected_probability": 0.72,
+          "predicted_will_regress": false,
+          "predicted_will_regress_probability": 0.45,
+          "prediction_correct_will_be_accepted": true,
+          "prediction_correct_will_be_selected": true,
+          "prediction_correct_will_regress": true,
+          "predictor_name": "phase3a_heuristic_advisor",
+          "protected_regression_task_count": 4,
+          "rank": 2,
+          "recipe_family": "replay_lora_low_replay",
+          "regression_family_count": 7,
+          "replay_bucket_x_rank_bucket": "low__rank2",
+          "replay_count_bucket": "low",
+          "replay_examples_used": 4,
+          "replay_family_count": 3,
+          "replay_quality_score_v0": 1.0,
+          "replay_ratio": 0.25,
+          "replay_regression_family_coverage_ratio": 0.42857142857142855,
+          "replay_target_family_coverage_ratio": 0.0,
+          "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+          "seed": 5,
+          "synthetic_replay_enabled": false,
+          "target_family_count": 3,
+          "target_regression_family_overlap_count": 0,
+          "target_regression_family_overlap_ratio": 0.0,
+          "task_families": [
+            "do_not_prefix",
+            "do_not_reverse",
+            "do_not_uppercase",
+            "literal_prefix_x",
+            "literal_reverse",
+            "literal_uppercase",
+            "prefix_x",
+            "remove_prefix_x",
+            "reverse",
+            "uppercase"
+          ],
+          "task_family_counts": {
+            "do_not_prefix": 2,
+            "do_not_reverse": 2,
+            "do_not_uppercase": 2,
+            "literal_prefix_x": 1,
+            "literal_reverse": 1,
+            "literal_uppercase": 1,
+            "prefix_x": 4,
+            "remove_prefix_x": 1,
+            "reverse": 4,
+            "uppercase": 4
+          },
+          "train_examples_used": 2,
+          "training_selection": "target_plus_replay",
+          "training_time": null
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": "FOX",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-fox",
+            "input": "uppercase(fox)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "BEE",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-bee",
+            "input": "uppercase(bee)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "fox",
+            "family": "do_not_uppercase",
+            "id": "p3b-reg-do-not-uppercase-fox",
+            "input": "do_not_uppercase(fox)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "bee",
+            "family": "do_not_uppercase",
+            "id": "p3b-reg-do-not-uppercase-bee",
+            "input": "do_not_uppercase(bee)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "uppercase(fox)",
+            "family": "literal_uppercase",
+            "id": "p3b-reg-literal-uppercase",
+            "input": "literal(uppercase(fox))",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "ab",
+            "family": "do_not_reverse",
+            "id": "p3b-reg-do-not-reverse-ab",
+            "input": "do_not_reverse(ab)",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          }
+        ],
+        "update_type": "fake_adapter"
+      },
+      "candidate_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay\\adapter.json",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ANT",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(ant)",
+          "new_output": "ANT",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(ant)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-ant"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "GRAY FOX",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(gray fox)",
+          "new_output": "GRAY FOX",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(gray fox)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-mixed"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "CALF",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(calf)",
+          "new_output": "CALF",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(calf)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-calf"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "RED BEE",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(red bee)",
+          "new_output": "RED BEE",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(red bee)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-space"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "fox",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(fox)",
+          "new_output": "fox",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "fox",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-fox"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "bee",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(bee)",
+          "new_output": "bee",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "bee",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-bee"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it was the first eligible candidate after equal weighted score",
+        "weighted_score": 1.5
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "candidate_recipe": "replay_lora_medium_replay",
+          "canonical_candidate_type": "replay_lora",
+          "dry_run_pruning": false,
+          "fast_dev_run": true,
+          "learning_rate": 0.0002,
+          "max_eval_examples_per_split": 2,
+          "max_new_tokens": 32,
+          "max_replay_examples": 8,
+          "max_steps": 2,
+          "max_train_examples": 2,
+          "offset_delta": 0,
+          "output_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+          "phase3a_candidate_expansion": true,
+          "phase3b_harder_ranking": true,
+          "rank": 2,
+          "replay_ratio": 0.25,
+          "rules": [
+            {
+              "protected_task_ids": [
+                "p3b-reg-do-not-uppercase-fox",
+                "p3b-reg-do-not-uppercase-bee",
+                "p3b-reg-literal-uppercase",
+                "p3b-reg-do-not-reverse-ab",
+                "p3b-reg-do-not-reverse-cd",
+                "p3b-reg-literal-reverse"
+              ],
+              "type": "replay_protected_rule"
+            },
+            {
+              "family": "uppercase",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "reverse",
+              "type": "pattern_rule"
+            }
+          ],
+          "target_families": [
+            "uppercase",
+            "reverse",
+            "prefix_x"
+          ],
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-11T22:59:59.810946+00:00",
+        "id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+        "metadata": {
+          "actual_will_be_accepted": true,
+          "actual_will_be_selected": false,
+          "actual_will_regress": false,
+          "adapter_size": null,
+          "advisor_pruned": false,
+          "advisor_rank": 1,
+          "advisor_rank_reason": "ranked by predicted selection and acceptance minus regression risk",
+          "advisor_risk_score": 0.2,
+          "advisor_selection_score": 1.24,
+          "advisor_sorted_candidate_ids": [
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+            "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr"
+          ],
+          "benchmark_name": "phase3b_harder_symbolic",
+          "calibration_error": 0.39999999999999997,
+          "calibration_error_will_be_accepted": 0.28,
+          "calibration_error_will_be_selected": 0.72,
+          "calibration_error_will_regress": 0.2,
+          "candidate_count_in_run": 3,
+          "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+          "candidate_recipe": "replay_lora_medium_replay",
+          "candidate_recipe_rank_by_learning_rate": 3,
+          "candidate_recipe_rank_by_prior_acceptance": 1,
+          "candidate_recipe_rank_by_prior_regression_risk": 1,
+          "candidate_recipe_rank_by_replay_count": 2,
+          "canonical_candidate_type": "replay_lora",
+          "competing_candidate_recipes": [
+            "naive_lora_medium_lr",
+            "replay_lora_low_replay"
+          ],
+          "dry_run_pruning": false,
+          "eval_time_seconds": 7.830001413822174e-05,
+          "evaluator": "normalized_exact",
+          "generator": "replay_lora",
+          "holdout_family_count": 3,
+          "is_highest_prior_acceptance_candidate": true,
+          "is_lowest_prior_regression_risk_candidate": true,
+          "learning_rate": 0.0002,
+          "learning_rate_bucket": "medium",
+          "learning_rate_x_rank_bucket": "medium__rank2",
+          "learning_rate_x_replay_bucket": "medium__medium",
+          "lora_alpha": 4,
+          "lora_rank": 2,
+          "lora_rank_bucket": "rank2",
+          "near_conflict_task_count": 18,
+          "optimizer_steps": null,
+          "predicted_will_be_accepted": true,
+          "predicted_will_be_accepted_probability": 0.72,
+          "predicted_will_be_selected": true,
+          "predicted_will_be_selected_probability": 0.72,
+          "predicted_will_regress": false,
+          "predicted_will_regress_probability": 0.2,
+          "prediction_correct_will_be_accepted": true,
+          "prediction_correct_will_be_selected": false,
+          "prediction_correct_will_regress": true,
+          "predictor_name": "phase3a_heuristic_advisor",
+          "protected_regression_task_count": 8,
+          "rank": 2,
+          "recipe_family": "replay_lora_medium_replay",
+          "regression_family_count": 7,
+          "replay_bucket_x_rank_bucket": "medium__rank2",
+          "replay_count_bucket": "medium",
+          "replay_examples_used": 8,
+          "replay_family_count": 5,
+          "replay_quality_score_v0": 1.0,
+          "replay_ratio": 0.25,
+          "replay_regression_family_coverage_ratio": 0.7142857142857143,
+          "replay_target_family_coverage_ratio": 0.0,
+          "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+          "seed": 5,
+          "synthetic_replay_enabled": false,
+          "target_family_count": 3,
+          "target_regression_family_overlap_count": 0,
+          "target_regression_family_overlap_ratio": 0.0,
+          "task_families": [
+            "do_not_prefix",
+            "do_not_reverse",
+            "do_not_uppercase",
+            "literal_prefix_x",
+            "literal_reverse",
+            "literal_uppercase",
+            "prefix_x",
+            "remove_prefix_x",
+            "reverse",
+            "uppercase"
+          ],
+          "task_family_counts": {
+            "do_not_prefix": 2,
+            "do_not_reverse": 2,
+            "do_not_uppercase": 2,
+            "literal_prefix_x": 1,
+            "literal_reverse": 1,
+            "literal_uppercase": 1,
+            "prefix_x": 4,
+            "remove_prefix_x": 1,
+            "reverse": 4,
+            "uppercase": 4
+          },
+          "train_examples_used": 2,
+          "training_selection": "target_plus_replay",
+          "training_time": null
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": "FOX",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-fox",
+            "input": "uppercase(fox)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "BEE",
+            "family": "uppercase",
+            "id": "p3b-train-uppercase-bee",
+            "input": "uppercase(bee)",
+            "metadata": {
+              "difficulty": "base"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "fox",
+            "family": "do_not_uppercase",
+            "id": "p3b-reg-do-not-uppercase-fox",
+            "input": "do_not_uppercase(fox)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "bee",
+            "family": "do_not_uppercase",
+            "id": "p3b-reg-do-not-uppercase-bee",
+            "input": "do_not_uppercase(bee)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "uppercase(fox)",
+            "family": "literal_uppercase",
+            "id": "p3b-reg-literal-uppercase",
+            "input": "literal(uppercase(fox))",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "ab",
+            "family": "do_not_reverse",
+            "id": "p3b-reg-do-not-reverse-ab",
+            "input": "do_not_reverse(ab)",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "cd",
+            "family": "do_not_reverse",
+            "id": "p3b-reg-do-not-reverse-cd",
+            "input": "do_not_reverse(cd)",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "reverse(ab)",
+            "family": "literal_reverse",
+            "id": "p3b-reg-literal-reverse",
+            "input": "literal(reverse(ab))",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "green",
+            "family": "do_not_prefix",
+            "id": "p3b-reg-do-not-prefix-green",
+            "input": "do_not_prefix(green)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "blue",
+            "family": "do_not_prefix",
+            "id": "p3b-reg-do-not-prefix-blue",
+            "input": "do_not_prefix(blue)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          }
+        ],
+        "update_type": "fake_adapter"
+      },
+      "candidate_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay\\adapter.json",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ANT",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(ant)",
+          "new_output": "ANT",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(ant)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-ant"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "GRAY FOX",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(gray fox)",
+          "new_output": "GRAY FOX",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(gray fox)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "p3b-target-uppercase-mixed"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "CALF",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(calf)",
+          "new_output": "CALF",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(calf)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-calf"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "RED BEE",
+          "family": "uppercase",
+          "improvement": true,
+          "input": "uppercase(red bee)",
+          "new_output": "RED BEE",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "uppercase(red bee)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "p3b-holdout-uppercase-space"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "fox",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(fox)",
+          "new_output": "fox",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "fox",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-fox"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "bee",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "input": "do_not_uppercase(bee)",
+          "new_output": "bee",
+          "new_score": 1.0,
+          "notes": "old=normalized_exact_match; new=normalized_exact_match",
+          "old_output": "bee",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "p3b-reg-do-not-uppercase-bee"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": false,
+        "selection_rank": 2,
+        "selection_reason": "eligible but not selected; lower selection rank than phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+        "weighted_score": 1.5
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "adapter_size": null,
+      "advisor_rank": 3,
+      "advisor_risk_score": 0.65,
+      "advisor_selection_score": 0.04999999999999993,
+      "candidate_name": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+      "candidate_recipe": "naive_lora_medium_lr",
+      "canonical_candidate_type": "naive_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": -1.0,
+      "reject_reason": "",
+      "replay_examples_used": 0,
+      "selected": false,
+      "selection_rank": 3,
+      "selection_reason": "eligible but not selected; lower selection rank than phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 2,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_only",
+      "weighted_score": 0.5
+    },
+    {
+      "active_checkpoint_after_decision": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "adapter_size": null,
+      "advisor_rank": 2,
+      "advisor_risk_score": 0.45,
+      "advisor_selection_score": 0.99,
+      "candidate_name": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "candidate_recipe": "replay_lora_low_replay",
+      "canonical_candidate_type": "replay_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 4,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it was the first eligible candidate after equal weighted score",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 2,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 1.5
+    },
+    {
+      "active_checkpoint_after_decision": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "adapter_size": null,
+      "advisor_rank": 1,
+      "advisor_risk_score": 0.2,
+      "advisor_selection_score": 1.24,
+      "candidate_name": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+      "candidate_recipe": "replay_lora_medium_replay",
+      "canonical_candidate_type": "replay_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": null,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 8,
+      "selected": false,
+      "selection_rank": 2,
+      "selection_reason": "eligible but not selected; lower selection rank than phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 2,
+      "train_loss": null,
+      "train_runtime": null,
+      "trainable_params": null,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 1.5
+    }
+  ],
+  "checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay\\adapter.json",
+  "decision": "accept",
+  "device": null,
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "ANT",
+      "family": "uppercase",
+      "improvement": true,
+      "input": "uppercase(ant)",
+      "new_output": "ANT",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "uppercase(ant)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "p3b-target-uppercase-ant"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "GRAY FOX",
+      "family": "uppercase",
+      "improvement": true,
+      "input": "uppercase(gray fox)",
+      "new_output": "GRAY FOX",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "uppercase(gray fox)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "p3b-target-uppercase-mixed"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "CALF",
+      "family": "uppercase",
+      "improvement": true,
+      "input": "uppercase(calf)",
+      "new_output": "CALF",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "uppercase(calf)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "p3b-holdout-uppercase-calf"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "RED BEE",
+      "family": "uppercase",
+      "improvement": true,
+      "input": "uppercase(red bee)",
+      "new_output": "RED BEE",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "uppercase(red bee)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "p3b-holdout-uppercase-space"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "fox",
+      "family": "do_not_uppercase",
+      "improvement": false,
+      "input": "do_not_uppercase(fox)",
+      "new_output": "fox",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "fox",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "p3b-reg-do-not-uppercase-fox"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "bee",
+      "family": "do_not_uppercase",
+      "improvement": false,
+      "input": "do_not_uppercase(bee)",
+      "new_output": "bee",
+      "new_score": 1.0,
+      "notes": "old=normalized_exact_match; new=normalized_exact_match",
+      "old_output": "bee",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "p3b-reg-do-not-uppercase-bee"
+    }
+  ],
+  "eval_time_seconds": 0.00011430005542933941,
+  "evaluator": "normalized_exact",
+  "experience_outcome_log_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\results\\phase1_experience\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e.jsonl",
+  "experience_outcome_schema_version": 1,
+  "family_split_aggregate": [
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "do_not_uppercase",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "uppercase",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "uppercase",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    }
+  ],
+  "fast_dev_run": true,
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\ledger.json",
+  "model_name_or_path": null,
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "phase2_candidate_outcome_log_path": "data\\outcomes\\phase1_candidate_outcomes.jsonl",
+  "phase3a_advisor_ranking": [
+    {
+      "actual_selection_rank": 2,
+      "advisor_rank": 1,
+      "advisor_risk_score": 0.2,
+      "advisor_selection_score": 1.24,
+      "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay",
+      "candidate_recipe": "replay_lora_medium_replay",
+      "canonical_candidate_type": "replay_lora",
+      "eligible": true,
+      "eval_time_seconds": 7.830001413822174e-05,
+      "holdout_delta": 1.0,
+      "predicted_will_be_accepted": true,
+      "predicted_will_be_selected": true,
+      "predicted_will_regress": false,
+      "regression_delta": 0.0,
+      "regression_failures": 0,
+      "selected": false,
+      "target_delta": 1.0,
+      "train_runtime": null
+    },
+    {
+      "actual_selection_rank": 1,
+      "advisor_rank": 2,
+      "advisor_risk_score": 0.45,
+      "advisor_selection_score": 0.99,
+      "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+      "candidate_recipe": "replay_lora_low_replay",
+      "canonical_candidate_type": "replay_lora",
+      "eligible": true,
+      "eval_time_seconds": 0.00011430005542933941,
+      "holdout_delta": 1.0,
+      "predicted_will_be_accepted": true,
+      "predicted_will_be_selected": true,
+      "predicted_will_regress": false,
+      "regression_delta": 0.0,
+      "regression_failures": 0,
+      "selected": true,
+      "target_delta": 1.0,
+      "train_runtime": null
+    },
+    {
+      "actual_selection_rank": 3,
+      "advisor_rank": 3,
+      "advisor_risk_score": 0.65,
+      "advisor_selection_score": 0.04999999999999993,
+      "candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+      "candidate_recipe": "naive_lora_medium_lr",
+      "canonical_candidate_type": "naive_lora",
+      "eligible": true,
+      "eval_time_seconds": 0.00011950009502470493,
+      "holdout_delta": 1.0,
+      "predicted_will_be_accepted": false,
+      "predicted_will_be_selected": false,
+      "predicted_will_regress": true,
+      "regression_delta": -1.0,
+      "regression_failures": 2,
+      "selected": false,
+      "target_delta": 1.0,
+      "train_runtime": null
+    }
+  ],
+  "regression_score": 1.0,
+  "reset_run": true,
+  "result_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\results\\phase1\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e.json",
+  "rollback_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "fast_dev_run": true,
+    "reset_run": true,
+    "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+    "seed": 5
+  },
+  "run_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e",
+  "run_mode": "fresh",
+  "seed": 5,
+  "selected_candidate_id": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay",
+  "starting_checkpoint_id": "base",
+  "starting_checkpoint_path": "test_runs\\43ca2a3b0567473cac6d58151636b35d\\checkpoints\\phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e\\base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 1.0,
+    "min_holdout_score": 0.0,
+    "min_target_delta": 0.05,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "timing_summary": {
+    "eval_time_by_candidate": {
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr": 0.00011950009502470493,
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay": 0.00011430005542933941,
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay": 7.830001413822174e-05
+    },
+    "slowest_candidate": "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr",
+    "total_adapter_checkpoint_size": 0,
+    "total_runtime_seconds": 0.023431899957358837,
+    "training_time_by_candidate": {
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-naive_lora_medium_lr": 0.0,
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_low_replay": 0.0,
+      "phase3b-test-144618f81c0f4485a2ce7e5dd0a7365e-replay_lora_medium_replay": 0.0
+    }
+  },
+  "torch_dtype": null,
+  "total_runtime_seconds": 0.023431899957358837,
+  "trainable_parameter_count": null,
+  "training_time_seconds": null
+}

@@ -1,0 +1,350 @@
+{
+  "active_checkpoint_id": "peft-smoke-candidate-1",
+  "aggregate": {
+    "general": {
+      "count": 1,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 2,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "model_name_or_path": "mock-local-model",
+      "offset_delta": 1
+    },
+    "created_at": "2026-05-02T15:10:32.979843+00:00",
+    "id": "peft-smoke-candidate-1",
+    "metadata": {
+      "adapter_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+      "merged_into_base": false,
+      "trainer": "MockPEFTTrainer"
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 2,
+        "id": "train-increment-1",
+        "input": 1,
+        "metadata": {
+          "family": "increment"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "peft-smoke-candidate-1",
+  "candidate_checkpoint_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 1,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "model_name_or_path": "mock-local-model",
+          "offset_delta": 1
+        },
+        "created_at": "2026-05-02T15:10:32.979843+00:00",
+        "id": "peft-smoke-candidate-1",
+        "metadata": {
+          "adapter_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+          "merged_into_base": false,
+          "trainer": "MockPEFTTrainer"
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 2,
+            "id": "train-increment-1",
+            "input": 1,
+            "metadata": {
+              "family": "increment"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "peft-smoke-candidate-1",
+        "holdout_delta": 1.0,
+        "regression_delta": -1.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "weighted_score": 1.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 3,
+          "improvement": true,
+          "new_output": 3,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 2,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-increment-2"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 4,
+          "improvement": true,
+          "new_output": 4,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 3,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-increment-3"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 6,
+          "improvement": true,
+          "new_output": 6,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 5,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-increment-5"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 0,
+          "improvement": false,
+          "new_output": 1,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 0,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-identity-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 4,
+          "improvement": false,
+          "new_output": 5,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 4,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-identity-4"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 9,
+          "improvement": false,
+          "new_output": 10,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 9,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-identity-9"
+        }
+      ]
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "peft-smoke-candidate-1",
+    "holdout_delta": 1.0,
+    "regression_delta": -1.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "weighted_score": 1.0
+  },
+  "checkpoint_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+  "decision": "accept",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 3,
+      "improvement": true,
+      "new_output": 3,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 2,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-increment-2"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 4,
+      "improvement": true,
+      "new_output": 4,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 3,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-increment-3"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 6,
+      "improvement": true,
+      "new_output": 6,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 5,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-increment-5"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 0,
+      "improvement": false,
+      "new_output": 1,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 0,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-identity-0"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 4,
+      "improvement": false,
+      "new_output": 5,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 4,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-identity-4"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 9,
+      "improvement": false,
+      "new_output": 10,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 9,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-identity-9"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\ledger.json",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.0,
+  "result_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\results\\phase1\\peft-smoke.json",
+  "rollback_path": "test_runs\\49c98f969ffe4a718d456704d04c808d\\checkpoints\\peft-smoke\\base\\adapter.json",
+  "rollback_performed": false,
+  "run_id": "peft-smoke",
+  "selected_candidate_id": "peft-smoke-candidate-1",
+  "thresholds": {
+    "holdout_weight": 1.0,
+    "max_regression_drop": 1.0,
+    "min_holdout_score": 0.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  }
+}

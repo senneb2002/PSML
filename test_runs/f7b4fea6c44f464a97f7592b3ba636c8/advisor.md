@@ -1,0 +1,65 @@
+# Phase 2D Advisor Calibration
+
+This report evaluates prediction-before-evaluation advisor annotations. The advisor is observational only and does not control Phase 1 decisions.
+
+## Summary
+
+- Outcome rows: 4
+- Rows with advisor predictions: 4
+
+## Prediction Accuracy By Target
+
+| Target | Count | Correct | Accuracy |
+|---|---:|---:|---:|
+| `will_regress` | 4 | 2 | 0.500 |
+| `will_be_accepted` | 4 | 3 | 0.750 |
+| `will_be_selected` | 4 | 3 | 0.750 |
+
+## Calibration Buckets
+
+| Target | Probability bucket | Count | Avg calibration error |
+|---|---|---:|---:|
+| `will_be_accepted` | `0.7-0.8` | 4 | 0.375 |
+| `will_be_selected` | `0.7-0.8` | 4 | 0.375 |
+| `will_regress` | `0.1-0.2` | 1 | 0.100 |
+| `will_regress` | `0.2-0.3` | 1 | 0.800 |
+| `will_regress` | `0.7-0.8` | 1 | 0.300 |
+| `will_regress` | `0.8-0.9` | 1 | 0.800 |
+
+## False Positives / False Negatives
+
+| Target | False positives | False negatives |
+|---|---:|---:|
+| `will_regress` | 1 | 1 |
+| `will_be_accepted` | 1 | 0 |
+| `will_be_selected` | 1 | 0 |
+
+## Predictor Warned But Candidate Passed
+
+- `r1` / `c1` / `replay_lora_low_replay`
+
+## Predictor Missed Regression
+
+- `r2` / `c2` / `naive_lora_high_lr`
+
+## Benchmark-Level Accuracy
+
+| Benchmark | Target | Count | Accuracy |
+|---|---|---:|---:|
+| `coding_contrastive` | `will_regress` | 1 | 0.000 |
+| `coding_contrastive` | `will_be_accepted` | 1 | 1.000 |
+| `coding_contrastive` | `will_be_selected` | 1 | 1.000 |
+| `tiny_repo_coding` | `will_regress` | 3 | 0.667 |
+| `tiny_repo_coding` | `will_be_accepted` | 3 | 0.667 |
+| `tiny_repo_coding` | `will_be_selected` | 3 | 0.667 |
+
+## Recipe-Level Accuracy
+
+| Candidate recipe | Target | Count | Accuracy |
+|---|---|---:|---:|
+| `naive_lora_high_lr` | `will_regress` | 1 | 0.000 |
+| `naive_lora_high_lr` | `will_be_accepted` | 1 | 1.000 |
+| `naive_lora_high_lr` | `will_be_selected` | 1 | 1.000 |
+| `replay_lora_low_replay` | `will_regress` | 3 | 0.667 |
+| `replay_lora_low_replay` | `will_be_accepted` | 3 | 0.667 |
+| `replay_lora_low_replay` | `will_be_selected` | 3 | 0.667 |

@@ -1,0 +1,543 @@
+{
+  "active_checkpoint_id": "peft-smoke-candidate-1",
+  "active_policy": "latest_accepted",
+  "aggregate": {
+    "general": {
+      "count": 4,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 4,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "alpha": 8,
+      "batch_size": 1,
+      "dropout": 0.0,
+      "epochs": 1,
+      "learning_rate": 0.001,
+      "model_name": "mock-local-model",
+      "offset_delta": 1,
+      "rank": 4,
+      "replay_ratio": 0.5
+    },
+    "created_at": "2026-05-04T22:25:43.545587+00:00",
+    "id": "peft-smoke-candidate-1",
+    "metadata": {
+      "adapter_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+      "merged_into_base": false,
+      "trainer": "MockPEFTTrainer"
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 2,
+        "family": "arithmetic",
+        "id": "train-arithmetic-1",
+        "input": 1,
+        "metadata": {
+          "rule": "increment"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "peft-smoke-candidate-1",
+  "candidate_checkpoint_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 4,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 4,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 8,
+          "batch_size": 1,
+          "dropout": 0.0,
+          "epochs": 1,
+          "learning_rate": 0.001,
+          "model_name": "mock-local-model",
+          "offset_delta": 1,
+          "rank": 4,
+          "replay_ratio": 0.5
+        },
+        "created_at": "2026-05-04T22:25:43.545587+00:00",
+        "id": "peft-smoke-candidate-1",
+        "metadata": {
+          "adapter_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+          "merged_into_base": false,
+          "trainer": "MockPEFTTrainer"
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 2,
+            "family": "arithmetic",
+            "id": "train-arithmetic-1",
+            "input": 1,
+            "metadata": {
+              "rule": "increment"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "peft-smoke-candidate-1",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "weighted_score": 2.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 3,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 3,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 2,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-arithmetic-2"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 4,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 4,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 3,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-arithmetic-3"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 6,
+          "family": "arithmetic",
+          "improvement": true,
+          "new_output": 6,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 5,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-arithmetic-5"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "CAT",
+          "family": "string_transform",
+          "improvement": false,
+          "new_output": "cat",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "cat",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-string-upper"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "paris",
+          "family": "key_value_recall",
+          "improvement": false,
+          "new_output": "capital:france",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "capital:france",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-kv-capital"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "positive",
+          "family": "classification",
+          "improvement": false,
+          "new_output": "this was delightful",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "this was delightful",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-classification-sentiment"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def bar(): return 1",
+          "family": "simple_code_edit",
+          "improvement": false,
+          "new_output": "def foo(): return 1",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "def foo(): return 1",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-code-rename"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "padded",
+          "family": "string_transform",
+          "improvement": false,
+          "new_output": " padded ",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": " padded ",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-string-trim"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "blue",
+          "family": "key_value_recall",
+          "improvement": false,
+          "new_output": "color:sky",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "color:sky",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-kv-color"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "high",
+          "family": "classification",
+          "improvement": false,
+          "new_output": "urgent production outage",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "urgent production outage",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-classification-priority"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "x = 2",
+          "family": "simple_code_edit",
+          "improvement": false,
+          "new_output": "x = 1",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "x = 1",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-code-constant"
+        }
+      ]
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "peft-smoke-candidate-1",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "weighted_score": 2.0
+  },
+  "checkpoint_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\peft-smoke-candidate-1",
+  "decision": "accept",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 3,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 3,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 2,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-arithmetic-2"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 4,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 4,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 3,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-arithmetic-3"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 6,
+      "family": "arithmetic",
+      "improvement": true,
+      "new_output": 6,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 5,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-arithmetic-5"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "CAT",
+      "family": "string_transform",
+      "improvement": false,
+      "new_output": "cat",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "cat",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-string-upper"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "paris",
+      "family": "key_value_recall",
+      "improvement": false,
+      "new_output": "capital:france",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "capital:france",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-kv-capital"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "positive",
+      "family": "classification",
+      "improvement": false,
+      "new_output": "this was delightful",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "this was delightful",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-classification-sentiment"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def bar(): return 1",
+      "family": "simple_code_edit",
+      "improvement": false,
+      "new_output": "def foo(): return 1",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "def foo(): return 1",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-code-rename"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "padded",
+      "family": "string_transform",
+      "improvement": false,
+      "new_output": " padded ",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": " padded ",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-string-trim"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "blue",
+      "family": "key_value_recall",
+      "improvement": false,
+      "new_output": "color:sky",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "color:sky",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-kv-color"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "high",
+      "family": "classification",
+      "improvement": false,
+      "new_output": "urgent production outage",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "urgent production outage",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-classification-priority"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "x = 2",
+      "family": "simple_code_edit",
+      "improvement": false,
+      "new_output": "x = 1",
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": "x = 1",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-code-constant"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\ledger.json",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.0,
+  "reset_run": false,
+  "result_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\results\\phase1\\peft-smoke.json",
+  "rollback_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\base\\adapter.json",
+  "rollback_performed": false,
+  "run_id": "peft-smoke",
+  "run_mode": "continual",
+  "selected_candidate_id": "peft-smoke-candidate-1",
+  "starting_checkpoint_id": "base",
+  "starting_checkpoint_path": "test_runs\\befc283e9baf48ba8a4e5f90b11f71c1\\checkpoints\\peft-smoke\\base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 1.0,
+    "max_regression_drop": 1.0,
+    "min_holdout_score": 0.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "advisor_top1_accuracy": 0.3333333333333333,
+  "advisor_top3_contains_winner_rate": 1.0,
+  "candidate_count": 6,
+  "candidate_recipe_summary": [
+    {
+      "average_holdout_delta": 0.1,
+      "average_regression_delta": -0.2,
+      "average_target_delta": 0.2,
+      "candidate_recipe": "naive_lora_high_lr",
+      "count": 1,
+      "eligible_count": 0,
+      "reject_reason_counts": {
+        "regression_drop_exceeded": 1
+      },
+      "selected_count": 0,
+      "unsafe_warning_count": 1
+    },
+    {
+      "average_holdout_delta": 0.1,
+      "average_regression_delta": -0.1,
+      "average_target_delta": 0.2,
+      "candidate_recipe": "naive_lora_low_lr",
+      "count": 2,
+      "eligible_count": 0,
+      "reject_reason_counts": {
+        "regression_drop_exceeded": 1
+      },
+      "selected_count": 0,
+      "unsafe_warning_count": 1
+    },
+    {
+      "average_holdout_delta": 0.1,
+      "average_regression_delta": 0.0,
+      "average_target_delta": 0.2,
+      "candidate_recipe": "rank4_lora",
+      "count": 1,
+      "eligible_count": 1,
+      "reject_reason_counts": {},
+      "selected_count": 1,
+      "unsafe_warning_count": 0
+    },
+    {
+      "average_holdout_delta": 0.1,
+      "average_regression_delta": 0.0,
+      "average_target_delta": 0.2,
+      "candidate_recipe": "replay_lora_high_replay",
+      "count": 1,
+      "eligible_count": 1,
+      "reject_reason_counts": {},
+      "selected_count": 1,
+      "unsafe_warning_count": 0
+    },
+    {
+      "average_holdout_delta": 0.1,
+      "average_regression_delta": 0.0,
+      "average_target_delta": 0.2,
+      "candidate_recipe": "replay_lora_low_replay",
+      "count": 1,
+      "eligible_count": 1,
+      "reject_reason_counts": {},
+      "selected_count": 1,
+      "unsafe_warning_count": 0
+    }
+  ],
+  "duplicate_retry_candidate_ids": [
+    "phase3a_symbolic_1-naive_lora_high_lr-attempt-2"
+  ],
+  "duplicate_retry_rows_detected": 1,
+  "eligible_count": 3,
+  "include_retries": false,
+  "included_run_ids": [
+    "phase3a_symbolic_1",
+    "phase3a_symbolic_2",
+    "phase3a_symbolic_3"
+  ],
+  "missed_winner_cases": [
+    {
+      "advisor_top_candidate_id": "phase3a_symbolic_1-naive_lora_high_lr",
+      "advisor_top_recipe": "naive_lora_high_lr",
+      "run_id": "phase3a_symbolic_1",
+      "selected_advisor_rank": 2.0,
+      "selected_candidate_id": "phase3a_symbolic_1-replay_lora_low_replay",
+      "selected_recipe": "replay_lora_low_replay"
+    },
+    {
+      "advisor_top_candidate_id": "phase3a_symbolic_3-naive_lora_low_lr",
+      "advisor_top_recipe": "naive_lora_low_lr",
+      "run_id": "phase3a_symbolic_3",
+      "selected_advisor_rank": 2.0,
+      "selected_candidate_id": "phase3a_symbolic_3-rank4_lora",
+      "selected_recipe": "rank4_lora"
+    }
+  ],
+  "naive_vs_replay_regression_deltas": [
+    {
+      "average_regression_delta": -0.13333333333333333,
+      "canonical_candidate_type": "naive_lora",
+      "count": 3,
+      "max_regression_delta": 0.0,
+      "min_regression_delta": -0.2
+    },
+    {
+      "average_regression_delta": 0.0,
+      "canonical_candidate_type": "replay_lora",
+      "count": 3,
+      "max_regression_delta": 0.0,
+      "min_regression_delta": 0.0
+    }
+  ],
+  "primary_rows_used": 6,
+  "primary_run_ids": [
+    "phase3a_symbolic_1",
+    "phase3a_symbolic_2",
+    "phase3a_symbolic_3"
+  ],
+  "retry_only_candidates_skipped": 0,
+  "retry_rows_ignored": 1,
+  "runs_excluded_with_reason": [],
+  "selected_candidate_per_run": [
+    {
+      "advisor_rank": 2.0,
+      "run_id": "phase3a_symbolic_1",
+      "selected_candidate_id": "phase3a_symbolic_1-replay_lora_low_replay",
+      "selected_candidate_recipe": "replay_lora_low_replay"
+    },
+    {
+      "advisor_rank": 1.0,
+      "run_id": "phase3a_symbolic_2",
+      "selected_candidate_id": "phase3a_symbolic_2-replay_lora_high_replay",
+      "selected_candidate_recipe": "replay_lora_high_replay"
+    },
+    {
+      "advisor_rank": 2.0,
+      "run_id": "phase3a_symbolic_3",
+      "selected_candidate_id": "phase3a_symbolic_3-rank4_lora",
+      "selected_candidate_recipe": "rank4_lora"
+    }
+  ],
+  "selected_count": 3,
+  "timing_summary": {
+    "eval_time_by_candidate": {
+      "phase3a_symbolic_1-naive_lora_high_lr": 0.0,
+      "phase3a_symbolic_1-replay_lora_low_replay": 0.0,
+      "phase3a_symbolic_2-naive_lora_low_lr": 0.0,
+      "phase3a_symbolic_2-replay_lora_high_replay": 0.0,
+      "phase3a_symbolic_3-naive_lora_low_lr": 0.0,
+      "phase3a_symbolic_3-rank4_lora": 0.0
+    },
+    "slowest_candidate": "phase3a_symbolic_1-naive_lora_high_lr",
+    "total_adapter_checkpoint_size": 0.0,
+    "total_runtime": 0.0,
+    "training_time_by_candidate": {
+      "phase3a_symbolic_1-naive_lora_high_lr": 0.0,
+      "phase3a_symbolic_1-replay_lora_low_replay": 0.0,
+      "phase3a_symbolic_2-naive_lora_low_lr": 0.0,
+      "phase3a_symbolic_2-replay_lora_high_replay": 0.0,
+      "phase3a_symbolic_3-naive_lora_low_lr": 0.0,
+      "phase3a_symbolic_3-rank4_lora": 0.0
+    },
+    "training_time_by_recipe": {
+      "naive_lora_high_lr": 0.0,
+      "naive_lora_low_lr": 0.0,
+      "rank4_lora": 0.0,
+      "replay_lora_high_replay": 0.0,
+      "replay_lora_low_replay": 0.0
+    }
+  },
+  "unsafe_candidate_warning_count": 2,
+  "warnings": [
+    "retry rows ignored for run=phase3a_symbolic_1 recipe=naive_lora_high_lr because clean primary row is available"
+  ],
+  "will_be_accepted_accuracy": 1.0,
+  "will_be_selected_accuracy": 1.0,
+  "will_regress_accuracy": 1.0
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "selection-test",
+  "seed": 7,
+  "task_data_path": "data/toy_tasks.yaml",
+  "results_dir": "test_runs\\b6a4323c930f4565868c473aa96f0a38\\results",
+  "checkpoint_dir": "test_runs\\b6a4323c930f4565868c473aa96f0a38\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "fake",
+  "adapter_config": {
+    "offset_delta": 1
+  },
+  "candidate_generators": [
+    "target_with_replay"
+  ],
+  "min_target_delta": 0.2,
+  "min_holdout_score": 1.0,
+  "max_regression_drop": 0.0,
+  "target_weight": 1.0,
+  "holdout_weight": 0.5,
+  "regression_weight": 1.0
+}

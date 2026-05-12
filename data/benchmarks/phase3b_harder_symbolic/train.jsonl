@@ -1,0 +1,9 @@
+{"id":"p3b-train-uppercase-fox","family":"uppercase","split":"train","input":"uppercase(fox)","expected":"FOX","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-uppercase-bee","family":"uppercase","split":"train","input":"uppercase(bee)","expected":"BEE","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-uppercase-owl","family":"uppercase","split":"train","input":"uppercase(owl)","expected":"OWL","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-reverse-ab","family":"reverse","split":"train","input":"reverse(ab)","expected":"ba","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-reverse-cd","family":"reverse","split":"train","input":"reverse(cd)","expected":"dc","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-reverse-ef","family":"reverse","split":"train","input":"reverse(ef)","expected":"fe","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-prefix-green","family":"prefix_x","split":"train","input":"prefix_x(green)","expected":"x_green","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-prefix-blue","family":"prefix_x","split":"train","input":"prefix_x(blue)","expected":"x_blue","metadata":{"difficulty":"base"}}
+{"id":"p3b-train-prefix-red","family":"prefix_x","split":"train","input":"prefix_x(red)","expected":"x_red","metadata":{"difficulty":"base"}}

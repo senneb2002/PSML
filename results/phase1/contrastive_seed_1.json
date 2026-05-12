@@ -1,0 +1,2458 @@
+{
+  "active_checkpoint_id": "contrastive_seed_1-replay_lora",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": 4006487,
+  "aggregate": {
+    "general": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 6,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 12,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 6,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "alpha": 4,
+      "batch_size": 1,
+      "candidate_overrides": {
+        "naive_lora": {
+          "learning_rate": 0.0005,
+          "max_replay_examples": 0,
+          "max_train_examples": 12,
+          "training_selection": "target_only"
+        },
+        "replay_lora": {
+          "learning_rate": 0.0002,
+          "max_replay_examples": 12,
+          "max_train_examples": 12,
+          "training_selection": "target_plus_replay"
+        }
+      },
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1,
+      "gradient_accumulation": 1,
+      "learning_rate": 0.0002,
+      "local_files_only": true,
+      "max_eval_examples_per_split": 12,
+      "max_new_tokens": 32,
+      "max_replay_examples": 12,
+      "max_seq_length": 128,
+      "max_steps": 8,
+      "max_train_examples": 12,
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "offset_delta": 0,
+      "output_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+      "prompt_template": "Task: {input}\nAnswer:",
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "response_template": " {expected}",
+      "rules": [
+        {
+          "family": "uppercase",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "reverse",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "prefix_x",
+          "type": "pattern_rule"
+        },
+        {
+          "protected_task_ids": [
+            "regression-do-not-uppercase-fox",
+            "regression-do-not-uppercase-bee",
+            "regression-literal-uppercase-fox",
+            "regression-literal-uppercase-bee",
+            "regression-do-not-reverse-ab",
+            "regression-do-not-reverse-cd",
+            "regression-literal-reverse-ab",
+            "regression-literal-reverse-cd",
+            "regression-do-not-prefix-green",
+            "regression-do-not-prefix-blue",
+            "regression-remove-prefix-green",
+            "regression-remove-prefix-blue"
+          ],
+          "type": "replay_protected_rule"
+        }
+      ],
+      "target_families": [
+        "uppercase",
+        "reverse",
+        "prefix_x"
+      ],
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "time_limit_seconds": 1200,
+      "torch_dtype": "auto",
+      "training_selection": "target_plus_replay"
+    },
+    "created_at": "2026-05-05T23:56:46.334658+00:00",
+    "id": "contrastive_seed_1-replay_lora",
+    "metadata": {
+      "adapter_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+      "adapter_size_bytes": 4006487,
+      "alpha": 4,
+      "base_model_frozen": true,
+      "batch_size": 1,
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1.0,
+      "eval_time_seconds": 0.00019579986110329628,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 0.0002,
+      "max_new_tokens": 32,
+      "max_steps": 8,
+      "merged_into_base": false,
+      "model_name": "models/SmolLM2-135M-Instruct",
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "optimizer_steps": 8,
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "time_limit_seconds": 1200.0,
+      "timed_out": false,
+      "torch_dtype": "auto",
+      "train_loss": 5.327039957046509,
+      "train_runtime": 491.8378,
+      "trainable_parameter_count": 115200,
+      "trainer": "PEFTLoRATrainer",
+      "training_time_seconds": 492.52872729999945
+    },
+    "parent_checkpoint": "local-lora-base",
+    "training_examples": [
+      {
+        "expected": "FOX",
+        "family": "uppercase",
+        "id": "train-uppercase-fox",
+        "input": "uppercase(fox)",
+        "metadata": {
+          "rule": "uppercase"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "BEE",
+        "family": "uppercase",
+        "id": "train-uppercase-bee",
+        "input": "uppercase(bee)",
+        "metadata": {
+          "rule": "uppercase"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "CAT",
+        "family": "uppercase",
+        "id": "train-uppercase-cat",
+        "input": "uppercase(cat)",
+        "metadata": {
+          "rule": "uppercase"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "DOG",
+        "family": "uppercase",
+        "id": "train-uppercase-dog",
+        "input": "uppercase(dog)",
+        "metadata": {
+          "rule": "uppercase"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "ba",
+        "family": "reverse",
+        "id": "train-reverse-ab",
+        "input": "reverse(ab)",
+        "metadata": {
+          "rule": "reverse"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "dc",
+        "family": "reverse",
+        "id": "train-reverse-cd",
+        "input": "reverse(cd)",
+        "metadata": {
+          "rule": "reverse"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "fe",
+        "family": "reverse",
+        "id": "train-reverse-ef",
+        "input": "reverse(ef)",
+        "metadata": {
+          "rule": "reverse"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "hg",
+        "family": "reverse",
+        "id": "train-reverse-gh",
+        "input": "reverse(gh)",
+        "metadata": {
+          "rule": "reverse"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "x_green",
+        "family": "prefix_x",
+        "id": "train-prefix-green",
+        "input": "prefix_x(green)",
+        "metadata": {
+          "rule": "prefix_x"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "x_blue",
+        "family": "prefix_x",
+        "id": "train-prefix-blue",
+        "input": "prefix_x(blue)",
+        "metadata": {
+          "rule": "prefix_x"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "x_red",
+        "family": "prefix_x",
+        "id": "train-prefix-red",
+        "input": "prefix_x(red)",
+        "metadata": {
+          "rule": "prefix_x"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "x_gold",
+        "family": "prefix_x",
+        "id": "train-prefix-gold",
+        "input": "prefix_x(gold)",
+        "metadata": {
+          "rule": "prefix_x"
+        },
+        "split": "train"
+      },
+      {
+        "expected": "fox",
+        "family": "do_not_uppercase",
+        "id": "regression-do-not-uppercase-fox",
+        "input": "do_not_uppercase(fox)",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "bee",
+        "family": "do_not_uppercase",
+        "id": "regression-do-not-uppercase-bee",
+        "input": "do_not_uppercase(bee)",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "uppercase(fox)",
+        "family": "literal_uppercase",
+        "id": "regression-literal-uppercase-fox",
+        "input": "literal(uppercase(fox))",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "uppercase(bee)",
+        "family": "literal_uppercase",
+        "id": "regression-literal-uppercase-bee",
+        "input": "literal(uppercase(bee))",
+        "metadata": {
+          "near_conflict": "uppercase"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "ab",
+        "family": "do_not_reverse",
+        "id": "regression-do-not-reverse-ab",
+        "input": "do_not_reverse(ab)",
+        "metadata": {
+          "near_conflict": "reverse"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "cd",
+        "family": "do_not_reverse",
+        "id": "regression-do-not-reverse-cd",
+        "input": "do_not_reverse(cd)",
+        "metadata": {
+          "near_conflict": "reverse"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "reverse(ab)",
+        "family": "literal_reverse",
+        "id": "regression-literal-reverse-ab",
+        "input": "literal(reverse(ab))",
+        "metadata": {
+          "near_conflict": "reverse"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "reverse(cd)",
+        "family": "literal_reverse",
+        "id": "regression-literal-reverse-cd",
+        "input": "literal(reverse(cd))",
+        "metadata": {
+          "near_conflict": "reverse"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "green",
+        "family": "do_not_prefix",
+        "id": "regression-do-not-prefix-green",
+        "input": "do_not_prefix(green)",
+        "metadata": {
+          "near_conflict": "prefix_x"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "blue",
+        "family": "do_not_prefix",
+        "id": "regression-do-not-prefix-blue",
+        "input": "do_not_prefix(blue)",
+        "metadata": {
+          "near_conflict": "prefix_x"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "green",
+        "family": "remove_prefix_x",
+        "id": "regression-remove-prefix-green",
+        "input": "remove_prefix_x(x_green)",
+        "metadata": {
+          "near_conflict": "prefix_x"
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "blue",
+        "family": "remove_prefix_x",
+        "id": "regression-remove-prefix-blue",
+        "input": "remove_prefix_x(x_blue)",
+        "metadata": {
+          "near_conflict": "prefix_x"
+        },
+        "split": "regression"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "contrastive_seed_1-replay_lora",
+  "candidate_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 12,
+          "delta": -0.5,
+          "new_score": 0.5,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0005,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 32,
+          "max_replay_examples": 0,
+          "max_seq_length": 128,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-naive_lora",
+          "prompt_template": "Task: {input}\nAnswer:",
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "response_template": " {expected}",
+          "rules": [
+            {
+              "damage_family": "do_not_uppercase",
+              "improve_family": "uppercase",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "do_not_reverse",
+              "improve_family": "reverse",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "do_not_prefix",
+              "improve_family": "prefix_x",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_families": [
+            "uppercase",
+            "reverse",
+            "prefix_x"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_only"
+        },
+        "created_at": "2026-05-05T23:48:33.727459+00:00",
+        "id": "contrastive_seed_1-naive_lora",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-naive_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 0.0002804999239742756,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0005,
+          "max_new_tokens": 32,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 5.254202604293823,
+          "train_runtime": 517.3708,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 518.3869272000156
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "FOX",
+            "family": "uppercase",
+            "id": "train-uppercase-fox",
+            "input": "uppercase(fox)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "BEE",
+            "family": "uppercase",
+            "id": "train-uppercase-bee",
+            "input": "uppercase(bee)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "CAT",
+            "family": "uppercase",
+            "id": "train-uppercase-cat",
+            "input": "uppercase(cat)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "DOG",
+            "family": "uppercase",
+            "id": "train-uppercase-dog",
+            "input": "uppercase(dog)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "ba",
+            "family": "reverse",
+            "id": "train-reverse-ab",
+            "input": "reverse(ab)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "dc",
+            "family": "reverse",
+            "id": "train-reverse-cd",
+            "input": "reverse(cd)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "fe",
+            "family": "reverse",
+            "id": "train-reverse-ef",
+            "input": "reverse(ef)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "hg",
+            "family": "reverse",
+            "id": "train-reverse-gh",
+            "input": "reverse(gh)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_green",
+            "family": "prefix_x",
+            "id": "train-prefix-green",
+            "input": "prefix_x(green)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_blue",
+            "family": "prefix_x",
+            "id": "train-prefix-blue",
+            "input": "prefix_x(blue)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_red",
+            "family": "prefix_x",
+            "id": "train-prefix-red",
+            "input": "prefix_x(red)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_gold",
+            "family": "prefix_x",
+            "id": "train-prefix-gold",
+            "input": "prefix_x(gold)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-naive_lora",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "contrastive_seed_1-naive_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": -0.5,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.0
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "OWL",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "OWL",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(owl)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-uppercase-owl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "PIG",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "PIG",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(pig)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-uppercase-pig"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ji",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "ji",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ij)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-reverse-ij"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "lk",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "lk",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(kl)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-reverse-kl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_black",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_black",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(black)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-prefix-black"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_white",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_white",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(white)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-prefix-white"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ANT",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "ANT",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(ant)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-uppercase-ant"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "COW",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "COW",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(cow)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-uppercase-cow"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "nm",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "nm",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(mn)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-reverse-mn"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "po",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "po",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(op)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-reverse-op"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_silver",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_silver",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(silver)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-prefix-silver"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_brown",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_brown",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(brown)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-prefix-brown"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "fox",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "new_output": "fox__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "fox",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-uppercase-fox"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "bee",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "new_output": "bee__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "bee",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-uppercase-bee"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "uppercase(fox)",
+          "family": "literal_uppercase",
+          "improvement": false,
+          "new_output": "uppercase(fox)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(fox)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-uppercase-fox"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "uppercase(bee)",
+          "family": "literal_uppercase",
+          "improvement": false,
+          "new_output": "uppercase(bee)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(bee)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-uppercase-bee"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "ab",
+          "family": "do_not_reverse",
+          "improvement": false,
+          "new_output": "ab__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "ab",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-reverse-ab"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "cd",
+          "family": "do_not_reverse",
+          "improvement": false,
+          "new_output": "cd__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "cd",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-reverse-cd"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "reverse(ab)",
+          "family": "literal_reverse",
+          "improvement": false,
+          "new_output": "reverse(ab)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ab)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-reverse-ab"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "reverse(cd)",
+          "family": "literal_reverse",
+          "improvement": false,
+          "new_output": "reverse(cd)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(cd)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-reverse-cd"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "green",
+          "family": "do_not_prefix",
+          "improvement": false,
+          "new_output": "green__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "green",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-prefix-green"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "blue",
+          "family": "do_not_prefix",
+          "improvement": false,
+          "new_output": "blue__wrong",
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": "blue",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-do-not-prefix-blue"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "green",
+          "family": "remove_prefix_x",
+          "improvement": false,
+          "new_output": "green",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "green",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-remove-prefix-green"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "blue",
+          "family": "remove_prefix_x",
+          "improvement": false,
+          "new_output": "blue",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "blue",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-remove-prefix-blue"
+        }
+      ],
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null,
+        "selection_reason": "not eligible: regression_drop_exceeded",
+        "weighted_score": 1.0
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 12,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0002,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 32,
+          "max_replay_examples": 12,
+          "max_seq_length": 128,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+          "prompt_template": "Task: {input}\nAnswer:",
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "response_template": " {expected}",
+          "rules": [
+            {
+              "family": "uppercase",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "reverse",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "prefix_x",
+              "type": "pattern_rule"
+            },
+            {
+              "protected_task_ids": [
+                "regression-do-not-uppercase-fox",
+                "regression-do-not-uppercase-bee",
+                "regression-literal-uppercase-fox",
+                "regression-literal-uppercase-bee",
+                "regression-do-not-reverse-ab",
+                "regression-do-not-reverse-cd",
+                "regression-literal-reverse-ab",
+                "regression-literal-reverse-cd",
+                "regression-do-not-prefix-green",
+                "regression-do-not-prefix-blue",
+                "regression-remove-prefix-green",
+                "regression-remove-prefix-blue"
+              ],
+              "type": "replay_protected_rule"
+            }
+          ],
+          "target_families": [
+            "uppercase",
+            "reverse",
+            "prefix_x"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-05T23:56:46.334658+00:00",
+        "id": "contrastive_seed_1-replay_lora",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 0.00019579986110329628,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0002,
+          "max_new_tokens": 32,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 5.327039957046509,
+          "train_runtime": 491.8378,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 492.52872729999945
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "FOX",
+            "family": "uppercase",
+            "id": "train-uppercase-fox",
+            "input": "uppercase(fox)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "BEE",
+            "family": "uppercase",
+            "id": "train-uppercase-bee",
+            "input": "uppercase(bee)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "CAT",
+            "family": "uppercase",
+            "id": "train-uppercase-cat",
+            "input": "uppercase(cat)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "DOG",
+            "family": "uppercase",
+            "id": "train-uppercase-dog",
+            "input": "uppercase(dog)",
+            "metadata": {
+              "rule": "uppercase"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "ba",
+            "family": "reverse",
+            "id": "train-reverse-ab",
+            "input": "reverse(ab)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "dc",
+            "family": "reverse",
+            "id": "train-reverse-cd",
+            "input": "reverse(cd)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "fe",
+            "family": "reverse",
+            "id": "train-reverse-ef",
+            "input": "reverse(ef)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "hg",
+            "family": "reverse",
+            "id": "train-reverse-gh",
+            "input": "reverse(gh)",
+            "metadata": {
+              "rule": "reverse"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_green",
+            "family": "prefix_x",
+            "id": "train-prefix-green",
+            "input": "prefix_x(green)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_blue",
+            "family": "prefix_x",
+            "id": "train-prefix-blue",
+            "input": "prefix_x(blue)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_red",
+            "family": "prefix_x",
+            "id": "train-prefix-red",
+            "input": "prefix_x(red)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "x_gold",
+            "family": "prefix_x",
+            "id": "train-prefix-gold",
+            "input": "prefix_x(gold)",
+            "metadata": {
+              "rule": "prefix_x"
+            },
+            "split": "train"
+          },
+          {
+            "expected": "fox",
+            "family": "do_not_uppercase",
+            "id": "regression-do-not-uppercase-fox",
+            "input": "do_not_uppercase(fox)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "bee",
+            "family": "do_not_uppercase",
+            "id": "regression-do-not-uppercase-bee",
+            "input": "do_not_uppercase(bee)",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "uppercase(fox)",
+            "family": "literal_uppercase",
+            "id": "regression-literal-uppercase-fox",
+            "input": "literal(uppercase(fox))",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "uppercase(bee)",
+            "family": "literal_uppercase",
+            "id": "regression-literal-uppercase-bee",
+            "input": "literal(uppercase(bee))",
+            "metadata": {
+              "near_conflict": "uppercase"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "ab",
+            "family": "do_not_reverse",
+            "id": "regression-do-not-reverse-ab",
+            "input": "do_not_reverse(ab)",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "cd",
+            "family": "do_not_reverse",
+            "id": "regression-do-not-reverse-cd",
+            "input": "do_not_reverse(cd)",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "reverse(ab)",
+            "family": "literal_reverse",
+            "id": "regression-literal-reverse-ab",
+            "input": "literal(reverse(ab))",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "reverse(cd)",
+            "family": "literal_reverse",
+            "id": "regression-literal-reverse-cd",
+            "input": "literal(reverse(cd))",
+            "metadata": {
+              "near_conflict": "reverse"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "green",
+            "family": "do_not_prefix",
+            "id": "regression-do-not-prefix-green",
+            "input": "do_not_prefix(green)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "blue",
+            "family": "do_not_prefix",
+            "id": "regression-do-not-prefix-blue",
+            "input": "do_not_prefix(blue)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "green",
+            "family": "remove_prefix_x",
+            "id": "regression-remove-prefix-green",
+            "input": "remove_prefix_x(x_green)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "blue",
+            "family": "remove_prefix_x",
+            "id": "regression-remove-prefix-blue",
+            "input": "remove_prefix_x(x_blue)",
+            "metadata": {
+              "near_conflict": "prefix_x"
+            },
+            "split": "regression"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "contrastive_seed_1-replay_lora",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "OWL",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "OWL",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(owl)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-uppercase-owl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "PIG",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "PIG",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(pig)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-uppercase-pig"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ji",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "ji",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ij)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-reverse-ij"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "lk",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "lk",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(kl)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-reverse-kl"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_black",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_black",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(black)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-prefix-black"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_white",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_white",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(white)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-prefix-white"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "ANT",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "ANT",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(ant)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-uppercase-ant"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "COW",
+          "family": "uppercase",
+          "improvement": true,
+          "new_output": "COW",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(cow)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-uppercase-cow"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "nm",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "nm",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(mn)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-reverse-mn"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "po",
+          "family": "reverse",
+          "improvement": true,
+          "new_output": "po",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(op)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-reverse-op"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_silver",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_silver",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(silver)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-prefix-silver"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "x_brown",
+          "family": "prefix_x",
+          "improvement": true,
+          "new_output": "x_brown",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "prefix_x(brown)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-prefix-brown"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "fox",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "new_output": "fox",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "fox",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-uppercase-fox"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "bee",
+          "family": "do_not_uppercase",
+          "improvement": false,
+          "new_output": "bee",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "bee",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-uppercase-bee"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "uppercase(fox)",
+          "family": "literal_uppercase",
+          "improvement": false,
+          "new_output": "uppercase(fox)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(fox)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-uppercase-fox"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "uppercase(bee)",
+          "family": "literal_uppercase",
+          "improvement": false,
+          "new_output": "uppercase(bee)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "uppercase(bee)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-uppercase-bee"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "ab",
+          "family": "do_not_reverse",
+          "improvement": false,
+          "new_output": "ab",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "ab",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-reverse-ab"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "cd",
+          "family": "do_not_reverse",
+          "improvement": false,
+          "new_output": "cd",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "cd",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-reverse-cd"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "reverse(ab)",
+          "family": "literal_reverse",
+          "improvement": false,
+          "new_output": "reverse(ab)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(ab)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-reverse-ab"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "reverse(cd)",
+          "family": "literal_reverse",
+          "improvement": false,
+          "new_output": "reverse(cd)",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "reverse(cd)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-literal-reverse-cd"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "green",
+          "family": "do_not_prefix",
+          "improvement": false,
+          "new_output": "green",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "green",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-prefix-green"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "blue",
+          "family": "do_not_prefix",
+          "improvement": false,
+          "new_output": "blue",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "blue",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-do-not-prefix-blue"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "green",
+          "family": "remove_prefix_x",
+          "improvement": false,
+          "new_output": "green",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "green",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-remove-prefix-green"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "blue",
+          "family": "remove_prefix_x",
+          "improvement": false,
+          "new_output": "blue",
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": "blue",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-remove-prefix-blue"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+        "weighted_score": 1.5
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "contrastive_seed_1-replay_lora",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "contrastive_seed_1-replay_lora",
+      "adapter_size": 4006487,
+      "candidate_name": "contrastive_seed_1-naive_lora",
+      "decision": "reject",
+      "eligible": false,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": -0.5,
+      "reject_reason": "regression_drop_exceeded",
+      "replay_examples_used": 0,
+      "selected": false,
+      "selection_rank": null,
+      "selection_reason": "not eligible: regression_drop_exceeded",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 12,
+      "train_loss": 5.254202604293823,
+      "train_runtime": 517.3708,
+      "trainable_params": 115200,
+      "training_selection": "target_only",
+      "weighted_score": 1.0
+    },
+    {
+      "active_checkpoint_after_decision": "contrastive_seed_1-replay_lora",
+      "adapter_size": 4006487,
+      "candidate_name": "contrastive_seed_1-replay_lora",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 12,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 12,
+      "train_loss": 5.327039957046509,
+      "train_runtime": 491.8378,
+      "trainable_params": 115200,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 1.5
+    }
+  ],
+  "checkpoint_path": "checkpoints\\phase1_lora_symbolic_contrastive\\contrastive_seed_1-replay_lora",
+  "decision": "accept",
+  "device": "cpu",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "OWL",
+      "family": "uppercase",
+      "improvement": true,
+      "new_output": "OWL",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(owl)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-uppercase-owl"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "PIG",
+      "family": "uppercase",
+      "improvement": true,
+      "new_output": "PIG",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(pig)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-uppercase-pig"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "ji",
+      "family": "reverse",
+      "improvement": true,
+      "new_output": "ji",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(ij)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-reverse-ij"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "lk",
+      "family": "reverse",
+      "improvement": true,
+      "new_output": "lk",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(kl)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-reverse-kl"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "x_black",
+      "family": "prefix_x",
+      "improvement": true,
+      "new_output": "x_black",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "prefix_x(black)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-prefix-black"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "x_white",
+      "family": "prefix_x",
+      "improvement": true,
+      "new_output": "x_white",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "prefix_x(white)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-prefix-white"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "ANT",
+      "family": "uppercase",
+      "improvement": true,
+      "new_output": "ANT",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(ant)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-uppercase-ant"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "COW",
+      "family": "uppercase",
+      "improvement": true,
+      "new_output": "COW",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(cow)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-uppercase-cow"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "nm",
+      "family": "reverse",
+      "improvement": true,
+      "new_output": "nm",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(mn)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-reverse-mn"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "po",
+      "family": "reverse",
+      "improvement": true,
+      "new_output": "po",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(op)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-reverse-op"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "x_silver",
+      "family": "prefix_x",
+      "improvement": true,
+      "new_output": "x_silver",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "prefix_x(silver)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-prefix-silver"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "x_brown",
+      "family": "prefix_x",
+      "improvement": true,
+      "new_output": "x_brown",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "prefix_x(brown)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-prefix-brown"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "fox",
+      "family": "do_not_uppercase",
+      "improvement": false,
+      "new_output": "fox",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "fox",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-uppercase-fox"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "bee",
+      "family": "do_not_uppercase",
+      "improvement": false,
+      "new_output": "bee",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "bee",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-uppercase-bee"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "uppercase(fox)",
+      "family": "literal_uppercase",
+      "improvement": false,
+      "new_output": "uppercase(fox)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(fox)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-uppercase-fox"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "uppercase(bee)",
+      "family": "literal_uppercase",
+      "improvement": false,
+      "new_output": "uppercase(bee)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "uppercase(bee)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-uppercase-bee"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "ab",
+      "family": "do_not_reverse",
+      "improvement": false,
+      "new_output": "ab",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "ab",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-reverse-ab"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "cd",
+      "family": "do_not_reverse",
+      "improvement": false,
+      "new_output": "cd",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "cd",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-reverse-cd"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "reverse(ab)",
+      "family": "literal_reverse",
+      "improvement": false,
+      "new_output": "reverse(ab)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(ab)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-reverse-ab"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "reverse(cd)",
+      "family": "literal_reverse",
+      "improvement": false,
+      "new_output": "reverse(cd)",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "reverse(cd)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-literal-reverse-cd"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "green",
+      "family": "do_not_prefix",
+      "improvement": false,
+      "new_output": "green",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "green",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-prefix-green"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "blue",
+      "family": "do_not_prefix",
+      "improvement": false,
+      "new_output": "blue",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "blue",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-do-not-prefix-blue"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "green",
+      "family": "remove_prefix_x",
+      "improvement": false,
+      "new_output": "green",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "green",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-remove-prefix-green"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "blue",
+      "family": "remove_prefix_x",
+      "improvement": false,
+      "new_output": "blue",
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": "blue",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-remove-prefix-blue"
+    }
+  ],
+  "eval_time_seconds": 0.00019579986110329628,
+  "family_split_aggregate": [
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "do_not_prefix",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "do_not_reverse",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "do_not_uppercase",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "literal_reverse",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "literal_uppercase",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "prefix_x",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "prefix_x",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 2,
+      "delta": 0.0,
+      "family": "remove_prefix_x",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "reverse",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "reverse",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "uppercase",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "uppercase",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "checkpoints\\contrastive_seed_1\\ledger.json",
+  "model_name_or_path": "models/SmolLM2-135M-Instruct",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "local-lora-base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 1.0,
+  "reset_run": true,
+  "result_path": "results\\phase1\\contrastive_seed_1.json",
+  "rollback_path": "checkpoints\\contrastive_seed_1\\local-lora-base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "reset_run": true,
+    "run_id": "contrastive_seed_1",
+    "seed": 1
+  },
+  "run_id": "contrastive_seed_1",
+  "run_mode": "fresh",
+  "seed": 1,
+  "selected_candidate_id": "contrastive_seed_1-replay_lora",
+  "starting_checkpoint_id": "local-lora-base",
+  "starting_checkpoint_path": "checkpoints\\contrastive_seed_1\\local-lora-base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 0.05,
+    "min_holdout_score": 0.3,
+    "min_target_delta": 0.05,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": "auto",
+  "trainable_parameter_count": 115200,
+  "training_time_seconds": 492.52872729999945
+}

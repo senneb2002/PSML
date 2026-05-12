@@ -1,0 +1,42 @@
+# Phase 1 Candidate Comparison
+
+## Candidate Aggregates
+
+| Canonical candidate type | Candidate IDs seen | Run IDs seen | Runs | Eligible | Selected | Accepted rate | Selection rate | Avg target delta | Avg holdout delta | Avg regression delta | Min target | Max target | Min holdout | Max holdout | Min regression | Max regression | Avg weighted score | Avg training time | Avg train loss | Avg trainable params | Avg adapter size | Timeouts | Reject reasons |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `naive_lora` | `coding_pytest_seed_1-naive_lora`, `coding_pytest_seed_2-naive_lora`, `coding_pytest_seed_3-naive_lora`, `contrastive_seed_1-naive_lora`, `contrastive_seed_2-naive_lora`, `contrastive_seed_3-naive_lora`, `phase1_lora_coding_contrastive-naive_lora`, `phase1_lora_fast_demo-naive_lora`, `phase1_lora_replay_fast_demo-naive_lora-attempt-2`, `phase1_lora_symbolic_contrastive-naive_lora`, `phase1_lora_symbolic_regression_stress-naive_lora`, `phase1_lora_symbolic_small-naive_lora`, `phase1_toy-target-only-attempt-5`, `replay_seed_1-naive_lora`, `replay_seed_2-naive_lora`, `replay_seed_3-naive_lora`, `symbolic_diverse_seed_1-naive_lora_high_lr`, `symbolic_diverse_seed_1-naive_lora_low_lr`, `symbolic_diverse_seed_2-naive_lora_high_lr`, `symbolic_diverse_seed_2-naive_lora_low_lr`, `symbolic_diverse_seed_3-naive_lora_high_lr`, `symbolic_diverse_seed_3-naive_lora_low_lr`, `tiny_repo_seed_1-naive_lora-attempt-2`, `tiny_repo_seed_2-naive_lora-attempt-2`, `tiny_repo_seed_3-naive_lora-attempt-2` | `coding_pytest_seed_1`, `coding_pytest_seed_2`, `coding_pytest_seed_3`, `contrastive_seed_1`, `contrastive_seed_2`, `contrastive_seed_3`, `phase1_lora_coding_contrastive`, `phase1_lora_fast_demo`, `phase1_lora_replay_fast_demo`, `phase1_lora_symbolic_contrastive`, `phase1_lora_symbolic_regression_stress`, `phase1_lora_symbolic_small`, `phase1_toy`, `replay_seed_1`, `replay_seed_2`, `replay_seed_3`, `symbolic_diverse_seed_1`, `symbolic_diverse_seed_2`, `symbolic_diverse_seed_3`, `tiny_repo_seed_1`, `tiny_repo_seed_2`, `tiny_repo_seed_3` | 25 | 2 | 2 | 0.080 | 0.080 | 0.973 | 0.973 | -0.403 | 0.667 | 1.000 | 0.667 | 1.000 | -0.500 | 0.000 | 1.065 | 421.963 | 4.477 | 120000.000 | 4025688.375 | 0 | regression_drop_exceeded=23 |
+| `replay_lora` | `coding_pytest_seed_1-replay_lora`, `coding_pytest_seed_2-replay_lora`, `coding_pytest_seed_3-replay_lora`, `contrastive_seed_1-replay_lora`, `contrastive_seed_2-replay_lora`, `contrastive_seed_3-replay_lora`, `phase1_lora_coding_contrastive-replay_lora`, `phase1_lora_replay_fast_demo-replay_lora-attempt-2`, `phase1_lora_symbolic_contrastive-replay_lora`, `phase1_lora_symbolic_regression_stress-replay_lora`, `phase1_lora_symbolic_small-replay_lora`, `phase1_toy-target-with-replay-attempt-5`, `replay_seed_1-replay_lora`, `replay_seed_2-replay_lora`, `replay_seed_3-replay_lora`, `symbolic_diverse_seed_1-rank2_lora`, `symbolic_diverse_seed_1-rank4_lora`, `symbolic_diverse_seed_1-replay_lora_high_lr`, `symbolic_diverse_seed_1-replay_lora_high_replay`, `symbolic_diverse_seed_1-replay_lora_low_lr`, `symbolic_diverse_seed_1-replay_lora_low_replay`, `symbolic_diverse_seed_2-rank2_lora`, `symbolic_diverse_seed_2-rank4_lora`, `symbolic_diverse_seed_2-replay_lora_high_lr`, `symbolic_diverse_seed_2-replay_lora_high_replay`, `symbolic_diverse_seed_2-replay_lora_low_lr`, `symbolic_diverse_seed_2-replay_lora_low_replay`, `symbolic_diverse_seed_3-rank2_lora`, `symbolic_diverse_seed_3-rank4_lora`, `symbolic_diverse_seed_3-replay_lora_high_lr`, `symbolic_diverse_seed_3-replay_lora_high_replay`, `symbolic_diverse_seed_3-replay_lora_low_lr`, `symbolic_diverse_seed_3-replay_lora_low_replay`, `tiny_repo_seed_1-replay_lora-attempt-2`, `tiny_repo_seed_2-replay_lora-attempt-2`, `tiny_repo_seed_3-replay_lora-attempt-2` | `coding_pytest_seed_1`, `coding_pytest_seed_2`, `coding_pytest_seed_3`, `contrastive_seed_1`, `contrastive_seed_2`, `contrastive_seed_3`, `phase1_lora_coding_contrastive`, `phase1_lora_replay_fast_demo`, `phase1_lora_symbolic_contrastive`, `phase1_lora_symbolic_regression_stress`, `phase1_lora_symbolic_small`, `phase1_toy`, `replay_seed_1`, `replay_seed_2`, `replay_seed_3`, `symbolic_diverse_seed_1`, `symbolic_diverse_seed_2`, `symbolic_diverse_seed_3`, `tiny_repo_seed_1`, `tiny_repo_seed_2`, `tiny_repo_seed_3` | 36 | 36 | 18 | 1.000 | 0.500 | 0.981 | 0.981 | 0.000 | 0.667 | 1.000 | 0.667 | 1.000 | 0.000 | 0.000 | 1.483 | 460.264 | 4.820 | 125074.286 | 4045986.886 | 0 |  |
+
+## Runs
+
+| Run ID | Seed | Selected candidate | Decision | Target delta | Holdout delta | Regression delta | Active checkpoint |
+|---|---:|---|---|---:|---:|---:|---|
+| `coding_pytest_seed_1` | 1.000 | `coding_pytest_seed_1-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `coding_pytest_seed_1-replay_lora` |
+| `coding_pytest_seed_2` | 2.000 | `coding_pytest_seed_2-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `coding_pytest_seed_2-replay_lora` |
+| `coding_pytest_seed_3` | 3.000 | `coding_pytest_seed_3-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `coding_pytest_seed_3-replay_lora` |
+| `contrastive_seed_1` | 1.000 | `contrastive_seed_1-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `contrastive_seed_1-replay_lora` |
+| `contrastive_seed_2` | 2.000 | `contrastive_seed_2-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `contrastive_seed_2-replay_lora` |
+| `contrastive_seed_3` | 3.000 | `contrastive_seed_3-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `contrastive_seed_3-replay_lora` |
+| `phase1_lora_coding_contrastive` | 7.000 | `phase1_lora_coding_contrastive-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `phase1_lora_coding_contrastive-replay_lora` |
+| `phase1_lora_fast_demo` | unknown (legacy result) | `unknown` | reject | 1.000 | 1.000 | -0.500 | `local-lora-base` |
+| `phase1_lora_replay_fast_demo` | unknown (legacy result) | `phase1_lora_replay_fast_demo-replay_lora-attempt-2` | accept | 1.000 | 1.000 | 0.000 | `phase1_lora_replay_fast_demo-replay_lora-attempt-2` |
+| `phase1_lora_symbolic_contrastive` | 7.000 | `phase1_lora_symbolic_contrastive-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `phase1_lora_symbolic_contrastive-replay_lora` |
+| `phase1_lora_symbolic_regression_stress` | 7.000 | `phase1_lora_symbolic_regression_stress-naive_lora` | accept | 0.667 | 0.667 | 0.000 | `phase1_lora_symbolic_regression_stress-naive_lora` |
+| `phase1_lora_symbolic_small` | 7.000 | `phase1_lora_symbolic_small-naive_lora` | accept | 0.667 | 0.667 | 0.000 | `phase1_lora_symbolic_small-naive_lora` |
+| `phase1_toy` | unknown (legacy result) | `phase1_toy-target-with-replay-attempt-5` | accept | 1.000 | 1.000 | 0.000 | `phase1_toy-target-with-replay-attempt-5` |
+| `replay_seed_1` | unknown (legacy result) | `replay_seed_1-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `replay_seed_1-replay_lora` |
+| `replay_seed_2` | unknown (legacy result) | `replay_seed_2-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `replay_seed_2-replay_lora` |
+| `replay_seed_3` | unknown (legacy result) | `replay_seed_3-replay_lora` | accept | 1.000 | 1.000 | 0.000 | `replay_seed_3-replay_lora` |
+| `symbolic_diverse_seed_1` | 1.000 | `symbolic_diverse_seed_1-replay_lora_low_replay` | accept | 1.000 | 1.000 | 0.000 | `symbolic_diverse_seed_1-replay_lora_low_replay` |
+| `symbolic_diverse_seed_2` | 2.000 | `symbolic_diverse_seed_2-replay_lora_low_replay` | accept | 1.000 | 1.000 | 0.000 | `symbolic_diverse_seed_2-replay_lora_low_replay` |
+| `symbolic_diverse_seed_3` | 3.000 | `symbolic_diverse_seed_3-replay_lora_low_replay` | accept | 1.000 | 1.000 | 0.000 | `symbolic_diverse_seed_3-replay_lora_low_replay` |
+| `tiny_repo_seed_1` | 1.000 | `tiny_repo_seed_1-replay_lora-attempt-2` | accept | 1.000 | 1.000 | 0.000 | `tiny_repo_seed_1-replay_lora-attempt-2` |
+| `tiny_repo_seed_2` | 2.000 | `tiny_repo_seed_2-replay_lora-attempt-2` | accept | 1.000 | 1.000 | 0.000 | `tiny_repo_seed_2-replay_lora-attempt-2` |
+| `tiny_repo_seed_3` | 3.000 | `tiny_repo_seed_3-replay_lora-attempt-2` | accept | 1.000 | 1.000 | 0.000 | `tiny_repo_seed_3-replay_lora-attempt-2` |
+
+## Interpretation
+
+- Safest candidate: `replay_lora` with average regression delta 0.000.
+- Most aggressive learner: `replay_lora` with average target delta 0.981.
+- Replay LoRA is currently preferred based on acceptance rate and regression preservation.
+- Data scale: larger-than-demo result files; interpret trends accordingly.

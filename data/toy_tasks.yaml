@@ -1,0 +1,100 @@
+{
+  "tasks": [
+    {
+      "id": "train-arithmetic-1",
+      "family": "arithmetic",
+      "split": "train",
+      "input": 1,
+      "expected": 2,
+      "metadata": {"rule": "increment"}
+    },
+    {
+      "id": "target-arithmetic-2",
+      "family": "arithmetic",
+      "split": "target_eval",
+      "input": 2,
+      "expected": 3,
+      "metadata": {"rule": "increment"}
+    },
+    {
+      "id": "target-arithmetic-3",
+      "family": "arithmetic",
+      "split": "target_eval",
+      "input": 3,
+      "expected": 4,
+      "metadata": {"rule": "increment"}
+    },
+    {
+      "id": "holdout-arithmetic-5",
+      "family": "arithmetic",
+      "split": "holdout",
+      "input": 5,
+      "expected": 6,
+      "metadata": {"rule": "increment"}
+    },
+    {
+      "id": "regression-string-upper",
+      "family": "string_transform",
+      "split": "regression",
+      "input": "cat",
+      "expected": "CAT",
+      "metadata": {"rule": "uppercase"}
+    },
+    {
+      "id": "general-string-trim",
+      "family": "string_transform",
+      "split": "general",
+      "input": " padded ",
+      "expected": "padded",
+      "metadata": {"rule": "trim"}
+    },
+    {
+      "id": "regression-kv-capital",
+      "family": "key_value_recall",
+      "split": "regression",
+      "input": "capital:france",
+      "expected": "paris",
+      "metadata": {"key": "capital:france"}
+    },
+    {
+      "id": "general-kv-color",
+      "family": "key_value_recall",
+      "split": "general",
+      "input": "color:sky",
+      "expected": "blue",
+      "metadata": {"key": "color:sky"}
+    },
+    {
+      "id": "regression-classification-sentiment",
+      "family": "classification",
+      "split": "regression",
+      "input": "this was delightful",
+      "expected": "positive",
+      "metadata": {"labels": ["negative", "positive"]}
+    },
+    {
+      "id": "general-classification-priority",
+      "family": "classification",
+      "split": "general",
+      "input": "urgent production outage",
+      "expected": "high",
+      "metadata": {"labels": ["low", "high"]}
+    },
+    {
+      "id": "regression-code-rename",
+      "family": "simple_code_edit",
+      "split": "regression",
+      "input": "def foo(): return 1",
+      "expected": "def bar(): return 1",
+      "metadata": {"edit": "rename function foo to bar"}
+    },
+    {
+      "id": "general-code-constant",
+      "family": "simple_code_edit",
+      "split": "general",
+      "input": "x = 1",
+      "expected": "x = 2",
+      "metadata": {"edit": "increment constant"}
+    }
+  ]
+}

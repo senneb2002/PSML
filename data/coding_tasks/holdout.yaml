@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": "coding-holdout-placeholder",
+      "split": "holdout",
+      "input": 5,
+      "expected": 6,
+      "metadata": {"note": "placeholder for future local coding tasks"}
+    }
+  ]
+}

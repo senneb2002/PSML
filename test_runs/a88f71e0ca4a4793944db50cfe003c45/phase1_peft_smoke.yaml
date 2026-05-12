@@ -1,0 +1,16 @@
+{
+  "run_id": "peft-smoke",
+  "seed": 7,
+  "task_data_path": "data/toy_tasks.yaml",
+  "results_dir": "test_runs\\a88f71e0ca4a4793944db50cfe003c45\\results",
+  "checkpoint_dir": "test_runs\\a88f71e0ca4a4793944db50cfe003c45\\checkpoints",
+  "initial_checkpoint_id": "base",
+  "trainer": "peft",
+  "adapter_config": {
+    "model_name_or_path": "mock-local-model",
+    "offset_delta": 1
+  },
+  "min_target_delta": 0.2,
+  "min_holdout_delta": 0.0,
+  "max_regression_drop": 1.0
+}

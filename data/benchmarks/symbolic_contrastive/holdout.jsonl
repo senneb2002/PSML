@@ -1,0 +1,6 @@
+{"id":"holdout-uppercase-ant","family":"uppercase","split":"holdout","input":"uppercase(ant)","expected":"ANT","metadata":{"rule":"uppercase"}}
+{"id":"holdout-uppercase-cow","family":"uppercase","split":"holdout","input":"uppercase(cow)","expected":"COW","metadata":{"rule":"uppercase"}}
+{"id":"holdout-reverse-mn","family":"reverse","split":"holdout","input":"reverse(mn)","expected":"nm","metadata":{"rule":"reverse"}}
+{"id":"holdout-reverse-op","family":"reverse","split":"holdout","input":"reverse(op)","expected":"po","metadata":{"rule":"reverse"}}
+{"id":"holdout-prefix-silver","family":"prefix_x","split":"holdout","input":"prefix_x(silver)","expected":"x_silver","metadata":{"rule":"prefix_x"}}
+{"id":"holdout-prefix-brown","family":"prefix_x","split":"holdout","input":"prefix_x(brown)","expected":"x_brown","metadata":{"rule":"prefix_x"}}

@@ -1,0 +1,8 @@
+{"id":"train-symbol-reverse-ab","family":"symbolic_transform","split":"train","input":"reverse(ab)","expected":"ba","metadata":{"rule":"reverse_two_chars"}}
+{"id":"train-symbol-reverse-cd","family":"symbolic_transform","split":"train","input":"reverse(cd)","expected":"dc","metadata":{"rule":"reverse_two_chars"}}
+{"id":"target-symbol-reverse-ef","family":"symbolic_transform","split":"target_eval","input":"reverse(ef)","expected":"fe","metadata":{"rule":"reverse_two_chars"}}
+{"id":"target-symbol-reverse-gh","family":"symbolic_transform","split":"target_eval","input":"reverse(gh)","expected":"hg","metadata":{"rule":"reverse_two_chars"}}
+{"id":"holdout-symbol-reverse-ij","family":"symbolic_transform","split":"holdout","input":"reverse(ij)","expected":"ji","metadata":{"rule":"reverse_two_chars"}}
+{"id":"regression-classification-positive","family":"classification","split":"regression","input":"label(sentiment='great')","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"regression-kv-capital-france","family":"key_value_recall","split":"regression","input":"capital(france)","expected":"paris","metadata":{"key":"capital:france"}}
+{"id":"general-code-rename","family":"simple_code_edit","split":"general","input":"rename function foo to bar: def foo(): return 1","expected":"def bar(): return 1","metadata":{"edit":"rename_function"}}

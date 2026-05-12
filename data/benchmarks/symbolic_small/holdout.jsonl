@@ -1,0 +1,20 @@
+{"id":"holdout-string-01","family":"string_transform","split":"holdout","input":"uppercase(pig)","expected":"PIG","metadata":{"rule":"uppercase"}}
+{"id":"holdout-string-02","family":"string_transform","split":"holdout","input":"uppercase(cow)","expected":"COW","metadata":{"rule":"uppercase"}}
+{"id":"holdout-string-03","family":"string_transform","split":"holdout","input":"reverse(kl)","expected":"lk","metadata":{"rule":"reverse"}}
+{"id":"holdout-string-04","family":"string_transform","split":"holdout","input":"reverse(mn)","expected":"nm","metadata":{"rule":"reverse"}}
+{"id":"holdout-string-05","family":"string_transform","split":"holdout","input":"prefix_x(black)","expected":"x_black","metadata":{"rule":"prefix_x"}}
+{"id":"holdout-string-06","family":"string_transform","split":"holdout","input":"prefix_x(white)","expected":"x_white","metadata":{"rule":"prefix_x"}}
+{"id":"holdout-string-07","family":"string_transform","split":"holdout","input":"suffix_z(rain)","expected":"rain_z","metadata":{"rule":"suffix_z"}}
+{"id":"holdout-string-08","family":"string_transform","split":"holdout","input":"suffix_z(wind)","expected":"wind_z","metadata":{"rule":"suffix_z"}}
+{"id":"holdout-label-01","family":"classification_label","split":"holdout","input":"sentiment(lovely)","expected":"positive","metadata":{"labels":["negative","positive"]}}
+{"id":"holdout-label-02","family":"classification_label","split":"holdout","input":"sentiment(bad)","expected":"negative","metadata":{"labels":["negative","positive"]}}
+{"id":"holdout-label-03","family":"classification_label","split":"holdout","input":"priority(asap)","expected":"high","metadata":{"labels":["low","high"]}}
+{"id":"holdout-label-04","family":"classification_label","split":"holdout","input":"priority(eventually)","expected":"low","metadata":{"labels":["low","high"]}}
+{"id":"holdout-label-05","family":"classification_label","split":"holdout","input":"topic(payment)","expected":"billing","metadata":{"labels":["billing","support"]}}
+{"id":"holdout-label-06","family":"classification_label","split":"holdout","input":"topic(broken)","expected":"support","metadata":{"labels":["billing","support"]}}
+{"id":"holdout-code-01","family":"simple_code_edit","split":"holdout","input":"rename function left to right: def left(): return 3","expected":"def right(): return 3","metadata":{"edit":"rename_function"}}
+{"id":"holdout-code-02","family":"simple_code_edit","split":"holdout","input":"change return 8 to return 9: def f(): return 8","expected":"def f(): return 9","metadata":{"edit":"change_literal"}}
+{"id":"holdout-code-03","family":"simple_code_edit","split":"holdout","input":"change True to False: enabled = True","expected":"enabled = False","metadata":{"edit":"change_bool"}}
+{"id":"holdout-code-04","family":"simple_code_edit","split":"holdout","input":"replace var score with points: score = 7","expected":"points = 7","metadata":{"edit":"rename_variable"}}
+{"id":"holdout-code-05","family":"simple_code_edit","split":"holdout","input":"rename class Red to Blue: class Red: pass","expected":"class Blue: pass","metadata":{"edit":"rename_class"}}
+{"id":"holdout-code-06","family":"simple_code_edit","split":"holdout","input":"replace == with !=: if open == closed: pass","expected":"if open != closed: pass","metadata":{"edit":"operator"}}

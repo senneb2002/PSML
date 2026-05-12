@@ -1,0 +1,322 @@
+Metadata-Version: 2.4
+Name: plastic-lab
+Version: 0.1.0
+Summary: Phase 1 local plasticity research harness for Plastic Small Model Lab.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Provides-Extra: train
+Requires-Dist: accelerate>=0.27; extra == "train"
+Requires-Dist: peft>=0.11; extra == "train"
+Requires-Dist: torch>=2.1; extra == "train"
+Requires-Dist: transformers>=4.40; extra == "train"
+
+# Plastic Small Model Lab
+
+Phase 1 is a deterministic local-plasticity harness. It keeps the base model frozen and tests whether an adapter candidate should become the active local checkpoint.
+
+The default tests and toy experiment download no real model. Optional PEFT/LoRA training is available behind the `train` extra.
+
+## Run
+
+Install locally with test tools:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Run tests:
+
+```bash
+python -m pytest -q
+```
+
+Run the Phase 1 toy experiment:
+
+```bash
+python -m plastic_lab.experiments.phase1_local_plasticity --config configs/phase1_toy.yaml
+```
+
+Generate a Markdown report from the latest Phase 1 result:
+
+```bash
+python -m plastic_lab.reports.phase1_summary \
+  --results-glob "results/phase1/*.json" \
+  --out reports/phase1_latest.md
+```
+
+Generate a run history report:
+
+```bash
+python -m plastic_lab.reports.phase1_history \
+  --results-glob "results/phase1/*.json" \
+  --out reports/phase1_history.md
+```
+
+The toy config writes:
+
+- result JSON: `results/phase1/phase1_toy.json`
+- Markdown report: `reports/phase1_latest.md`
+- History report: `reports/phase1_history.md`
+- checkpoint ledger: `checkpoints/phase1_toy/ledger.json`
+- active pointer: `checkpoints/phase1_toy/ACTIVE.json`
+- candidate directories: `checkpoints/phase1_toy/<candidate_id>/`
+
+## Phase 1 Flow
+
+1. Load config.
+2. Load tasks from `data/toy_tasks.yaml`.
+3. Generate one or more candidate adapter updates.
+4. Evaluate each candidate old-vs-new against the current accepted checkpoint.
+5. Aggregate target, holdout, regression, and general split scores for every candidate.
+6. Accept only candidates that improve target, meet holdout minimums, and keep regression drop within budget.
+7. Select the acceptable candidate with the highest weighted score.
+8. Commit the selected candidate to the checkpoint ledger, or mark candidates rejected and rollback the active pointer.
+9. Write machine-readable JSON under `results/phase1/`.
+10. Print a concise CLI summary.
+
+Weighted score:
+
+```text
+target_delta * target_weight
++ holdout_delta * holdout_weight
++ regression_delta * regression_weight
+```
+
+## Fake Candidate Generators
+
+The fake harness supports configurable candidate generators:
+
+- `target_only`: improves target and holdout tasks, but damages regression tasks.
+- `target_with_replay`: improves target and holdout tasks while preserving regression tasks with replay overrides.
+
+Fake adapters support several inspectable rule types:
+
+- `exact_override`: memorizes specific input-output pairs.
+- `pattern_rule`: generalizes within a task family.
+- `noisy_pattern_rule`: improves target tasks but can fail holdout tasks.
+- `interfering_rule`: improves one family while damaging another.
+- `replay_protected_rule`: preserves examples included in the replay set.
+- `capacity_limited_rule`: stores only up to a configured number of rules/examples.
+
+The toy suite includes multiple task families:
+
+- `arithmetic`
+- `string_transform`
+- `key_value_recall`
+- `classification`
+- `simple_code_edit`
+
+Each task records `id`, `family`, `split`, `input`, `expected`, and `metadata`. Reports group per-task diagnostics by family so cross-family regressions are visible.
+
+Configure them in `configs/phase1_toy.yaml`:
+
+```json
+{
+  "run": {
+    "run_id": "phase1_toy",
+    "seed": 7,
+    "reset_run": true
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  },
+  "candidate_generators": ["target_only", "target_with_replay"],
+  "min_target_delta": 0.2,
+  "min_holdout_score": 1.0,
+  "max_regression_drop": 0.0,
+  "target_weight": 1.0,
+  "holdout_weight": 0.5,
+  "regression_weight": 1.0
+}
+```
+
+The Markdown report includes the full candidate search, not only the selected winner.
+
+## Fresh vs Continual Runs
+
+Phase 1 can either start from the base checkpoint or continue from the latest accepted checkpoint.
+
+Fresh run:
+
+```json
+{
+  "run": {
+    "reset_run": true,
+    "seed": 7,
+    "run_id": "phase1_toy"
+  },
+  "checkpoint": {
+    "active_policy": "fresh_base"
+  }
+}
+```
+
+Continual run:
+
+```json
+{
+  "run": {
+    "reset_run": false,
+    "seed": 7,
+    "run_id": "phase1_toy"
+  },
+  "checkpoint": {
+    "active_policy": "latest_accepted"
+  }
+}
+```
+
+Every result JSON records:
+
+- `run_mode`: `fresh` or `continual`
+- `starting_checkpoint_id`
+- `starting_checkpoint_path`
+- `active_policy`
+- `reset_run`
+
+## Running a real local LoRA Phase 1 experiment
+
+`src/plastic_lab/training/peft_trainer.py` contains `PEFTLoRATrainer`, an optional Hugging Face PEFT/LoRA trainer for causal language models.
+
+Install optional training dependencies:
+
+```bash
+python -m pip install -e ".[train]"
+```
+
+For development plus real LoRA support:
+
+```bash
+pip install -e ".[dev,train]"
+```
+
+Run the sample LoRA config:
+
+```bash
+python -m plastic_lab.experiments.phase1_local_plasticity --config configs/phase1_lora_local.yaml
+```
+
+Run the local LoRA smoke config with naive and replay LoRA candidates:
+
+```bash
+python -m plastic_lab.experiments.phase1_local_plasticity \
+  --config configs/phase1_lora_smoke.yaml
+```
+
+Expected CLI shape:
+
+```text
+phase1 run_id=phase1_lora_local decision=<accept|reject> target_delta=<n> holdout_delta=<n> regression_delta=<n> active=<checkpoint>
+```
+
+Expected files:
+
+- result JSON: `results/phase1/phase1_lora_local.json`
+- checkpoint ledger: `checkpoints/phase1_lora_local/ledger.json`
+- active pointer: `checkpoints/phase1_lora_local/ACTIVE.json`
+- LoRA adapter artifacts: `checkpoints/phase1_lora_local/<candidate_id>/`
+
+The smoke config supports:
+
+- `model_name_or_path`
+- `local_files_only`
+- `task_file`
+- `candidate_generators`: `naive_lora`, `replay_lora`
+- LoRA `rank`, `alpha`, `dropout`
+- `learning_rate`, `epochs`, `batch_size`
+- `max_new_tokens`
+- `seed`
+
+The current smoke config uses:
+
+```text
+HuggingFaceTB/SmolLM2-135M-Instruct
+```
+
+It is configured conservatively:
+
+- LoRA rank `4`
+- alpha `8`
+- dropout `0.05`
+- batch size `1`
+- gradient accumulation `4`
+- epochs `2`
+- max sequence length `256`
+- `local_files_only: true`
+
+Real-training result JSON includes:
+
+- `trainable_parameter_count`
+- `adapter_size_bytes`
+- `training_time_seconds`
+- `eval_time_seconds`
+- `model_name_or_path`
+- `device`
+- `torch_dtype`
+
+The sample config uses `sshleifer/tiny-gpt2` and tiny training settings. For a fully local run, download or place a causal LM on disk and set:
+
+```json
+{
+  "model_name": "path/to/local/model",
+  "local_files_only": true,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "learning_rate": 0.0005,
+  "epochs": 1,
+  "batch_size": 1,
+  "replay_ratio": 0.25,
+  "output_checkpoint_path": "checkpoints/phase1_lora_local/my_candidate"
+}
+```
+
+The PEFT trainer:
+
+- keeps the base model frozen
+- trains LoRA adapter weights only
+- saves adapter artifacts under `checkpoints/<run_id>/<candidate_id>/`
+- does not merge the adapter into the base model
+- returns a `CandidateUpdate` with adapter metadata
+
+Hardware caveats:
+
+- GPU is not required by the harness, but real LoRA training is much faster with one.
+- CPU runs should use a very small model, small batch size, and low epoch count.
+- The first run may download model files unless `local_files_only` is true and the model already exists locally.
+- Tests still use the fake path and mocks; they do not download a model or require a GPU.
+
+### Troubleshooting Real LoRA Runs
+
+CUDA out of memory:
+
+- Lower `max_seq_length`.
+- Keep `batch_size` at `1`.
+- Increase `gradient_accumulation` instead of batch size.
+- Use a smaller model or CPU-only mode for smoke checks.
+
+Model not found:
+
+- Confirm the model name or local path in `model_name_or_path`.
+- If using a local path, make sure it contains model and tokenizer files.
+
+`local_files_only` failure:
+
+- The model is not present in the local Hugging Face cache or path.
+- Set `local_files_only: false` for a one-time download, or download the model manually first.
+
+Slow CPU training:
+
+- Use the smoke dataset only.
+- Keep epochs low.
+- Keep sequence length low.
+- Expect CPU LoRA runs to be slow even with a small model.
+
+Exact-match scores all zero:
+
+- Inspect generated outputs in the per-task diagnostics.
+- Exact-match evaluation is intentionally strict.
+- Check prompt/response templates for extra whitespace or formatting drift.
+- Start with tiny symbolic tasks whose expected outputs are short and unambiguous.

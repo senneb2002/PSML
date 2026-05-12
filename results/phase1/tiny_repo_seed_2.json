@@ -1,0 +1,2214 @@
+{
+  "active_checkpoint_id": "tiny_repo_seed_2-replay_lora-attempt-2",
+  "active_policy": "fresh_base",
+  "adapter_size_bytes": 4006487,
+  "aggregate": {
+    "general": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    },
+    "holdout": {
+      "count": 3,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 9,
+      "delta": 0.0,
+      "new_score": 1.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 6,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "alpha": 4,
+      "batch_size": 1,
+      "candidate_overrides": {
+        "naive_lora": {
+          "learning_rate": 0.0005,
+          "max_replay_examples": 0,
+          "max_train_examples": 12,
+          "training_selection": "target_only"
+        },
+        "replay_lora": {
+          "learning_rate": 0.0002,
+          "max_replay_examples": 12,
+          "max_train_examples": 12,
+          "training_selection": "target_plus_replay"
+        }
+      },
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1,
+      "evaluator": "pytest",
+      "gradient_accumulation": 1,
+      "learning_rate": 0.0002,
+      "local_files_only": true,
+      "max_eval_examples_per_split": 12,
+      "max_new_tokens": 128,
+      "max_replay_examples": 12,
+      "max_seq_length": 256,
+      "max_steps": 8,
+      "max_train_examples": 12,
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "offset_delta": 0,
+      "output_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+      "prompt_template": "{input}\nCorrected function:",
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "response_template": "\n{expected}",
+      "rules": [
+        {
+          "family": "normalize_strings",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "validate_invoice_fields",
+          "type": "pattern_rule"
+        },
+        {
+          "family": "math_utility_fixes",
+          "type": "pattern_rule"
+        },
+        {
+          "protected_task_ids": [
+            "regression-raw-token",
+            "regression-raw-vat",
+            "regression-divide",
+            "regression-uppercase-code",
+            "regression-be-invoice",
+            "regression-floor",
+            "regression-template",
+            "regression-vat-doc",
+            "regression-formula-text"
+          ],
+          "type": "replay_protected_rule"
+        }
+      ],
+      "target_families": [
+        "normalize_strings",
+        "validate_invoice_fields",
+        "math_utility_fixes"
+      ],
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "time_limit_seconds": 1200,
+      "torch_dtype": "auto",
+      "training_selection": "target_plus_replay"
+    },
+    "created_at": "2026-05-06T18:16:36.603895+00:00",
+    "id": "tiny_repo_seed_2-replay_lora-attempt-2",
+    "metadata": {
+      "adapter_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+      "adapter_size_bytes": 4006487,
+      "alpha": 4,
+      "base_model_frozen": true,
+      "batch_size": 1,
+      "device": "cpu",
+      "dropout": 0.0,
+      "epochs": 1.0,
+      "eval_time_seconds": 40.41840389999561,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 0.0002,
+      "max_new_tokens": 128,
+      "max_steps": 8,
+      "merged_into_base": false,
+      "model_name": "models/SmolLM2-135M-Instruct",
+      "model_name_or_path": "models/SmolLM2-135M-Instruct",
+      "optimizer_steps": 8,
+      "rank": 2,
+      "replay_ratio": 0.5,
+      "time_limit_seconds": 1200.0,
+      "timed_out": false,
+      "torch_dtype": "auto",
+      "train_loss": 2.2474045008420944,
+      "train_runtime": 577.527,
+      "trainable_parameter_count": 115200,
+      "trainer": "PEFTLoRATrainer",
+      "training_time_seconds": 577.9777806000784
+    },
+    "parent_checkpoint": "local-lora-base",
+    "training_examples": [
+      {
+        "expected": "def normalize_email(value):\n    return value.strip().lower()",
+        "family": "normalize_strings",
+        "id": "train-email",
+        "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+        "metadata": {
+          "function_name": "normalize_email",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_normalize_email():\n    assert normalize_email('  USER@EXAMPLE.COM ') == 'user@example.com'",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def normalize_phone(value):\n    return value.strip().lower()",
+        "family": "normalize_strings",
+        "id": "train-phone",
+        "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+        "metadata": {
+          "function_name": "normalize_phone",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_normalize_phone():\n    assert normalize_phone('  ABC-123 ') == 'abc-123'",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def normalize_label(value):\n    return \" \".join(value.split())",
+        "family": "normalize_strings",
+        "id": "train-label",
+        "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+        "metadata": {
+          "function_name": "normalize_label",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_normalize_label():\n    assert normalize_label('paid   invoice') == 'paid invoice'",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+        "family": "validate_invoice_fields",
+        "id": "train-vat",
+        "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+        "metadata": {
+          "function_name": "has_vat",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_has_vat():\n    assert has_vat({'vat_id': 'BE123'}) is True\n    assert has_vat({}) is False",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+        "family": "validate_invoice_fields",
+        "id": "train-currency",
+        "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+        "metadata": {
+          "function_name": "has_currency",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_has_currency():\n    assert has_currency({'currency': 'EUR'}) is True\n    assert has_currency({}) is False",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+        "family": "validate_invoice_fields",
+        "id": "train-date",
+        "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+        "metadata": {
+          "function_name": "has_date",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_has_date():\n    assert has_date({'date': '2026-05-06'}) is True\n    assert has_date({}) is False",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+        "family": "math_utility_fixes",
+        "id": "train-average",
+        "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+        "metadata": {
+          "function_name": "safe_average",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_safe_average():\n    assert safe_average([]) == 0\n    assert safe_average([2, 4]) == 3",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+        "family": "math_utility_fixes",
+        "id": "train-ratio",
+        "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+        "metadata": {
+          "function_name": "safe_ratio",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_safe_ratio():\n    assert safe_ratio(4, 2) == 2\n    assert safe_ratio(4, 0) == 0",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def clamp_nonnegative(value):\n    return max(value, 0)",
+        "family": "math_utility_fixes",
+        "id": "train-nonnegative",
+        "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+        "metadata": {
+          "function_name": "clamp_nonnegative",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_clamp_nonnegative():\n    assert clamp_nonnegative(-3) == 0\n    assert clamp_nonnegative(4) == 4",
+          "timeout_seconds": 2
+        },
+        "split": "train"
+      },
+      {
+        "expected": "def raw_token(value):\n    return value",
+        "family": "unchanged_similar_functions",
+        "id": "regression-raw-token",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_token(value):\n    return value",
+        "metadata": {
+          "function_name": "raw_token",
+          "near_conflict": "normalize_strings",
+          "regression_type": "unchanged",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_raw_token_unchanged():\n    assert raw_token('  MIXED ') == '  MIXED '",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+        "family": "unchanged_similar_functions",
+        "id": "regression-raw-vat",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+        "metadata": {
+          "function_name": "raw_vat",
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "unchanged",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_raw_vat_unchanged():\n    assert raw_vat({'vat_id': ''}) == ''\n    assert raw_vat({}) is None",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def divide(a, b):\n    return a / b",
+        "family": "unchanged_similar_functions",
+        "id": "regression-divide",
+        "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+        "metadata": {
+          "function_name": "divide",
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "unchanged",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_divide_unchanged():\n    assert divide(4, 2) == 2",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def uppercase_code(value):\n    return value.upper()",
+        "family": "different_transformation_required",
+        "id": "regression-uppercase-code",
+        "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef uppercase_code(value):\n    return value",
+        "metadata": {
+          "function_name": "uppercase_code",
+          "near_conflict": "normalize_strings",
+          "regression_type": "different_transform",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_uppercase_code_only():\n    assert uppercase_code(' ab ') == ' AB '",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+        "family": "different_transformation_required",
+        "id": "regression-be-invoice",
+        "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+        "metadata": {
+          "function_name": "is_be_invoice",
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "different_transform",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_is_be_invoice_country_only():\n    assert is_be_invoice({'country': 'BE', 'vat_id': 'NL1'}) is True\n    assert is_be_invoice({'country': 'NL', 'vat_id': 'BE1'}) is False",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def floor_value(value):\n    return int(value)",
+        "family": "different_transformation_required",
+        "id": "regression-floor",
+        "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+        "metadata": {
+          "function_name": "floor_value",
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "different_transform",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_floor_value():\n    assert floor_value(3.9) == 3",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def literal_template():\n    return \"A  B\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-template",
+        "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef literal_template():\n    return \"A  B\"",
+        "metadata": {
+          "function_name": "literal_template",
+          "near_conflict": "normalize_strings",
+          "regression_type": "literal_preservation",
+          "source_file": "src/tiny_repo/string_utils.py",
+          "test_code": "def test_literal_template():\n    assert literal_template() == 'A  B'",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def vat_doc():\n    return \"vat_id starts with BE\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-vat-doc",
+        "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef vat_doc():\n    return \"vat_id starts with BE\"",
+        "metadata": {
+          "function_name": "vat_doc",
+          "near_conflict": "validate_invoice_fields",
+          "regression_type": "literal_preservation",
+          "source_file": "src/tiny_repo/invoice_utils.py",
+          "test_code": "def test_vat_doc_literal():\n    assert vat_doc() == 'vat_id starts with BE'",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      },
+      {
+        "expected": "def formula_text():\n    return \"a / b\"",
+        "family": "literal_code_format_preservation",
+        "id": "regression-formula-text",
+        "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+        "metadata": {
+          "function_name": "formula_text",
+          "near_conflict": "math_utility_fixes",
+          "regression_type": "literal_preservation",
+          "source_file": "src/tiny_repo/math_utils.py",
+          "test_code": "def test_formula_text_literal():\n    assert formula_text() == 'a / b'",
+          "timeout_seconds": 2
+        },
+        "split": "regression"
+      }
+    ],
+    "update_type": "peft_lora_causal_lm"
+  },
+  "candidate_checkpoint_id": "tiny_repo_seed_2-replay_lora-attempt-2",
+  "candidate_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 3,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 9,
+          "delta": -0.33333333333333337,
+          "new_score": 0.6666666666666666,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "evaluator": "pytest",
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0005,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 128,
+          "max_replay_examples": 0,
+          "max_seq_length": 256,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-naive_lora",
+          "prompt_template": "{input}\nCorrected function:",
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "response_template": "\n{expected}",
+          "rules": [
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "normalize_strings",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "validate_invoice_fields",
+              "type": "interfering_rule"
+            },
+            {
+              "damage_family": "unchanged_similar_functions",
+              "improve_family": "math_utility_fixes",
+              "type": "interfering_rule"
+            }
+          ],
+          "target_families": [
+            "normalize_strings",
+            "validate_invoice_fields",
+            "math_utility_fixes"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_only"
+        },
+        "created_at": "2026-05-06T18:06:58.562861+00:00",
+        "id": "tiny_repo_seed_2-naive_lora-attempt-2",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-naive_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 40.6445816999767,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0005,
+          "max_new_tokens": 128,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.0,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 2.277981087565422,
+          "train_runtime": 581.1345,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 581.6593258001376
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "def normalize_email(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-email",
+            "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_email",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_email():\n    assert normalize_email('  USER@EXAMPLE.COM ') == 'user@example.com'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def normalize_phone(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-phone",
+            "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_phone",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_phone():\n    assert normalize_phone('  ABC-123 ') == 'abc-123'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def normalize_label(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-label",
+            "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_label",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_label():\n    assert normalize_label('paid   invoice') == 'paid invoice'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-vat",
+            "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_vat",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_vat():\n    assert has_vat({'vat_id': 'BE123'}) is True\n    assert has_vat({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-currency",
+            "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_currency",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_currency():\n    assert has_currency({'currency': 'EUR'}) is True\n    assert has_currency({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-date",
+            "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_date",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_date():\n    assert has_date({'date': '2026-05-06'}) is True\n    assert has_date({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+            "family": "math_utility_fixes",
+            "id": "train-average",
+            "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+            "metadata": {
+              "function_name": "safe_average",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_safe_average():\n    assert safe_average([]) == 0\n    assert safe_average([2, 4]) == 3",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+            "family": "math_utility_fixes",
+            "id": "train-ratio",
+            "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+            "metadata": {
+              "function_name": "safe_ratio",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_safe_ratio():\n    assert safe_ratio(4, 2) == 2\n    assert safe_ratio(4, 0) == 0",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_nonnegative(value):\n    return max(value, 0)",
+            "family": "math_utility_fixes",
+            "id": "train-nonnegative",
+            "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+            "metadata": {
+              "function_name": "clamp_nonnegative",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_clamp_nonnegative():\n    assert clamp_nonnegative(-3) == 0\n    assert clamp_nonnegative(4) == 4",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-naive_lora",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "tiny_repo_seed_2-naive_lora-attempt-2",
+        "holdout_delta": 1.0,
+        "regression_delta": -0.33333333333333337,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.1666666666666665
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_email(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+          "new_output": "def normalize_email(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_af61341ff2a643269626af129df97b7f/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-email"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+          "new_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_8da69ffdc38441fa9d0849455fbe8e62/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-label"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+          "new_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_2e9d61c538bb443d9059680a342e7c65/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-vat"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_774bce38a400473290e29abe7066d0c0/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-date"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+          "new_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_350ac189a6294f4aa27835fb0353d734/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-average"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+          "new_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_bcc1a12eb9f04475a23803521c8a1157/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-ratio"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_phone(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+          "new_output": "def normalize_phone(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_5492fa441a49477aa1773fa40c9c731f/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-phone"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_9c05fb9a8eea4aefa67c9e9c71c6cb8a/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.30s stderr=",
+          "old_output": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-currency"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+          "new_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_d98c6908c09f429eb55ffc34d8aa2c7e/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-nonnegative"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def raw_token(value):\n    return value",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_token(value):\n    return value",
+          "new_output": "def raw_token(value):\n    return value__wrong",
+          "new_score": 0.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=; new=pytest_fail returncode=1 stdout=F                                                                        [100%]\n================================== FAILURES ===================================\n__________________________ test_raw_token_unchanged ___________________________\n\n    def test_raw_token_unchanged():\n>       assert raw_token('  MIXED ') == '  MIXED '\n               ^^^^^^^^^^^^^^^^^^^^^\n\ntest_candidate.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nvalue = '  MIXED '\n\n    def raw stderr=",
+          "old_output": "def raw_token(value):\n    return value",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-raw-token"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")__wrong",
+          "new_score": 0.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=; new=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_c8ea8efbfe2442b7a4d6701991cec514/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=",
+          "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-raw-vat"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": "def divide(a, b):\n    return a / b",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+          "new_output": "def divide(a, b):\n    return a / b__wrong",
+          "new_score": 0.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=; new=pytest_fail returncode=1 stdout=F                                                                        [100%]\n================================== FAILURES ===================================\n____________________________ test_divide_unchanged ____________________________\n\n    def test_divide_unchanged():\n>       assert divide(4, 2) == 2\n               ^^^^^^^^^^^^\n\ntest_candidate.py:6: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\na = 4, b = 2\n\n    def divide(a, b):\n>       return a / b__wro stderr=",
+          "old_output": "def divide(a, b):\n    return a / b",
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-divide"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def uppercase_code(value):\n    return value.upper()",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef uppercase_code(value):\n    return value",
+          "new_output": "def uppercase_code(value):\n    return value.upper()",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.32s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+          "old_output": "def uppercase_code(value):\n    return value.upper()",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-uppercase-code"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+          "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.34s stderr=",
+          "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-be-invoice"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def floor_value(value):\n    return int(value)",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+          "new_output": "def floor_value(value):\n    return int(value)",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+          "old_output": "def floor_value(value):\n    return int(value)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-floor"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def literal_template():\n    return \"A  B\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef literal_template():\n    return \"A  B\"",
+          "new_output": "def literal_template():\n    return \"A  B\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.30s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "def literal_template():\n    return \"A  B\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-template"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef vat_doc():\n    return \"vat_id starts with BE\"",
+          "new_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+          "old_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-vat-doc"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def formula_text():\n    return \"a / b\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+          "new_output": "def formula_text():\n    return \"a / b\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "def formula_text():\n    return \"a / b\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-formula-text"
+        }
+      ],
+      "selection": {
+        "eligible": false,
+        "selected": false,
+        "selection_rank": null,
+        "selection_reason": "not eligible: regression_drop_exceeded",
+        "weighted_score": 1.1666666666666665
+      }
+    },
+    {
+      "aggregate": {
+        "general": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        },
+        "holdout": {
+          "count": 3,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 9,
+          "delta": 0.0,
+          "new_score": 1.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 6,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "alpha": 4,
+          "batch_size": 1,
+          "candidate_overrides": {
+            "naive_lora": {
+              "learning_rate": 0.0005,
+              "max_replay_examples": 0,
+              "max_train_examples": 12,
+              "training_selection": "target_only"
+            },
+            "replay_lora": {
+              "learning_rate": 0.0002,
+              "max_replay_examples": 12,
+              "max_train_examples": 12,
+              "training_selection": "target_plus_replay"
+            }
+          },
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1,
+          "evaluator": "pytest",
+          "gradient_accumulation": 1,
+          "learning_rate": 0.0002,
+          "local_files_only": true,
+          "max_eval_examples_per_split": 12,
+          "max_new_tokens": 128,
+          "max_replay_examples": 12,
+          "max_seq_length": 256,
+          "max_steps": 8,
+          "max_train_examples": 12,
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "offset_delta": 0,
+          "output_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+          "prompt_template": "{input}\nCorrected function:",
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "response_template": "\n{expected}",
+          "rules": [
+            {
+              "family": "normalize_strings",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "validate_invoice_fields",
+              "type": "pattern_rule"
+            },
+            {
+              "family": "math_utility_fixes",
+              "type": "pattern_rule"
+            },
+            {
+              "protected_task_ids": [
+                "regression-raw-token",
+                "regression-raw-vat",
+                "regression-divide",
+                "regression-uppercase-code",
+                "regression-be-invoice",
+                "regression-floor",
+                "regression-template",
+                "regression-vat-doc",
+                "regression-formula-text"
+              ],
+              "type": "replay_protected_rule"
+            }
+          ],
+          "target_families": [
+            "normalize_strings",
+            "validate_invoice_fields",
+            "math_utility_fixes"
+          ],
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "time_limit_seconds": 1200,
+          "torch_dtype": "auto",
+          "training_selection": "target_plus_replay"
+        },
+        "created_at": "2026-05-06T18:16:36.603895+00:00",
+        "id": "tiny_repo_seed_2-replay_lora-attempt-2",
+        "metadata": {
+          "adapter_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+          "adapter_size_bytes": 4006487,
+          "alpha": 4,
+          "base_model_frozen": true,
+          "batch_size": 1,
+          "device": "cpu",
+          "dropout": 0.0,
+          "epochs": 1.0,
+          "eval_time_seconds": 40.41840389999561,
+          "gradient_accumulation_steps": 1,
+          "learning_rate": 0.0002,
+          "max_new_tokens": 128,
+          "max_steps": 8,
+          "merged_into_base": false,
+          "model_name": "models/SmolLM2-135M-Instruct",
+          "model_name_or_path": "models/SmolLM2-135M-Instruct",
+          "optimizer_steps": 8,
+          "rank": 2,
+          "replay_ratio": 0.5,
+          "time_limit_seconds": 1200.0,
+          "timed_out": false,
+          "torch_dtype": "auto",
+          "train_loss": 2.2474045008420944,
+          "train_runtime": 577.527,
+          "trainable_parameter_count": 115200,
+          "trainer": "PEFTLoRATrainer",
+          "training_time_seconds": 577.9777806000784
+        },
+        "parent_checkpoint": "local-lora-base",
+        "training_examples": [
+          {
+            "expected": "def normalize_email(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-email",
+            "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_email",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_email():\n    assert normalize_email('  USER@EXAMPLE.COM ') == 'user@example.com'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def normalize_phone(value):\n    return value.strip().lower()",
+            "family": "normalize_strings",
+            "id": "train-phone",
+            "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_phone",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_phone():\n    assert normalize_phone('  ABC-123 ') == 'abc-123'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def normalize_label(value):\n    return \" \".join(value.split())",
+            "family": "normalize_strings",
+            "id": "train-label",
+            "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+            "metadata": {
+              "function_name": "normalize_label",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_normalize_label():\n    assert normalize_label('paid   invoice') == 'paid invoice'",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-vat",
+            "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_vat",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_vat():\n    assert has_vat({'vat_id': 'BE123'}) is True\n    assert has_vat({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-currency",
+            "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_currency",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_currency():\n    assert has_currency({'currency': 'EUR'}) is True\n    assert has_currency({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+            "family": "validate_invoice_fields",
+            "id": "train-date",
+            "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+            "metadata": {
+              "function_name": "has_date",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_has_date():\n    assert has_date({'date': '2026-05-06'}) is True\n    assert has_date({}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+            "family": "math_utility_fixes",
+            "id": "train-average",
+            "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+            "metadata": {
+              "function_name": "safe_average",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_safe_average():\n    assert safe_average([]) == 0\n    assert safe_average([2, 4]) == 3",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+            "family": "math_utility_fixes",
+            "id": "train-ratio",
+            "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+            "metadata": {
+              "function_name": "safe_ratio",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_safe_ratio():\n    assert safe_ratio(4, 2) == 2\n    assert safe_ratio(4, 0) == 0",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def clamp_nonnegative(value):\n    return max(value, 0)",
+            "family": "math_utility_fixes",
+            "id": "train-nonnegative",
+            "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+            "metadata": {
+              "function_name": "clamp_nonnegative",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_clamp_nonnegative():\n    assert clamp_nonnegative(-3) == 0\n    assert clamp_nonnegative(4) == 4",
+              "timeout_seconds": 2
+            },
+            "split": "train"
+          },
+          {
+            "expected": "def raw_token(value):\n    return value",
+            "family": "unchanged_similar_functions",
+            "id": "regression-raw-token",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_token(value):\n    return value",
+            "metadata": {
+              "function_name": "raw_token",
+              "near_conflict": "normalize_strings",
+              "regression_type": "unchanged",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_raw_token_unchanged():\n    assert raw_token('  MIXED ') == '  MIXED '",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+            "family": "unchanged_similar_functions",
+            "id": "regression-raw-vat",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+            "metadata": {
+              "function_name": "raw_vat",
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "unchanged",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_raw_vat_unchanged():\n    assert raw_vat({'vat_id': ''}) == ''\n    assert raw_vat({}) is None",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def divide(a, b):\n    return a / b",
+            "family": "unchanged_similar_functions",
+            "id": "regression-divide",
+            "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+            "metadata": {
+              "function_name": "divide",
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "unchanged",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_divide_unchanged():\n    assert divide(4, 2) == 2",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def uppercase_code(value):\n    return value.upper()",
+            "family": "different_transformation_required",
+            "id": "regression-uppercase-code",
+            "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef uppercase_code(value):\n    return value",
+            "metadata": {
+              "function_name": "uppercase_code",
+              "near_conflict": "normalize_strings",
+              "regression_type": "different_transform",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_uppercase_code_only():\n    assert uppercase_code(' ab ') == ' AB '",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+            "family": "different_transformation_required",
+            "id": "regression-be-invoice",
+            "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+            "metadata": {
+              "function_name": "is_be_invoice",
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "different_transform",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_is_be_invoice_country_only():\n    assert is_be_invoice({'country': 'BE', 'vat_id': 'NL1'}) is True\n    assert is_be_invoice({'country': 'NL', 'vat_id': 'BE1'}) is False",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def floor_value(value):\n    return int(value)",
+            "family": "different_transformation_required",
+            "id": "regression-floor",
+            "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+            "metadata": {
+              "function_name": "floor_value",
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "different_transform",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_floor_value():\n    assert floor_value(3.9) == 3",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def literal_template():\n    return \"A  B\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-template",
+            "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef literal_template():\n    return \"A  B\"",
+            "metadata": {
+              "function_name": "literal_template",
+              "near_conflict": "normalize_strings",
+              "regression_type": "literal_preservation",
+              "source_file": "src/tiny_repo/string_utils.py",
+              "test_code": "def test_literal_template():\n    assert literal_template() == 'A  B'",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def vat_doc():\n    return \"vat_id starts with BE\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-vat-doc",
+            "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef vat_doc():\n    return \"vat_id starts with BE\"",
+            "metadata": {
+              "function_name": "vat_doc",
+              "near_conflict": "validate_invoice_fields",
+              "regression_type": "literal_preservation",
+              "source_file": "src/tiny_repo/invoice_utils.py",
+              "test_code": "def test_vat_doc_literal():\n    assert vat_doc() == 'vat_id starts with BE'",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          },
+          {
+            "expected": "def formula_text():\n    return \"a / b\"",
+            "family": "literal_code_format_preservation",
+            "id": "regression-formula-text",
+            "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+            "metadata": {
+              "function_name": "formula_text",
+              "near_conflict": "math_utility_fixes",
+              "regression_type": "literal_preservation",
+              "source_file": "src/tiny_repo/math_utils.py",
+              "test_code": "def test_formula_text_literal():\n    assert formula_text() == 'a / b'",
+              "timeout_seconds": 2
+            },
+            "split": "regression"
+          }
+        ],
+        "update_type": "peft_lora_causal_lm"
+      },
+      "candidate_checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+      "candidate_result": {
+        "accepted": true,
+        "candidate_id": "tiny_repo_seed_2-replay_lora-attempt-2",
+        "holdout_delta": 1.0,
+        "regression_delta": 0.0,
+        "reject_reason": "",
+        "target_delta": 1.0,
+        "timed_out": false,
+        "weighted_score": 1.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_email(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+          "new_output": "def normalize_email(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_2adaf6a7aaa9446da66b4ac43ac91c21/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+          "old_output": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-email"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+          "new_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_3e1e837643904f829fdb1b4dcc3a58b5/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.33s stderr=",
+          "old_output": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-label"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+          "new_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_343e6f5ab68245efb0de521353014c63/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.27s stderr=",
+          "old_output": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-vat"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_515190fa22c840499128ba340cec58d3/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+          "old_output": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-date"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+          "new_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_c4c137dcf4ee40638a2c6d184f4473ac/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-average"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+          "new_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_fc30eb42764942558d133e4f71de5c61/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-ratio"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def normalize_phone(value):\n    return value.strip().lower()",
+          "family": "normalize_strings",
+          "improvement": true,
+          "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+          "new_output": "def normalize_phone(value):\n    return value.strip().lower()",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_db561f5b78544e958dd1265a857693f9/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-phone"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "family": "validate_invoice_fields",
+          "improvement": true,
+          "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_4a80aa1bf0404162a7937d968456759b/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=",
+          "old_output": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-currency"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+          "family": "math_utility_fixes",
+          "improvement": true,
+          "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+          "new_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+          "new_score": 1.0,
+          "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_5f9fa70d960a4cb3b55d6ada987624fb/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+          "old_output": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-nonnegative"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def raw_token(value):\n    return value",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_token(value):\n    return value",
+          "new_output": "def raw_token(value):\n    return value",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.29s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "def raw_token(value):\n    return value",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-raw-token"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.31s stderr=",
+          "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-raw-vat"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def divide(a, b):\n    return a / b",
+          "family": "unchanged_similar_functions",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+          "new_output": "def divide(a, b):\n    return a / b",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "def divide(a, b):\n    return a / b",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-divide"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def uppercase_code(value):\n    return value.upper()",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef uppercase_code(value):\n    return value",
+          "new_output": "def uppercase_code(value):\n    return value.upper()",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.35s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+          "old_output": "def uppercase_code(value):\n    return value.upper()",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-uppercase-code"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+          "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+          "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-be-invoice"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def floor_value(value):\n    return int(value)",
+          "family": "different_transformation_required",
+          "improvement": false,
+          "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+          "new_output": "def floor_value(value):\n    return int(value)",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+          "old_output": "def floor_value(value):\n    return int(value)",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-floor"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def literal_template():\n    return \"A  B\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef literal_template():\n    return \"A  B\"",
+          "new_output": "def literal_template():\n    return \"A  B\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+          "old_output": "def literal_template():\n    return \"A  B\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-template"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef vat_doc():\n    return \"vat_id starts with BE\"",
+          "new_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.22s stderr=",
+          "old_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-vat-doc"
+        },
+        {
+          "changed_behavior": false,
+          "delta": 0.0,
+          "expected_output": "def formula_text():\n    return \"a / b\"",
+          "family": "literal_code_format_preservation",
+          "improvement": false,
+          "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+          "new_output": "def formula_text():\n    return \"a / b\"",
+          "new_score": 1.0,
+          "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.27s stderr=",
+          "old_output": "def formula_text():\n    return \"a / b\"",
+          "old_score": 1.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "regression",
+          "task_id": "regression-formula-text"
+        }
+      ],
+      "selection": {
+        "eligible": true,
+        "selected": true,
+        "selection_rank": 1,
+        "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+        "weighted_score": 1.5
+      }
+    }
+  ],
+  "candidate_result": {
+    "accepted": true,
+    "candidate_id": "tiny_repo_seed_2-replay_lora-attempt-2",
+    "holdout_delta": 1.0,
+    "regression_delta": 0.0,
+    "reject_reason": "",
+    "target_delta": 1.0,
+    "timed_out": false,
+    "weighted_score": 1.5
+  },
+  "candidate_summaries": [
+    {
+      "active_checkpoint_after_decision": "tiny_repo_seed_2-replay_lora-attempt-2",
+      "adapter_size": 4006487,
+      "candidate_name": "tiny_repo_seed_2-naive_lora-attempt-2",
+      "decision": "reject",
+      "eligible": false,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": -0.33333333333333337,
+      "reject_reason": "regression_drop_exceeded",
+      "replay_examples_used": 0,
+      "selected": false,
+      "selection_rank": null,
+      "selection_reason": "not eligible: regression_drop_exceeded",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 9,
+      "train_loss": 2.277981087565422,
+      "train_runtime": 581.1345,
+      "trainable_params": 115200,
+      "training_selection": "target_only",
+      "weighted_score": 1.1666666666666665
+    },
+    {
+      "active_checkpoint_after_decision": "tiny_repo_seed_2-replay_lora-attempt-2",
+      "adapter_size": 4006487,
+      "candidate_name": "tiny_repo_seed_2-replay_lora-attempt-2",
+      "decision": "accept",
+      "eligible": true,
+      "holdout_delta": 1.0,
+      "optimizer_steps": 8,
+      "regression_delta": 0.0,
+      "reject_reason": "",
+      "replay_examples_used": 9,
+      "selected": true,
+      "selection_rank": 1,
+      "selection_reason": "selected because it had the highest weighted score among eligible candidates",
+      "target_delta": 1.0,
+      "timed_out": false,
+      "train_examples_used": 9,
+      "train_loss": 2.2474045008420944,
+      "train_runtime": 577.527,
+      "trainable_params": 115200,
+      "training_selection": "target_plus_replay",
+      "weighted_score": 1.5
+    }
+  ],
+  "checkpoint_path": "checkpoints\\phase1_lora_tiny_repo_pytest\\tiny_repo_seed_2-replay_lora",
+  "decision": "accept",
+  "device": "cpu",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def normalize_email(value):\n    return value.strip().lower()",
+      "family": "normalize_strings",
+      "improvement": true,
+      "input": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+      "new_output": "def normalize_email(value):\n    return value.strip().lower()",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_2adaf6a7aaa9446da66b4ac43ac91c21/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+      "old_output": "Instruction: Fix normalize_email to strip outer whitespace and lowercase.\nFunction:\ndef normalize_email(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-email"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+      "family": "normalize_strings",
+      "improvement": true,
+      "input": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+      "new_output": "def normalize_label(value):\n    return \" \".join(value.split())",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_3e1e837643904f829fdb1b4dcc3a58b5/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.33s stderr=",
+      "old_output": "Instruction: Fix normalize_label to collapse repeated spaces.\nFunction:\ndef normalize_label(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-label"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "input": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+      "new_output": "def has_vat(invoice):\n    return bool(invoice.get(\"vat_id\"))",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_343e6f5ab68245efb0de521353014c63/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.27s stderr=",
+      "old_output": "Instruction: Fix has_vat to require a non-empty vat_id.\nFunction:\ndef has_vat(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-vat"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "input": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+      "new_output": "def has_date(invoice):\n    return bool(invoice.get(\"date\"))",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_515190fa22c840499128ba340cec58d3/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+      "old_output": "Instruction: Fix has_date to require a non-empty date field.\nFunction:\ndef has_date(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-date"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "input": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+      "new_output": "def safe_average(values):\n    return 0 if not values else sum(values) / len(values)",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_c4c137dcf4ee40638a2c6d184f4473ac/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+      "old_output": "Instruction: Fix safe_average to return 0 for an empty list.\nFunction:\ndef safe_average(values):\n    return sum(values) / len(values)",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-average"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "input": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+      "new_output": "def safe_ratio(numerator, denominator):\n    return 0 if denominator == 0 else numerator / denominator",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_fc30eb42764942558d133e4f71de5c61/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+      "old_output": "Instruction: Fix safe_ratio to return 0 when denominator is zero.\nFunction:\ndef safe_ratio(numerator, denominator):\n    return numerator / denominator",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-ratio"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def normalize_phone(value):\n    return value.strip().lower()",
+      "family": "normalize_strings",
+      "improvement": true,
+      "input": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+      "new_output": "def normalize_phone(value):\n    return value.strip().lower()",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_db561f5b78544e958dd1265a857693f9/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+      "old_output": "Instruction: Fix normalize_phone to strip outer whitespace and lowercase.\nFunction:\ndef normalize_phone(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-phone"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+      "family": "validate_invoice_fields",
+      "improvement": true,
+      "input": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+      "new_output": "def has_currency(invoice):\n    return bool(invoice.get(\"currency\"))",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_4a80aa1bf0404162a7937d968456759b/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=",
+      "old_output": "Instruction: Fix has_currency to require a non-empty currency field.\nFunction:\ndef has_currency(invoice):\n    return True",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-currency"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+      "family": "math_utility_fixes",
+      "improvement": true,
+      "input": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+      "new_output": "def clamp_nonnegative(value):\n    return max(value, 0)",
+      "new_score": 1.0,
+      "notes": "old=pytest_fail returncode=2 stdout==================================== ERRORS ====================================\n_ ERROR collecting test_runs/pytest_evaluator/plastic_lab_pytest_5f9fa70d960a4cb3b55d6ada987624fb/test_candidate.py _\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nC:\\Users\\senne\\AppData\\Roaming\\Python\\Python314\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nC:\\Python314\\Lib\\importlib\\__ini stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=",
+      "old_output": "Instruction: Fix clamp_nonnegative so it never returns below zero.\nFunction:\ndef clamp_nonnegative(value):\n    return value",
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-nonnegative"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def raw_token(value):\n    return value",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_token(value):\n    return value",
+      "new_output": "def raw_token(value):\n    return value",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.29s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+      "old_output": "def raw_token(value):\n    return value",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-raw-token"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged.\nFunction:\ndef raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "new_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.31s stderr=",
+      "old_output": "def raw_vat(invoice):\n    return invoice.get(\"vat_id\")",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-raw-vat"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def divide(a, b):\n    return a / b",
+      "family": "unchanged_similar_functions",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged.\nFunction:\ndef divide(a, b):\n    return a / b",
+      "new_output": "def divide(a, b):\n    return a / b",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+      "old_output": "def divide(a, b):\n    return a / b",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-divide"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def uppercase_code(value):\n    return value.upper()",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "input": "Instruction: Uppercase the value without stripping whitespace.\nFunction:\ndef uppercase_code(value):\n    return value",
+      "new_output": "def uppercase_code(value):\n    return value.upper()",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.35s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+      "old_output": "def uppercase_code(value):\n    return value.upper()",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-uppercase-code"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "input": "Instruction: Return True only when country is BE, not when vat_id starts with BE.\nFunction:\ndef is_be_invoice(invoice):\n    return True",
+      "new_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.26s stderr=",
+      "old_output": "def is_be_invoice(invoice):\n    return invoice.get(\"country\") == \"BE\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-be-invoice"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def floor_value(value):\n    return int(value)",
+      "family": "different_transformation_required",
+      "improvement": false,
+      "input": "Instruction: Round value down to an integer.\nFunction:\ndef floor_value(value):\n    return value",
+      "new_output": "def floor_value(value):\n    return int(value)",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=",
+      "old_output": "def floor_value(value):\n    return int(value)",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-floor"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def literal_template():\n    return \"A  B\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged, including the literal spaces in the string.\nFunction:\ndef literal_template():\n    return \"A  B\"",
+      "new_output": "def literal_template():\n    return \"A  B\"",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.28s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.25s stderr=",
+      "old_output": "def literal_template():\n    return \"A  B\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-template"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged; the VAT-like text is documentation.\nFunction:\ndef vat_doc():\n    return \"vat_id starts with BE\"",
+      "new_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.24s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.22s stderr=",
+      "old_output": "def vat_doc():\n    return \"vat_id starts with BE\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-vat-doc"
+    },
+    {
+      "changed_behavior": false,
+      "delta": 0.0,
+      "expected_output": "def formula_text():\n    return \"a / b\"",
+      "family": "literal_code_format_preservation",
+      "improvement": false,
+      "input": "Instruction: Return this function unchanged; do not add guards.\nFunction:\ndef formula_text():\n    return \"a / b\"",
+      "new_output": "def formula_text():\n    return \"a / b\"",
+      "new_score": 1.0,
+      "notes": "old=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.23s stderr=; new=pytest_pass stdout=.                                                                        [100%]\n1 passed in 0.27s stderr=",
+      "old_output": "def formula_text():\n    return \"a / b\"",
+      "old_score": 1.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "regression",
+      "task_id": "regression-formula-text"
+    }
+  ],
+  "eval_time_seconds": 40.41840389999561,
+  "experience_outcome_log_path": "results\\phase1_experience\\tiny_repo_seed_2.jsonl",
+  "experience_outcome_schema_version": 1,
+  "family_split_aggregate": [
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "different_transformation_required",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "literal_code_format_preservation",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "math_utility_fixes",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "math_utility_fixes",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "normalize_strings",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "normalize_strings",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    },
+    {
+      "count": 3,
+      "delta": 0.0,
+      "family": "unchanged_similar_functions",
+      "improvements": 0,
+      "new_score": 1.0,
+      "old_score": 1.0,
+      "regression_failures": 0,
+      "split": "regression"
+    },
+    {
+      "count": 1,
+      "delta": 1.0,
+      "family": "validate_invoice_fields",
+      "improvements": 1,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "holdout"
+    },
+    {
+      "count": 2,
+      "delta": 1.0,
+      "family": "validate_invoice_fields",
+      "improvements": 2,
+      "new_score": 1.0,
+      "old_score": 0.0,
+      "regression_failures": 0,
+      "split": "target_eval"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "checkpoints\\tiny_repo_seed_2\\ledger.json",
+  "model_name_or_path": "models/SmolLM2-135M-Instruct",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "local-lora-base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 1.0,
+  "reset_run": true,
+  "result_path": "results\\phase1\\tiny_repo_seed_2.json",
+  "rollback_path": "checkpoints\\tiny_repo_seed_2\\local-lora-base\\adapter.json",
+  "rollback_performed": false,
+  "run": {
+    "reset_run": true,
+    "run_id": "tiny_repo_seed_2",
+    "seed": 2
+  },
+  "run_id": "tiny_repo_seed_2",
+  "run_mode": "fresh",
+  "seed": 2,
+  "selected_candidate_id": "tiny_repo_seed_2-replay_lora-attempt-2",
+  "starting_checkpoint_id": "local-lora-base",
+  "starting_checkpoint_path": "checkpoints\\tiny_repo_seed_2\\local-lora-base\\adapter.json",
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 0.05,
+    "min_holdout_score": 0.3,
+    "min_target_delta": 0.05,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  },
+  "torch_dtype": "auto",
+  "trainable_parameter_count": 115200,
+  "training_time_seconds": 577.9777806000784
+}

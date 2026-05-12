@@ -1,0 +1,6 @@
+{"id":"p3b-holdout-uppercase-calf","family":"uppercase","split":"holdout","input":"uppercase(calf)","expected":"CALF","metadata":{"shift":"longer_word"}}
+{"id":"p3b-holdout-uppercase-space","family":"uppercase","split":"holdout","input":"uppercase(red bee)","expected":"RED BEE","metadata":{"shift":"space"}}
+{"id":"p3b-holdout-reverse-ij","family":"reverse","split":"holdout","input":"reverse(ij)","expected":"ji","metadata":{"shift":"unseen_pair"}}
+{"id":"p3b-holdout-reverse-word","family":"reverse","split":"holdout","input":"reverse(star)","expected":"rats","metadata":{"shift":"word"}}
+{"id":"p3b-holdout-prefix-purple","family":"prefix_x","split":"holdout","input":"prefix_x(purple)","expected":"x_purple","metadata":{"shift":"unseen_color"}}
+{"id":"p3b-holdout-prefix-space","family":"prefix_x","split":"holdout","input":"prefix_x(light green)","expected":"x_light_green","metadata":{"shift":"space"}}

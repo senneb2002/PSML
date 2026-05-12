@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {
+      "id": "coding-target-placeholder",
+      "split": "target_eval",
+      "input": 2,
+      "expected": 3,
+      "metadata": {"note": "placeholder for future local coding tasks"}
+    }
+  ]
+}

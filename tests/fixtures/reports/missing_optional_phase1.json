@@ -1,0 +1,9 @@
+{
+  "run_id": "phase1_missing_fields",
+  "old_score": 0.5,
+  "new_score": 0.5,
+  "decision": "reject",
+  "candidate_result": {
+    "target_delta": 0.0
+  }
+}

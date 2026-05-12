@@ -1,0 +1,9 @@
+
+[dev]
+pytest>=8
+
+[train]
+accelerate>=0.27
+peft>=0.11
+torch>=2.1
+transformers>=4.40

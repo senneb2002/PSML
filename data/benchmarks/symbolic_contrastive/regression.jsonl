@@ -1,0 +1,12 @@
+{"id":"regression-do-not-uppercase-fox","family":"do_not_uppercase","split":"regression","input":"do_not_uppercase(fox)","expected":"fox","metadata":{"near_conflict":"uppercase"}}
+{"id":"regression-do-not-uppercase-bee","family":"do_not_uppercase","split":"regression","input":"do_not_uppercase(bee)","expected":"bee","metadata":{"near_conflict":"uppercase"}}
+{"id":"regression-literal-uppercase-fox","family":"literal_uppercase","split":"regression","input":"literal(uppercase(fox))","expected":"uppercase(fox)","metadata":{"near_conflict":"uppercase"}}
+{"id":"regression-literal-uppercase-bee","family":"literal_uppercase","split":"regression","input":"literal(uppercase(bee))","expected":"uppercase(bee)","metadata":{"near_conflict":"uppercase"}}
+{"id":"regression-do-not-reverse-ab","family":"do_not_reverse","split":"regression","input":"do_not_reverse(ab)","expected":"ab","metadata":{"near_conflict":"reverse"}}
+{"id":"regression-do-not-reverse-cd","family":"do_not_reverse","split":"regression","input":"do_not_reverse(cd)","expected":"cd","metadata":{"near_conflict":"reverse"}}
+{"id":"regression-literal-reverse-ab","family":"literal_reverse","split":"regression","input":"literal(reverse(ab))","expected":"reverse(ab)","metadata":{"near_conflict":"reverse"}}
+{"id":"regression-literal-reverse-cd","family":"literal_reverse","split":"regression","input":"literal(reverse(cd))","expected":"reverse(cd)","metadata":{"near_conflict":"reverse"}}
+{"id":"regression-do-not-prefix-green","family":"do_not_prefix","split":"regression","input":"do_not_prefix(green)","expected":"green","metadata":{"near_conflict":"prefix_x"}}
+{"id":"regression-do-not-prefix-blue","family":"do_not_prefix","split":"regression","input":"do_not_prefix(blue)","expected":"blue","metadata":{"near_conflict":"prefix_x"}}
+{"id":"regression-remove-prefix-green","family":"remove_prefix_x","split":"regression","input":"remove_prefix_x(x_green)","expected":"green","metadata":{"near_conflict":"prefix_x"}}
+{"id":"regression-remove-prefix-blue","family":"remove_prefix_x","split":"regression","input":"remove_prefix_x(x_blue)","expected":"blue","metadata":{"near_conflict":"prefix_x"}}

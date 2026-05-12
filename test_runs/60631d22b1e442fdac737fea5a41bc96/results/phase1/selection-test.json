@@ -1,0 +1,346 @@
+{
+  "active_checkpoint_id": "base",
+  "aggregate": {
+    "general": {
+      "count": 1,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "holdout": {
+      "count": 1,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "regression": {
+      "count": 2,
+      "delta": -1.0,
+      "new_score": 0.0,
+      "old_score": 1.0
+    },
+    "target_eval": {
+      "count": 2,
+      "delta": 1.0,
+      "new_score": 1.0,
+      "old_score": 0.0
+    },
+    "train": {
+      "count": 0,
+      "delta": 0.0,
+      "new_score": 0.0,
+      "old_score": 0.0
+    }
+  },
+  "candidate": {
+    "adapter_config": {
+      "offset_delta": 1
+    },
+    "created_at": "2026-05-02T15:14:55.688851+00:00",
+    "id": "selection-test-target-only",
+    "metadata": {
+      "generator": "target_only",
+      "uses_replay": false
+    },
+    "parent_checkpoint": "base",
+    "training_examples": [
+      {
+        "expected": 2,
+        "id": "train-increment-1",
+        "input": 1,
+        "metadata": {
+          "family": "increment"
+        },
+        "split": "train"
+      }
+    ],
+    "update_type": "fake_adapter"
+  },
+  "candidate_checkpoint_id": "selection-test-target-only",
+  "candidate_checkpoint_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\checkpoints\\selection-test\\selection-test-target-only\\adapter.json",
+  "candidate_evaluations": [
+    {
+      "aggregate": {
+        "general": {
+          "count": 1,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "holdout": {
+          "count": 1,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "regression": {
+          "count": 2,
+          "delta": -1.0,
+          "new_score": 0.0,
+          "old_score": 1.0
+        },
+        "target_eval": {
+          "count": 2,
+          "delta": 1.0,
+          "new_score": 1.0,
+          "old_score": 0.0
+        },
+        "train": {
+          "count": 0,
+          "delta": 0.0,
+          "new_score": 0.0,
+          "old_score": 0.0
+        }
+      },
+      "candidate": {
+        "adapter_config": {
+          "offset_delta": 1
+        },
+        "created_at": "2026-05-02T15:14:55.688851+00:00",
+        "id": "selection-test-target-only",
+        "metadata": {
+          "generator": "target_only",
+          "uses_replay": false
+        },
+        "parent_checkpoint": "base",
+        "training_examples": [
+          {
+            "expected": 2,
+            "id": "train-increment-1",
+            "input": 1,
+            "metadata": {
+              "family": "increment"
+            },
+            "split": "train"
+          }
+        ],
+        "update_type": "fake_adapter"
+      },
+      "candidate_checkpoint_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\checkpoints\\selection-test\\selection-test-target-only\\adapter.json",
+      "candidate_result": {
+        "accepted": false,
+        "candidate_id": "selection-test-target-only",
+        "holdout_delta": 1.0,
+        "regression_delta": -1.0,
+        "reject_reason": "regression_drop_exceeded",
+        "target_delta": 1.0,
+        "weighted_score": 0.5
+      },
+      "eval_results": [
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 3,
+          "improvement": true,
+          "new_output": 3,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 2,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-increment-2"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 4,
+          "improvement": true,
+          "new_output": 4,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 3,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "target_eval",
+          "task_id": "target-increment-3"
+        },
+        {
+          "changed_behavior": true,
+          "delta": 1.0,
+          "expected_output": 6,
+          "improvement": true,
+          "new_output": 6,
+          "new_score": 1.0,
+          "notes": "exact_match",
+          "old_output": 5,
+          "old_score": 0.0,
+          "passed": true,
+          "regression_failure": false,
+          "split": "holdout",
+          "task_id": "holdout-increment-5"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 0,
+          "improvement": false,
+          "new_output": 1,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 0,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-identity-0"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 4,
+          "improvement": false,
+          "new_output": 5,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 4,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": true,
+          "split": "regression",
+          "task_id": "regression-identity-4"
+        },
+        {
+          "changed_behavior": true,
+          "delta": -1.0,
+          "expected_output": 9,
+          "improvement": false,
+          "new_output": 10,
+          "new_score": 0.0,
+          "notes": "exact_match",
+          "old_output": 9,
+          "old_score": 1.0,
+          "passed": false,
+          "regression_failure": false,
+          "split": "general",
+          "task_id": "general-identity-9"
+        }
+      ]
+    }
+  ],
+  "candidate_result": {
+    "accepted": false,
+    "candidate_id": "selection-test-target-only",
+    "holdout_delta": 1.0,
+    "regression_delta": -1.0,
+    "reject_reason": "regression_drop_exceeded",
+    "target_delta": 1.0,
+    "weighted_score": 0.5
+  },
+  "checkpoint_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\checkpoints\\selection-test\\base\\adapter.json",
+  "decision": "reject",
+  "eval_results": [
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 3,
+      "improvement": true,
+      "new_output": 3,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 2,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-increment-2"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 4,
+      "improvement": true,
+      "new_output": 4,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 3,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "target_eval",
+      "task_id": "target-increment-3"
+    },
+    {
+      "changed_behavior": true,
+      "delta": 1.0,
+      "expected_output": 6,
+      "improvement": true,
+      "new_output": 6,
+      "new_score": 1.0,
+      "notes": "exact_match",
+      "old_output": 5,
+      "old_score": 0.0,
+      "passed": true,
+      "regression_failure": false,
+      "split": "holdout",
+      "task_id": "holdout-increment-5"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 0,
+      "improvement": false,
+      "new_output": 1,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 0,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-identity-0"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 4,
+      "improvement": false,
+      "new_output": 5,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 4,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": true,
+      "split": "regression",
+      "task_id": "regression-identity-4"
+    },
+    {
+      "changed_behavior": true,
+      "delta": -1.0,
+      "expected_output": 9,
+      "improvement": false,
+      "new_output": 10,
+      "new_score": 0.0,
+      "notes": "exact_match",
+      "old_output": 9,
+      "old_score": 1.0,
+      "passed": false,
+      "regression_failure": false,
+      "split": "general",
+      "task_id": "general-identity-9"
+    }
+  ],
+  "holdout_score": 1.0,
+  "ledger_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\checkpoints\\selection-test\\ledger.json",
+  "new_score": 1.0,
+  "old_score": 0.0,
+  "parent_checkpoint_id": "base",
+  "phase": "phase1_local_plasticity",
+  "regression_score": 0.0,
+  "result_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\results\\phase1\\selection-test.json",
+  "rollback_path": "test_runs\\60631d22b1e442fdac737fea5a41bc96\\checkpoints\\selection-test\\base\\adapter.json",
+  "rollback_performed": true,
+  "run_id": "selection-test",
+  "selected_candidate_id": null,
+  "thresholds": {
+    "holdout_weight": 0.5,
+    "max_regression_drop": 0.0,
+    "min_holdout_score": 1.0,
+    "min_target_delta": 0.2,
+    "regression_weight": 1.0,
+    "target_weight": 1.0
+  }
+}
